@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 3. Identity build, not started (phase 2, debug tool, passed 2026-12-30). No build yet.
+- **Phase:** 4. Extract, not started (phase 3 identity build passed 2026-12-30).
 - **Done:** phase 0 setup; phase 1 research and recon (`docs/re/`); phase 2 debug tool complete:
   - Cold-boot warp (`tools/debug/warp.lua`, zero `--debugger` overhead, supports 31 named scenes + dynamic `spc:<NAME>`
     for any of the 256 `.SPC` scripts and `ending:<N>` for all 28 endings + `FAST`/`UNLOCK` options).
@@ -19,9 +19,11 @@ Updated at the end of every session. Keep it to what the next session needs; his
   - Free-space watch verification (`docs/re/exe.md`): 0 post-boot reads/writes in `0x80043A1C..0x80043DDC` (960 B EXE)
     and `0x8011E000..0x8012DFFF` (64 KB RAM) across dialogue, organizer, memories, and ending/credits.
   - Unit tests (`tests/test_debug_tools.py`): 4/4 tests passing in `tools/check.py`.
-- **Next:** phase 3 identity build — write `build.py` (checking `rom.sha1` first via `tools/check_rom.py`, repacking the
-  unpacked disc via `mkpsxiso 2.30`) and an identity test proving the unmodified rebuilt `.bin` is byte-identical to
-  Track 1 of the original dump.
+- **Phase 3 done:** `build.py` verifies both source hashes, extracts a fresh tree, repacks with mkpsxiso 2.30 and
+  restores the two-track layout (`docs/re/disc.md`). `tests/test_identity.py` passed for both raw tracks and the cue.
+  The unedited Japanese build (`build/kimi_en.cue`) cold-booted to name entry (`work/qa/smoke/final.png`).
+- **Next:** phase 4 — extract the text ranges identified in `docs/re/` into `script/`. Test full coverage and
+  byte-exact decode/encode roundtrips. Keep the unedited disc test green when adding insertion later.
 - **Open bugs:** none.
 - **Not checked:** keyboard input in the emulator's own window (needs a person at the machine).
 - **Waiting on the user:** non-blocking note on `VOICE/OP.STR`: it is a 141.8 s vocal Japanese opening song (*Melody*)

@@ -27,6 +27,21 @@ PS1, `SLPS-02271` (*Kimi no Kimochi, Boku no Kokoro: I've Possessed Your Body!* 
 | `XA0000.FAT`, `XA0003.FAT` | 124,928 / 4,096 | NFP4.0 directory-only indices (6,069 and 8 `.XA` entries; `u32be` sector + channel/length word) |
 | `ZDUMMY.WAV` | 33,556,028 | Track 2 audio dummy |
 
+## Identity build (verified with mkpsxiso 2.30)
+
+`build.py` verifies both files against `rom.sha1`, then unpacks a clean tree beside its layout in a temporary
+directory. The combined raw image has 303,248 sectors of 2,352 bytes. Track 2 starts at sector 288,831
+(`INDEX 00 64:11:06` in the combined cue). Its first 150 sectors belong to the audio pregap. Splitting here
+gives the original two-file layout, with `INDEX 01 00:02:00` relative to the second file.
+
+| Output | Bytes | SHA-1 before edits |
+|---|---:|---|
+| `build/kimi_en.bin` | 679,330,512 | `d0c25faab9df690c89cd35f291bc964fcfc4eacc` |
+| `build/kimi_en_track2.bin` | 33,908,784 | `28a06c34d53442f736fed283c086340d7c56321e` |
+
+`python -X utf8 -m unittest tests.test_identity` compares both files byte for byte and checks the cue layout.
+Keep this test on the unedited path when adding patch steps. The release delta targets Track 1 alone.
+
 ## NFP4.0 archive (verified: `tools/nfp.py` on all 6 `.NFP` archives)
 
 - Sector 0 (`0x000..0x7FF`): magic `NFP4.0 (c)NOBODY1997-1998`, `u32le entry_count` at `0x20`, `u32le first_data_sector`

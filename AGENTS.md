@@ -3,11 +3,11 @@
 Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.json; other agents: `<skill>/SKILL.md`; `python tools/skill.py` prints the skill's directory, `python tools/skill.py emu.py ...` runs one of its scripts). Read it before ROM, text or QA work.
 
 ## Commands (run from repo root)
-- Build:    `python -X utf8 build.py`          -> build/kimi_en.bin + .cue (checks the dump against `rom.sha1` first; written in phase 3)
+- Build:    `python -X utf8 build.py`          -> build/kimi_en.cue + kimi_en.bin (data) + kimi_en_track2.bin (audio). Checks `rom.sha1` first.
 - Check:    `python -X utf8 tools/check.py`    (tests + lint; the pre-commit hook runs this)
 - Smoke:    `python -X utf8 tools/smoke.py`    (cold boot to the name entry; uses the original disc until a build exists)
 - Debug:    `python -X utf8 tools/debug/regen.py` (regenerates all 31 scene states + boot-checks `work/saves/*.mcd`); `tools/debug/view_strings.py` (string viewer); `tools/debug/save.py` (save editor)
-- Unpack:   `python -X utf8 tools/unpack.py`   -> work/disc/ (disc tree + layout.xml), needed by the tests and the build
+- Unpack:   `python -X utf8 tools/unpack.py`   -> work/disc/ (disc tree + layout.xml) for analysis. The build and identity test unpack afresh.
 - Release:  `python -X utf8 tools/release.py --version X.Y` (written in phase 9; never publish without the user)
 - Clean:    `python -X utf8 tools/skill.py clean.py` (published projects: lists rebuildable files; `--yes` deletes)
 - Fresh clone: `git config core.hooksPath tools/hooks`

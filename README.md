@@ -3,23 +3,15 @@
 Unofficial English fan translation of **Kimi no Kimochi, Boku no Kokoro: I've Possessed Your Body!** (PlayStation,
 Takara, SLPS-02271): the source text and tools that build the patch.
 
-**Just want to play?** Download the patch from [Releases](../../releases) and follow its README. This repository holds
-no game data you can play; you need your own dump of the Japanese game.
+The translation is in development. The current build reproduces the original Japanese disc.
+You need your own dump of the game.
 
 **Found a bug?** [Report it](../../issues/new/choose): untranslated text, typos, overflow, crashes. Attaching a savestate
 helps most.
 
 ## Translation status
 
-| Part | Status |
-|---|---|
-| <Dialogue / story> | <Translated> |
-| <Menus, items, skills, system messages> | <Translated> |
-| <Title screen, logos, graphics with text> | <Translated / Left in Japanese> |
-| <Name entry> | <Translated / Japanese kana only> |
-| <Songs, voiced lines, credits roll> | <Left in Japanese> |
-
-Known issues: <none known / see [Issues](../../issues)>.
+See [project status](docs/status.md) for completed work, next steps and known issues.
 
 ## What's here
 
@@ -28,25 +20,28 @@ Known issues: <none known / see [Issues](../../issues)>.
 | `script/` | Every text block: original Japanese and English. Translation fixes go here. |
 | `glossary.md` | Binding names, terms and style rules. |
 | `tools/` | Python build chain: extract, insert, lint, release. |
-| `tests/` | pytest suite (ROM-dependent tests skip when the ROM is absent). |
+| `tests/` | Unit tests, including the disc comparison. The comparison requires the original dump. |
 | `docs/re/` | Reverse-engineering notes. |
 | `docs/decisions.md`, `docs/status.md`, `docs/status.json` | Rulings with their reasons; current progress and open bugs; each phase's check and whether it passed. |
 | `docs/fonts.md` | Fonts used and their licences. |
 | `AGENTS.md` | Instructions for coding agents (`CLAUDE.md` points to it). |
 | `.codex/agents/`, `.opencode/agents/` | Subagent types (translator, reviewer, visual QA, playtester, graphics) for Codex and opencode; Claude Code gets them from the plugin. |
 
-## Build your own patched ROM
+## Rebuild the disc
 
-Needs Python 3.12+ and your own dump of the Japanese game.
+Use Python 3.12+ and mkpsxiso 2.30. Place the mkpsxiso and dumpsxiso executables under
+`tools/mkpsxiso/`. Copy the original cue sheet and both BIN files to `rom/` using the names in
+[rom.sha1](rom.sha1). Run these commands from the repository root.
 
 ```sh
-git clone https://github.com/minhnhattonthat/<repo>
-cd <repo>
-# copy your dump to: rom/<file>
-#   (<size> bytes, SHA-1 <sha1>; the build refuses any other dump, see rom.sha1)
-python -X utf8 tools/build.py                          # -> build/<game>_en.<ext>
-python -X utf8 tools/check.py                          # tests + text lint
+python -X utf8 tools/unpack.py
+python -X utf8 build.py
+python -X utf8 tools/check.py
 ```
+
+Open `build/kimi_en.cue` in a PlayStation emulator. Keep both generated BIN files beside it.
+The [identity test](tests/test_identity.py) independently rebuilds the disc and compares both tracks
+byte for byte with the originals.
 
 ## Support
 

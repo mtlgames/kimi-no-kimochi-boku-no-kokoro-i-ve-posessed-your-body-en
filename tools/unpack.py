@@ -2,7 +2,7 @@
 
     python -X utf8 tools/unpack.py [--force]
 
-Everything that reads game files (tests, extract, build) uses work/disc/tree; a finished unpack is not repeated."""
+Analysis tools reuse work/disc/tree. The build extracts a fresh tree for each run."""
 import subprocess
 import sys
 from pathlib import Path
@@ -24,15 +24,19 @@ def tool(name):
     return str(hit)
 
 
+def extract(cue, disc):
+    """Extract a verified disc. Relative paths keep the layout portable."""
+    disc.mkdir(parents=True, exist_ok=True)
+    subprocess.run([tool("dumpsxiso"), "-x", "tree", "-s", "layout.xml", str(cue.resolve())],
+                   cwd=disc, check=True, stdout=subprocess.DEVNULL)
+
+
 def unpack(force=False):
     if LAYOUT.exists() and (TREE / "SCR.NFP").exists() and not force:
         return
     check_rom.check()
-    DISC.mkdir(parents=True, exist_ok=True)
     cue = next((ROOT / "rom").glob("*.cue"))
-    # relative -x: dumpsxiso writes it verbatim into layout.xml
-    subprocess.run([tool("dumpsxiso"), "-x", "work/disc/tree", "-s", "work/disc/layout.xml",
-                    str(cue.relative_to(ROOT))], cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+    extract(cue, DISC)
 
 
 if __name__ == "__main__":
