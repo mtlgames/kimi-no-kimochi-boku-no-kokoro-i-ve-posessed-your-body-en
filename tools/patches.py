@@ -41,6 +41,22 @@ def apply(exe, patches):
         struct.pack_into("<I", exe, at, new)
 
 
+def sprites(exe, table):
+    """Point the menu sprite records at the English labels that moved or grew on their sheet. `table`: gfx/cells.txt,
+    address <tab> sheet <tab> old u,v,w,h[,offset x] <tab> new <tab> note."""
+    count = 0
+    for line in table.splitlines()[1:]:
+        address, _, old, new, _ = line.split("\t")
+        at = int(address, 16) - LOAD
+        old, new = ([int(v) for v in cell.split(",")] for cell in (old, new))
+        for place, was, now in zip((8, 10, 12, 14, 20), old, new, strict=False):
+            found, = struct.unpack_from("<h", exe, at + place)
+            require(found == was, f"sprite {address}+{place} holds {found}, expected {was}")
+            struct.pack_into("<h", exe, at + place, now)
+        count += 1
+    return count
+
+
 def dictionary(raw, texts):
     """DIC.DAT with wider records. `texts`: {id: encoded text}; other records keep their Japanese."""
     out, pos = bytearray(), 0

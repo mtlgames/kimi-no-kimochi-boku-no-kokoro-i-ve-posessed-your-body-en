@@ -11,7 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def main():
-    jobs = [[sys.executable, "-X", "utf8", "-m", "unittest", "discover", "-s", "tests", "-t", "."]]
+    jobs = [[sys.executable, "-X", "utf8", "-m", "unittest", f"tests.{p.stem}"]
+            for p in sorted((ROOT / "tests").glob("test_*.py"))]
     if (ROOT / "tools/batches.py").exists():
         jobs.append([sys.executable, "-X", "utf8", "tools/batches.py", "check"])
     procs = [(j, subprocess.Popen(j, cwd=ROOT)) for j in jobs]

@@ -1,0 +1,26 @@
+image	erase	box	style	text	jp
+BGT/LOAD001.TIM	light110+2@64,184,116,28	62,184,124,28	loadname	Chiaki Amagiri	天霧 千晶
+BGT/LOAD002.TIM	blue40+2@180,40,118,30	178,40,122,28	loadblue	Yuuka Ikoma	生駒 勇花
+BGT/LOAD003.TIM	x250@157,190,93,34;x250@251,190,34,34	157,194,128,28	loadname	Aya Takachiho	高千穂 彩
+BGT/LOAD004.TIM	light150+2@20,42,162,34	16,44,170,32	loadname:25	Emiri Matsuoka	松岡えみり
+BGT/LOAD005.TIM	inklight@8,188,134,38	8,190,136,34	loadpink	Yuko Toyoda	豊田裕子
+BGT/T_PAR02.TIM	t40,72,20,30@60,71,196,33;t42,122,24,30@66,121,190,33;t40,172,20,30@60,171,196,33	50,68,220,38	select1	How to Play	ゲームの遊びかた
+		50,118,220,38	select2	Watch the Opening	オープニングを見る
+		50,168,220,38	select3	Skip the Opening	オープニングをとばす
+BGT/WARNING.TIM	red38+1@34,60,258,120	26,58,268,116	warning	This story is fiction (sort of!), so|the cute girls and the places in it|probably have nothing to do with|real ones either. That's okay, right?|Then let's get started	このお話は、フィクションだったりするので、登場してくれるかわいい女の子や場所とかも、やっぱり実在の物とは関係なかったりするんです。いいよね？　じゃあ、始めましょ♥
+	m266,164@248,155,15,14				(moves the ♥ to the end of the English line)
+BGT/OP0000.TIM	#000000@20,85,270,70	10,80,300,76	fiction	This story is a work of fiction.|All characters, organizations|and names in it are fictitious.	この物語はフィクションであり登場する人物・団体名等はすべて架空のものです。
+BGT/EF001.TIM	dark90+3@60,76,200,100	30,56,260,140	slip	Great|Blessing	大吉
+BGT/EF002.TIM	dark70+3@60,68,200,100	30,48,260,140	slip	Middle|Blessing	中吉
+BGT/EF003.TIM	dark34+2@60,74,200,96	50,58,216,130	slip	Great|Curse	大凶
+SYS/DIC_0149.TIM	dark60+2@14,20,96,60;dark34+2@120,72,104,72	2,12,130,76	slipsmall^13	Middle|Blessing	中吉
+		128,70,100,72	slipsmall^-26	Great|Curse	大凶
+BGT/Y_05.TIM	red55+2@22,16,80,46;red55+2@100,14,88,44;red55+2@184,26,40,50;red55+2@222,40,98,72	20,10,300,106	banner:32	Get Emily, no matter what!!	絶対、エミリをゲットせよ!!
+BGT/T_20.TIM	dark130+2@184,159,20,20;dark130+2@203,167,16,19;dark130+2@218,176,18,21;dark130+2@235,184,16,20	176,154,84,54	theend^-27	The End	おしまい
+BGT/HAMIDASI.TIM	#ffffff@51,62,66,28	49,58,70,36	manga	The story goes|on, you say...	物語は続くと言うのか・・・
+BGT/KAZUSA.TIM	#ffffff@130,18,112,26;#ffffff@129,44,24,26;dark100+1@129,69,26,4;#ffffff@153,44,122,30;ink@275,44,28,30;ink@162,84,77,18;dark90+0@239,84,10,18	126,16,130,32,l	ambition	My ambition:	我が野望、突き進むのみ！
+		154,44,160,30,l	ambition	only forward!	
+		152,80,83,36,r	ambition:16	Nobunaga|Kazusanosuke	上総介信長
+BGT/AHHHHH.TIM	#ffffff@226,8,94,54;#ffffff@240,56,80,180;dark70+1@226,50,16,34;dark70+1@204,130,40,58;dark70+1@216,186,22,34	222,8,96,44	scrawl:34^8	Aaah!	あ～っ！
+		242,56,76,86	scrawl	Why is|there a|picture of|this...!?	何でこの画像を・・・
+		238,150,80,70	scrawl	Wait, that|means...!	てっ事は！

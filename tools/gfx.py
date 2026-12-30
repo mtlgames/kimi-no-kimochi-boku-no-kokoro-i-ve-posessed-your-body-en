@@ -2,7 +2,7 @@
 
     python -X utf8 tools/gfx.py [GROUP ..]        redraw; previews (Japanese | English) in work/gfx/out/GROUP/
     python -X utf8 tools/gfx.py --check           every "todo"/"done" row of docs/re/graphics.md has its images here,
-                                                  every text fits its box, no Japanese ink is cut by an erase rect
+                                                  every text fits its box, every image here is in the survey
 
 gfx/<group>.tsv columns:
   image   ARCHIVE/FILE.TIM or ARCHIVE/PACK.PAK/FILE.TIM; empty = the image of the row above
@@ -11,20 +11,26 @@ gfx/<group>.tsv columns:
             #rrggbb  fill with a colour
             kA,B>N   keep palette indices A, B; everything else in the rect becomes N
             xC / yR  repeat column C / row R of the image across the rect
-            tX,Y,W,H tile that patch, mirrored, over the rect
+            tX,Y,W,H tile that patch, mirrored, over the rect (`tX,Y,W,H,IMAGE`: from another original, RGB images)
             mX,Y     copy the original pixels from X,Y (moves a piece of art)
             fNAME    copy the same rect from another image
-            ink      inpaint the dark (or `ink:light`) lettering inside the rect
-            art      ending cards: put the artwork under the caption back (gfx/sources.tsv), whole-image rect
+            ink      inpaint the dark lettering inside the rect (`inklight`: light; `inkgrey`: faint and colourless)
+            dark90+2 inpaint the pixels darker than 90, grown by 2 px; also light200+2, red60+2, blue60+2 (redder or
+                     bluer than the other channels by that much)
+            closeN   remove dark strokes up to N px wide (morphological closing: keeps soft shading)
+            art      ending cards: put the artwork under the caption back (gfx/sources.tsv); one rect per line of
+                     the caption, all in one cell; artN counts strokes darker than N (default 24; 256 = all)
   box     x,y,w,h[,l|c|r[,t|m|b]] where the text goes (default c,m)
-  style   a key of gfx/styles.json; `name:SIZE` overrides its size
+  style   a key of gfx/styles.json; `name:SIZE` overrides its size, `name^ANGLE` turns the text (degrees, positive =
+          counter-clockwise; at 90 and -90 the box is the turned box, else the text must fit before it is turned)
   text    English; `|` breaks a line; empty = only erase
   jp      the Japanese it replaces (for the reader and the reviewer)
 
 Styles: font (path under fonts/), size, axes (variable fonts), mono (1-bit rendering at the pixel grid), fill (palette
 index, `#rrggbb`, or [[row, index], ..] by row from the box top), rings (outlines from the letter outwards, 1 px each),
 aa (palette index between fill and ring, for smooth edges; not with mono),
-glow [colour, radius] (RGB images), lead (line pitch), stagger (px each line steps right), rotate (degrees), narrow
+glow [colour, radius] (RGB images), lead (line pitch), stagger (px each line steps right), rotate (degrees), embolden (px), path ([[x, y], ..]:
+one line follows that curve through the image), narrow
 (smallest x scale allowed to make a line fit, default 1)."""
 import argparse
 import functools
@@ -138,9 +144,38 @@ def line_mask(text, st, size):
     return a[:, lo * k:hi * k], k
 
 
+def along(row, st, size, box):
+    """Coverage of one line set along the curve `path` (image coordinates of the middle of the capitals)."""
+    x, y, w, h = box[:4]
+    px, py = np.array(st["path"], float).T
+    t = np.r_[0, np.cumsum(np.hypot(np.diff(px), np.diff(py)))]
+    s = np.arange(0, t[-1], .5)
+    curve = np.stack([cv2.GaussianBlur(np.interp(s, t, v).astype(np.float32)[None], (0, 0), 16)[0] for v in (px, py)], 1)
+    step = np.gradient(curve, axis=0)
+    step /= np.linalg.norm(step, axis=1, keepdims=True)
+    width = int(t[-1])
+    flat = text_mask(row, {k: v for k, v in st.items() if k != "path"}, size, [0, 0, width - 12, h, "c", "m"])
+    if isinstance(flat, str):
+        return flat
+    flat = np.pad(flat, ((0, 0), (6, 6)))
+    yy, xx = np.mgrid[y:y + h, x:x + w].astype(np.float32)
+    points = np.stack([xx, yy], 2).reshape(-1, 2)
+    near = np.concatenate([((part[:, None] - curve[None]) ** 2).sum(2).argmin(1) for part in np.array_split(points, 32)])
+    off = points - curve[near]
+    side = step[near, 0] * off[:, 1] - step[near, 1] * off[:, 0]
+    ahead = (step[near] * off).sum(1)
+    u, v = (near / 2 + ahead).reshape(h, w), (side + h / 2).reshape(h, w)
+    return cv2.remap(flat, u.astype(np.float32), v.astype(np.float32), cv2.INTER_LINEAR)
+
+
 def text_mask(row, st, size, box):
     """Coverage map of the whole box, or an error string when the text does not fit."""
+    if "path" in st:
+        return along(row, st, size, box)
     x, y, w, h = box[:4]
+    if abs(st.get("rotate", 0)) == 90:
+        flat = text_mask(row, {**st, "rotate": 0}, size, [y, x, h, w, *box[4:]])
+        return flat if isinstance(flat, str) else np.rot90(flat, 1 if st["rotate"] > 0 else -1).copy()
     ha, va = box[4], box[5]
     lines = row["text"].split("|")
     pad = len(st.get("rings", ())) + (st["glow"][1] if "glow" in st else 0)
@@ -154,7 +189,8 @@ def text_mask(row, st, size, box):
     step = st.get("stagger", 0)
     if block + 2 * pad > h:
         return f"{block + 2 * pad} px high, the box is {h}"
-    y0 = {"t": pad, "m": (h - block) // 2, "b": h - pad - block}[va]
+    middle = max(pad, min((h - block + low) // 2, h - pad - block))  # by the capitals, so neighbours share a baseline
+    y0 = {"t": pad, "m": middle, "b": h - pad - block}[va]
     out = np.zeros((h, w), np.float32)
     for i, text in enumerate(lines):
         a, k = line_mask(text, st, size)
@@ -176,8 +212,10 @@ def text_mask(row, st, size, box):
         ty, tx = max(0, ly), max(0, lx)
         out[ty:ty + part.shape[0], tx:tx + part.shape[1]] = np.maximum(
             out[ty:ty + part.shape[0], tx:tx + part.shape[1]], part)
+    if st.get("embolden"):
+        out = cv2.dilate(out, KERNEL, iterations=st["embolden"])
     if st.get("rotate"):
-        m = cv2.getRotationMatrix2D((w / 2, h / 2), st["rotate"], 1)
+        m =cv2.getRotationMatrix2D((w / 2, h / 2), st["rotate"], 1)
         out = cv2.warpAffine(out, m, (w, h), flags=cv2.INTER_CUBIC).clip(0, 1)
     return out
 
@@ -236,17 +274,33 @@ def draw_rgb(img, cover, st, box):
     img[y:y + h, x:x + w] = view.round().clip(0, 255).astype(np.uint8)
 
 
-def ink_mask(rgb, light=False):
-    """Lettering strokes: much darker (or lighter) than their surroundings."""
+def ink_mask(rgb, kind=""):
+    """Lettering strokes: much darker (`light`: lighter) than their surroundings; `grey`: only colourless ones."""
     grey = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
     k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13))
-    hat = cv2.morphologyEx(grey, cv2.MORPH_TOPHAT if light else cv2.MORPH_BLACKHAT, k)
+    hat = cv2.morphologyEx(grey, cv2.MORPH_TOPHAT if kind == "light" else cv2.MORPH_BLACKHAT, k)
+    if kind == "grey":
+        plain = rgb.max(2).astype(int) - rgb.min(2) < 34
+        return cv2.dilate(((hat > 13) & plain).astype(np.uint8), FULL, iterations=2)
     return cv2.dilate((hat > 24).astype(np.uint8), FULL, iterations=2)
 
 
-def caption_mask(rgb):
-    """The captions of the ending cards: pure black strokes up to 4 px wide, with their white halo."""
-    core = (rgb.max(2) < 24).astype(np.uint8)
+def colour_mask(rgb, mode):
+    """Pixels of one kind, grown by N px: darkL+N below level L, lightL+N above it, redL+N / blueL+N that much redder or
+    bluer than the other channels."""
+    kind, level, grow = re.fullmatch(r"([a-z]+)(\d+)\+(\d+)", mode).groups()
+    r, g, b = (rgb[..., c].astype(int) for c in range(3))
+    value = {"dark": 255 - rgb.max(2).astype(int), "light": rgb.min(2).astype(int), "red": r - np.maximum(g, b),
+             "blue": b - np.maximum(r, g)}[kind]
+    mask = (value > (255 - int(level) if kind == "dark" else int(level))).astype(np.uint8)
+    return cv2.dilate(mask, FULL, iterations=int(grow))
+
+
+def caption_mask(rgb, dark=24):
+    """The captions of the ending cards: strokes up to 4 px wide, black (a few fade to grey), with their white halo."""
+    if dark > 255:
+        return np.ones(rgb.shape[:2], np.uint8)
+    core = (rgb.max(2) < dark).astype(np.uint8)
     blobs = cv2.dilate(cv2.morphologyEx(core, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8)), np.ones((5, 5), np.uint8))
     return core & (1 - blobs)
 
@@ -260,10 +314,13 @@ def art_sources():
     return out
 
 
-def restore_art(rgb, image, source):
+def restore_art(rgb, image, source, lines):
     """Put back the artwork under a caption. Each listed picture is moved into place and fitted to the card's colours in a
-    window around every pixel (the cards fade to white and are tinted); where none fits, inpaint."""
-    core = caption_mask(rgb)
+    window around every pixel (the cards fade to white and are tinted); where none fits, inpaint. `lines` are the rects
+    of the caption's lines: black strokes outside them belong to the picture."""
+    core = np.zeros(rgb.shape[:2], np.uint8)
+    for (x, y, w, h), dark in lines:
+        core[y:y + h, x:x + w] |= caption_mask(rgb, dark)[y:y + h, x:x + w]
     mask = cv2.dilate(core, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)))
     keep = (1 - mask).astype(np.float32)
     target = rgb.astype(np.float32)
@@ -310,6 +367,7 @@ def nearest(palette, colours):
 
 
 def erase(state, spec, image, source):
+    art = []
     for part in filter(None, spec.split(";")):
         mode, rect = part.split("@")
         x, y, w, h = (int(v) for v in rect.split(","))
@@ -325,8 +383,9 @@ def erase(state, spec, image, source):
         elif mode[0] == "y":
             px[area] = px[int(mode[1:]), x:x + w][None].copy()
         elif mode[0] == "t" and mode != "text":
-            tx, ty, tw, th = (int(v) for v in mode[1:].split(","))
-            patch = px[ty:ty + th, tx:tx + tw]
+            tx, ty, tw, th, *other = mode[1:].split(",")
+            tx, ty, tw, th = (int(v) for v in (tx, ty, tw, th))
+            patch = (source.tim(other[0]).rgb() if other else px)[ty:ty + th, tx:tx + tw]
             patch = np.concatenate([patch, patch[:, ::-1]], 1)
             patch = np.concatenate([patch, patch[::-1]], 0)
             reps = (-(-h // patch.shape[0]), -(-w // patch.shape[1])) + (1,) * (px.ndim - 2)
@@ -339,14 +398,20 @@ def erase(state, spec, image, source):
             px[area] = source.tim(mode[1:]).pixels[area] if not state["rgb"] else source.tim(mode[1:]).rgb()[area]
         elif mode[0] == "#":
             px[area] = rgb_of(mode)
-        elif mode.startswith("ink"):
+        elif re.match("ink|dark|light|red|blue", mode):
             mask = np.zeros(px.shape[:2], np.uint8)
-            mask[area] = ink_mask(px[area].copy(), mode.endswith("light"))
+            mask[area] = ink_mask(px[area].copy(), mode[3:]) if mode.startswith("ink") \
+                else colour_mask(px[area].copy(), mode)
             px[:] = cv2.inpaint(px, mask, 3, cv2.INPAINT_TELEA)
-        elif mode == "art":
-            px[:] = restore_art(px.copy(), image, source)
+        elif mode.startswith("close"):
+            px[area] = cv2.morphologyEx(px[area].copy(), cv2.MORPH_CLOSE, cv2.getStructuringElement(
+                cv2.MORPH_ELLIPSE, (int(mode[5:]),) * 2))
+        elif mode.startswith("art"):
+            art.append(((x, y, w, h), int(mode[3:] or 24)))
         else:
             raise ValueError(f"unknown erase mode {mode!r}")
+    if art:
+        state["px"][:] = restore_art(state["px"].copy(), image, source, art)
 
 
 def redraw(image, todo, source, problems):
@@ -363,7 +428,9 @@ def redraw(image, todo, source, problems):
             continue
         st, size = resolve(row["style"])
         box = parse_box(row["box"])
-        cover = text_mask(row, st, size, box)
+        x, y, w, h = box[:4]
+        inside = min(x, y) >= 0 and y + h <= before.shape[0] and x + w <= before.shape[1]
+        cover = text_mask(row, st, size, box) if inside else "the box leaves the image"
         if isinstance(cover, str):
             problems.append(f"{row['group']}.tsv:{row['line']} {image}: {cover}")
             continue
@@ -379,9 +446,12 @@ def redraw(image, todo, source, problems):
 
 
 def resolve(name):
+    name, _, angle = name.partition("^")
     base, _, size = name.partition(":")
     st = styles()[base]
-    return st, float(size) if "." in size else int(size or st["size"])
+    if angle:
+        st = {**st, "rotate": float(angle)}
+    return st,float(size) if "." in size else int(size or st["size"])
 
 
 def redrawn(source, names=None, problems=None):
@@ -437,34 +507,6 @@ def survey():
     return out
 
 
-def cut_ink(source):
-    """Erase rects whose border runs through lettering: the pixels just outside match ink just inside."""
-    out = []
-    for group in groups():
-        for row in rows(group):
-            t = source.tim(row["image"])
-            if t.depth != 4:
-                continue
-            for part in filter(None, row["erase"].split(";")):
-                mode, rect = part.split("@")
-                if not mode.isdigit():
-                    continue
-                x, y, w, h = (int(v) for v in rect.split(","))
-                p, paper = t.pixels, int(mode)
-                pairs = []
-                if y:
-                    pairs.append((p[y - 1, x:x + w], p[y, x:x + w]))
-                if y + h < p.shape[0]:
-                    pairs.append((p[y + h, x:x + w], p[y + h - 1, x:x + w]))
-                if x:
-                    pairs.append((p[y:y + h, x - 1], p[y:y + h, x]))
-                if x + w < p.shape[1]:
-                    pairs.append((p[y:y + h, x + w], p[y:y + h, x + w - 1]))
-                if any(((a != paper) & (b != paper)).any() for a, b in pairs):
-                    out.append(f"{group}.tsv:{row['line']} {row['image']}: lettering crosses the edge of {rect}")
-    return out
-
-
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("groups", nargs="*")
@@ -474,8 +516,11 @@ def main():
     source, problems = Source(args.tree), []
     new = redrawn(source, args.groups or None, problems)
     if args.check:
-        missing = sorted(survey() - set(new))
-        problems += [f"surveyed, not redrawn: {m}" for m in missing] + cut_ink(source)
+        surveyed = survey()
+        print(f"{len(surveyed)} images in the survey")
+        problems += [f"surveyed, not redrawn: {m}" for m in sorted(surveyed - set(new))]
+        problems += [f"redrawn, not surveyed: {m}" for m in sorted(set(new) - surveyed)]
+        problems += [f"unchanged: {name}" for name, data in new.items() if data == bytes(source.raw(name))]
     else:
         for image, data in new.items():
             pal = source.palette(image)

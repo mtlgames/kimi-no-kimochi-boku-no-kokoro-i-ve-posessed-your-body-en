@@ -1,0 +1,73 @@
+image	erase	box	style	text	jp
+BGT/EF025.TIM	dark200+2@278,8,38,232;dark200+2@240,86,34,154;red40+1@247,58,21,23	281,8,30,230,c	brochure^-90	A Refreshing Water Bus Trip	さわやか水上バスで
+		242,90,30,148,c	brochure:20^-90	Recommended Route	おすすめコース
+		243,58,28,22	deal	DEAL	得
+SYS/DIC_0147.TIM	dark200+2@202,0,38,60;dark200+2@172,60,68,100;red40+1@181,34,19,19	203,0,27,160,c	brochure:18^-90	Water Bus Trip	さわやか水上バ
+		171,62,26,96,c	brochure:16^-90	Best Route	おすすめコ
+		178,34,26,19	deal:11	DEAL	得
+BGT/EF025.TIM	#ffffff@2,14,67,62	2,14,67,62,l,t	microtext	Take the river|breeze in your|face as bridge|after bridge|slides past.|Stop off for|shops, cafes|and gardens,|then hop back|on the next bus	(illegible microtext)
+BGT/EF025.TIM	#ffffff@2,84,67,60	2,84,67,60,l,t	microtext	Take the river|breeze in your|face as bridge|after bridge|slides past.|Stop off for|shops, cafes|and gardens,|then hop back	(illegible microtext)
+BGT/EF025.TIM	#ffffff@2,151,67,60	2,151,67,60,l,t	microtext	Take the river|breeze in your|face as bridge|after bridge|slides past.|Stop off for|shops, cafes|and gardens,|then hop back	(illegible microtext)
+BGT/EF025.TIM	#ffffff@2,221,67,19	2,221,67,19,l,t	microtext	Take the river|breeze in your|face as bridge	(illegible microtext)
+SYS/DIC_0147.TIM	#eeeeee@3,0,31,46	2,0,33,46,l,t	microtext	River|cruise|past 12|bridges|with a|stop at|shops	(illegible microtext)
+SYS/DIC_0147.TIM	#eeeeee@3,57,31,48	2,57,33,48,l,t	microtext	River|cruise|past 12|bridges|with a|stop at|shops	(illegible microtext)
+SYS/DIC_0147.TIM	#eeeeee@3,114,31,46	2,114,33,46,l,t	microtext	River|cruise|past 12|bridges|with a|stop at|shops	(illegible microtext)
+BGT/EF026.TIM	x254@257,44,33,106;x200@201,60,26,122	254,44,36,106,c	newsname^-90	Local News	ローカル新聞
+		200,54,30,130,c	newshead^-90	TOWN IN UPROAR	(illegible headline)・・・落とし
+SYS/DIC_0005.TIM	x188@190,30,28,70;x150@151,38,20,82	189,29,30,72,c	newsname:20^-90	Local News	ローカル新聞
+		149,36,24,86,c	newshead:18^-90	TOWN IN UPROAR	(illegible headline)・・・落とし
+BGT/EF032.TIM	#ffffff@64,70,182,114	62,66,188,98,l	note	I'd love to go to the fireworks|festival. Won't you be my|bodyguard? If that's okay, please|come to the bench on the|tree-lined avenue at 11.	花火大会に行きたいのだけれど、ボディガードになってもらえないかしら。もし、オーケーなら、並木道の途中のベンチのあるところに11時に来て下さい。
+		160,164,88,22,r	note	Yuko	裕子より
+BGT/EF034.TIM	#081862@226,25,92,28;#ffffff@207,58,113,17;#ffffff@207,80,113,17	224,24,96,34,l,t	adblue	Super-rare and super-geeky!|Miss out now, and you'll|never see these again.	究めてレア！究めてマニアック！今回を逃すともう手に入らない逸品ばかりをそろえました。
+		207,56,113,20,l	adhead	Final Clearance!	最後の大放出！
+		207,79,111,20,l	adhead:18	10 Ultra-Rare Items	激レアアイテム１０
+	red60+4@198,164,122,68	196,164,124,30	adhero	Absolute Justice	絶対正義
+		196,194,124,40	adhero:32	Shiro Hibiki	響史郎
+	dark120+1@53,174,9,13;#ffffff@63,176,129,13;#ffffff@58,190,134,42;m103,211@92,211,11,12	63,174,124,18,l	aditem:16	'Raijin-go' Coin Bank	『雷神号』貯金箱
+		59,188,130,14,l	aditem	18,800 yen / few left	18800円／残少
+		59,199,130,14,l	aditem	1/8 scale	1/8スケール
+		59,209,34,14,l	aditem	Resin	レジン製
+		107,209,80,14,l	aditem	Fully posable	フル可動
+		59,220,130,14,l	aditem	With special Shiro phone card	響史郎スペシャルテレカ付き
+BGT/EF036.TIM	close7@49,49,106,8	50,46,100,14,l	diary	Today we went to the fireworks!	今日花火大会に一緒に行けた。手もつないだ。・・・ (small print)
+	close7@49,58,106,9	50,55,100,14,l	diary	We held hands, too. It's like a	
+	close7@49,68,106,8	50,65,100,14,l	diary	dream. I wished time would stop.	
+	close7@49,77,106,8	50,74,100,14,l	diary	I thought it was hopeless, then,	
+	close7@49,86,106,8	50,83,100,14,l	diary	a great reversal! We watched	
+	close7@49,95,106,8	50,92,100,14,l	diary	from my roof, holding hands.	
+	close7@49,104,106,8	50,101,100,14,l	diary	I was sulking, thinking I'd be	
+	close7@49,113,106,8	50,110,100,14,l	diary	alone, but Keigo came over. He	
+	close7@49,122,106,8	50,119,100,14,l	diary	told me to take him seriously.	
+	close7@49,131,106,8	50,128,100,14,l	diary	Then he'd quit playing Demon	
+	close7@49,140,106,8	50,137,100,14,l	diary	Lord Skirt-Chaser, he said.	
+	close7@49,149,106,8	50,146,100,14,l	diary	I wish I could fall for Keigo.	
+	close7@49,158,106,8	50,155,100,14,l	diary	He's so much, so much kinder.	
+	close7@49,167,106,8	50,164,100,14,l	diary	I can't stand this anymore.	
+	close7@49,176,106,8	50,173,100,14,l	diary	I just can't. And yet my eyes...	
+	close7@168,51,78,7	170,46,98,14,l	diary	...still look for that guy.	あいつのことを追っている・・・
+BGT/EF062.TIM	close11@22,24,276,190;dark110+2@60,204,130,20;#c4e4c4@28,47,262,1;#c4e4c4@28,62,262,1;#c4e4c4@28,77,262,1;#c4e4c4@28,92,262,1;#c4e4c4@28,107,262,1;#c4e4c4@28,122,262,1;#c4e4c4@28,137,262,1;#c4e4c4@28,152,262,1;#c4e4c4@28,167,262,1;#c4e4c4@28,182,238,1;#c4e4c4@28,197,213,1	30,31,262,18,l	letter	If you are reading this, it may be that you can no	これを読んでいるということは、もしかしたら、私にはもう会えないということかもしれません。・・・もう一度大祭を行ないます。
+		30,46,262,18,l	letter	longer see me. But this is the path I have chosen.	
+		30,61,262,18,l	letter	The Grand Festival the other day was a failure.	
+		30,76,262,18,l	letter	I had meant to seal both the evil spirit's	
+		30,91,262,18,l	letter	consciousness and the part of its power that lies	
+		30,106,262,18,l	letter	hidden within me in the Sacred Blade, but because	
+		30,121,262,18,l	letter	of the attempted theft of the blade, I was unable	
+		30,136,262,18,l	letter	to bring things to an end.	
+		30,151,214,18,l	letter	I am now going to hold the Grand	
+		30,166,214,18,l	letter	Festival once more, at a certain	
+		30,181,214,18,l	letter	shrine in Tokyo.	
+BGT/EF063.TIM	inkgrey@56,26,68,11;inkgrey@56,37,196,82;inkgrey@56,121,196,34;inkgrey@56,155,152,32	57,23,70,17,l	loveletter	Dear Keigo-kun	(blurred love letter, illegible)
+		57,33,196,17,l	loveletter	I had so much fun at the beach this	
+		57,43,196,17,l	loveletter	summer...	
+		57,54,196,17,l	loveletter	The photos are ready, so I'll give you some	
+		57,65,196,17,l	loveletter	next time. There's one of just the two of us!	
+		57,75,196,17,l	loveletter	And there's a new movie coming out soon.	
+		57,85,196,17,l	loveletter	I'd be so happy if we could go and	
+		57,96,196,17,l	loveletter	see it together. Could we?	
+		57,107,196,17,l	loveletter	I'm always thinking of you.	
+		57,117,196,17,l	loveletter	You're always so busy, though...	
+		57,127,196,17,l	loveletter	so any day is fine with me, really.	
+		57,138,196,17,l	loveletter	I'll be waiting for your answer.	
+		57,149,150,17,l	loveletter	Please, please write back soon!	
+		57,159,150,17,l	loveletter	Lots of love,	
+		57,169,150,17,l	loveletter	from you-know-who!	

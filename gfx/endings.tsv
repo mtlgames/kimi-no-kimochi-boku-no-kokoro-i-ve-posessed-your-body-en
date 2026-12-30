@@ -1,0 +1,107 @@
+image	erase	box	style	text	jp
+BGT/END001.TIM	art@22,89,180,30;art@110,129,194,30	10,90,128,28	end	And so we said	そして、僕たちは夏に別れを告げた。
+		140,130,170,28	end	goodbye to summer.	(same card)
+BGT/END002.TIM	art@16,89,228,30;art@38,129,268,30	10,90,236,28	end	On my first date with Yuuka,	勇花と初めてのデート、２３時の公園でキスをした。
+		56,130,254,28	end	we kissed in the park at 11 p.m.	(same card)
+BGT/END003.TIM	art@4,70,228,30;art@26,110,228,30;art@34,150,280,30	10,71,243,28	end	Chiaki-chan left on a journey.	千晶ちゃんは旅に出た。お姉さんが見つかって、一緒に修業するらしい・・・
+		56,111,207,28	end	She found her sister, and	(same card)
+		77,151,233,28	end	they'll be training together...	(same card)
+BGT/END004.TIM	art@18,49,246,30;art@32,93,152,30;art@138,127,166,30;art@54,170,250,30	10,70,183,28	end	'Hey there, lovebirds!!'	『よっ、お二人さん！！』啓吾は僕たちを祝福してくれた。いつまでも、友達だよね。
+		52,110,217,28	end	Keigo gave us his blessing.	(same card)
+		67,150,243,28	end	We'll always be friends, right?	(same card)
+BGT/END005.TIM	art@14,49,186,30;art@30,89,200,30;art@114,129,116,30;art@96,169,210,30	10,50,175,28	end	'How have you been?'	『お元気ですか？』イギリスに留学した委員長からエアメールが届いた。
+		33,90,230,28	end	An airmail letter came from	(same card)
+		54,130,234,28	end	the class rep, who's studying	(same card)
+		209,170,101,28	end	in England.	(same card)
+BGT/END006.TIM	art@10,85,106,30;art@10,125,300,30	10,86,141,28	end	Before I knew it,	僕の力は、いつのまにか消えていた・・・
+		133,126,177,28	end	my power was gone...	(same card)
+BGT/END007.TIM	art@26,70,156,30;art@48,110,252,30;art@68,150,232,30	10,71,143,28	end	Aya and I visited	彩と直人さんのお墓参りに一緒に行った。そこに、涙はなかった。
+		46,111,228,28	end	Naoto-san's grave together.	(same card)
+		139,151,171,28	end	There were no tears.	(same card)
+BGT/END008.TIM	art@18,50,280,30;art@18,91,292,30;art@38,130,234,30;art@60,170,122,30;art256@140,102,20,8;art256@210,102,26,8	10,51,161,28	end	Our reunited band,	僕たちの再結成したバンド、Forget-me-not.影のプロデューサーは、裕子先生だ。
+		63,91,141,28	end	'Forget-Me-Not'.	(same card)
+		38,131,258,28	end	The producer behind the scenes	(same card)
+		181,171,129,28	end	is Yuko-sensei.	(same card)
+BGT/END009.TIM	art@36,50,212,30;art@58,90,232,30;art@36,130,156,30;art@78,170,194,30	10,51,168,28	end	After we graduated,	僕たちが卒業した後、アメリカへと旅立った。その後の消息は誰も知らない・・・
+		55,91,164,28	end	he left for America.	(same card)
+		127,131,125,28	end	Nobody knows	(same card)
+		127,171,183,28	end	what became of him...	(same card)
+BGT/END010.TIM	art@4,70,316,30;art@46,110,150,30;art@88,150,216,30	10,71,257,28	end	Yuuka made the national team.	全日本メンバーに選ばれた勇花。前にも増して、稽古に忙しいらしい。
+		54,111,212,28	end	It sounds like she's busier	(same card)
+		115,151,195,28	end	with training than ever.	(same card)
+BGT/END011.TIM	art@2,42,318,30;art@24,77,132,30;art@88,113,212,30;art@4,150,240,30;art@196,186,122,30	10,55,176,28	end	She's still cold to me,	相変わらず、僕には冷たいけど、啓吾と仲良くやってるみたいだし、これで、よかったのかも知れないな。
+		45,95,196,28	end	but she and Keigo seem	(same card)
+		87,135,184,28	end	to be getting along, so	(same card)
+		80,175,230,28	end	maybe this was for the best.	(same card)
+BGT/END012.TIM	art100@10,69,156,30;art@54,109,252,30;art@10,149,302,30	10,70,143,28	end	Aya and I visited	彩と直人さんのお墓参りに一緒に行った。彩は、僕の胸の中で泣いた・・
+		46,110,228,28	end	Naoto-san's grave together.	(same card)
+		121,150,189,28	end	Aya cried in my arms...	(same card)
+BGT/END013.TIM	art@92,109,138,30	99,110,122,28	end	'It's a se-cret.'	『ひ・み・つ』
+BGT/END014.TIM	art@10,73,278,30;art@32,113,148,30;art@76,153,234,30	10,74,291,28	end	We enjoyed the school trip together.	修学旅行を一緒に楽しんだ。観覧車の中で、勇花は瞳を閉じた・・・
+		76,114,168,28	end	On the Ferris wheel,	(same card)
+		113,154,197,28	end	Yuuka closed her eyes...	(same card)
+BGT/END015.TIM	art@2,69,310,30;art@36,109,126,30;art@80,149,232,30	10,70,258,28	end	'That's a load off my shoulders.'	『これで、肩の荷が下りたよ。』ありがとう。そして、ごめんな・・・
+		110,110,99,28	end	Thank you.	(same card)
+		178,150,132,28	end	And I'm sorry...	(same card)
+BGT/END016.TIM	art@14,75,276,30;art@36,115,232,30;art@100,155,210,30	10,76,291,28	end	We enjoyed the school trip together.	修学旅行を一緒に楽しんだ。勇花は僕の手を握って、離してくれなかった。
+		74,116,172,28	end	Yuuka took my hand	(same card)
+		144,156,166,28	end	and wouldn't let go.	(same card)
+BGT/END017.TIM	art@24,72,176,30;art@110,112,194,30;art@46,152,194,30	10,73,163,28	end	She'll never call me	もう、ダーリンと呼んでもらえない。寂しいけれど・・・
+		95,113,130,28	end	'Darling' again.	(same card)
+		173,153,137,28	end	I'll miss it, but...	(same card)
+BGT/END018.TIM	art@10,70,300,30;art@32,110,254,30;art@52,150,258,30	10,71,263,28	end	Keigo and Yuuka started dating,	啓吾と勇花は付合い始めたが、相変わらずの勇花ペース。先が思いやられるな・・・
+		20,111,279,28	end	but it's at Yuuka's pace, as always.	(same card)
+		104,151,206,28	end	I worry what lies ahead...	(same card)
+BGT/END019.TIM	art@12,70,298,30;art@12,110,132,30;art@76,150,234,30	10,71,229,28	end	I'm grateful to Yuko-sensei.	僕は裕子先生に感謝している。この気持ちに気づけたんだから・・・
+		66,111,189,28	end	Thanks to her, I finally	(same card)
+		115,151,195,28	end	understood how I feel...	(same card)
+BGT/END020.TIM	art@6,144,188,30;art@16,184,298,30	10,145,104,28	end	'Aaaaaagh!!	『あ～～～～～！！絶対絶対、納得いかない！！』
+		69,185,241,28	end	I will never, ever accept this!!'	(same card)
+BGT/END021.TIM	art@18,113,154,30;art@30,153,242,30;art@158,193,146,30	10,114,259,28	end	'Love is free. If you want to hold	『恋愛は自由よ、こっそり式をあげるなら力になるわ。』
+		86,154,148,28	end	a secret wedding,	(same card)
+		199,194,111,28	end	I'll help you.'	(same card)
+BGT/END022.TIM	art@16,148,102,30;art@72,188,232,30	10,149,130,28	end	'He has no idea	『私たちの気も知らないで・・・』
+		190,189,120,28	end	how we feel...'	(same card)
+BGT/END023.TIM	art@16,45,92,30;art@48,85,256,30;art@6,125,142,30;art@70,165,250,30	10,46,176,28	end	'To tell you the truth,	『実はね、前から気になってたの。』奇麗な秋の中、千晶ちゃんはそう言った。
+		41,86,207,28	end	I've liked you for a while.'	(same card)
+		72,126,207,28	end	In the beauty of autumn,	(same card)
+		98,166,212,28	end	Chiaki-chan told me that.	(same card)
+BGT/END024.TIM	art@22,40,254,30;art@44,80,164,30;art@88,140,214,30	10,51,167,28	end	Grandpa still hasn't	お爺ちゃんは相変わらず、退院してこない。あんなに元気なのに！
+		90,91,141,28	end	left the hospital,	(same card)
+		100,131,210,28	end	and he's so full of energy!	(same card)
+BGT/END025.TIM	art@4,90,146,30;art@26,130,294,30	10,91,188,28	end	Sayaka-san is going to	沙也加さんが、天霧神社を継ぐことになった。
+		100,131,210,28	end	take over Amagiri Shrine.	(same card)
+BGT/END026.TIM	art@28,69,268,30;art@60,109,198,30;art@104,149,186,30	10,70,150,28	end	'Goodbye, Alnico.'	『さようなら、アルニコ。』僕は、千晶ちゃんの涙をそっと拭った。
+		77,110,166,28	end	I gently wiped away	(same card)
+		142,150,168,28	end	Chiaki-chan's tears.	(same card)
+BGT/END027.TIM	art@6,70,310,30;art@18,110,230,30;art@40,150,272,30	10,71,266,28	end	'We can just meet all over again.'	『もう一度、出会えばいいさ。』ロサンゼルスの空の下、そんな言葉が浮かんできた。
+		50,111,221,28	end	Under the Los Angeles sky,	(same card)
+		105,151,205,28	end	those words came to me.	(same card)
+BGT/END028.TIM	art@4,99,230,30;art@26,139,292,30	10,100,250,28	end	For some reason, he was on TV	ミクロマン博士として、なぜか、ＴＶに出演していた。
+		107,140,203,28	end	as 'Professor Microman'.	(same card)
+BGT/END029.TIM	art@6,115,210,30;art@38,155,278,30	10,116,218,28	end	A letter came from Yuuka.	勇花の手紙が届いた。『もう思い出になったから。』
+		110,156,200,28	end	'It's just a memory now.'	(same card)
+BGT/END030.TIM	art@14,69,286,30;art@36,109,124,30;art@58,149,250,30	10,70,163,28	end	He sent me a photo	勇花とのツーショット写真を送ってきた。なんかチョット気になる。
+		48,110,225,28	end	of him and Yuuka together.	(same card)
+		129,150,181,28	end	It kind of bothers me.	(same card)
+BGT/END031.TIM	art@4,93,220,30;art@46,133,272,30	10,94,146,28	end	Emily-chan and I	僕は、エミリちゃんと電子メールの交換を始めた。
+		112,134,198,28	end	started trading e-mails.	(same card)
+BGT/END032.TIM	art@18,79,210,30;art@40,119,264,30;art@82,159,166,30	10,80,184,28	end	It seems he'll be going	小学校を卒業したら、アメリカに留学することが決まったらしい。
+		78,120,165,28	end	to study in America	(same card)
+		107,160,203,28	end	after elementary school.	(same card)
+BGT/END033.TIM	art@12,65,262,30;art@34,105,276,30;art@12,146,46,30;art@34,186,272,30	10,66,226,28	end	We've started getting ready	僕たちは、冬のコミットに向けて準備をはじめた・・・次はオールカラーだってさ（涙）
+		45,106,195,28	end	for the winter Comi-T...	(same card)
+		71,146,208,28	end	The next one is full color,	(same card)
+		185,186,125,28	end	she says. (sob)	(same card)
+BGT/END034.TIM	art@20,98,252,30;art@40,138,280,30	10,93,233,28	end	All-nighter after all-nighter,	徹夜、徹夜で遅刻常習犯。委員長にまた怒られた・・・
+		76,119,168,28	end	and I'm always late.	(same card)
+		44,145,266,28	end	The class rep scolded me again...	(same card)
+BGT/END035.TIM	art@14,69,126,30;art@56,109,252,30;art@36,149,272,30	10,70,196,28	end	As ever, he never leaves	相変わらず、委員長の側から離れない。鉄壁のボディガードぶりだ。
+		79,110,162,28	end	the class rep's side.	(same card)
+		44,150,266,28	end	He's an iron wall of a bodyguard.	(same card)
+BGT/END036.TIM	art@14,82,294,30;art@26,122,230,30;art@80,162,210,30	10,83,255,28	end	Sensei looked at us and smiled.	先生は僕たちを見て、笑った。『身近な人の大切さって気づかないものよ。』
+		38,123,245,28	end	'We never notice how precious	(same card)
+		94,163,216,28	end	the people close to us are.'	(same card)
+BGT/END037.TIM	art@6,59,310,30;art@16,119,150,30;art@58,159,260,30	10,70,268,28	end	'Yuko-sensei told me everything.'	『裕子先生から全部聞いたよ。』嘘でしょ～！！裕子先生のバカバカ～！！
+		112,110,97,28	end	No waaay!!	(same card)
+		69,150,241,28	end	Yuko-sensei, you big meanie!!	(same card)
