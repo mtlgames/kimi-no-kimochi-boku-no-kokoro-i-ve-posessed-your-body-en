@@ -1,0 +1,47 @@
+"""Code changes in SLPS_022.71: (address, original word, new word), each checked before it is written."""
+import struct
+
+from spc import require
+
+LOAD = 0x8000F800  # address of file offset 0
+
+# Dictionary: records grow from 144 to 192 bytes, so an entry holds a title and five lines of 26 characters.
+# The organizer drew five rows 23 pixels apart; it now draws six, 19 apart, in the same area.
+DIC_STRIDE = 192
+DICTIONARY = [
+    (0x80053A88, 0x24430090, 0x244300C0),  # record += 144 -> 192 (count the unlocked entries)
+    (0x80053ACC, 0x000418C0, 0x00041840),  # record address: index * 9 * 16 -> index * 3 * 64
+    (0x80053AD4, 0x00031100, 0x00031180),
+    (0x80053F04, 0x3C0338E3, 0x3C03AAAA),  # file size / 144 -> / 192
+    (0x80053F08, 0x34638E39, 0x3463AAAB),
+    (0x80053F14, 0x00081142, 0x000811C2),
+    (0x80053F28, 0x3C0338E3, 0x3C03AAAA),
+    (0x80053F2C, 0x34638E39, 0x3463AAAB),
+    (0x80053F38, 0x00081142, 0x000811C2),
+    (0x80053F68, 0x000418C0, 0x00041840),
+    (0x80053F70, 0x00031100, 0x00031180),
+    (0x80054004, 0x24430090, 0x244300C0),
+    (0x800545AC, 0x28430005, 0x28430006),  # rows of glyphs to upload
+    (0x80055E14, 0x28430005, 0x28430006),  # rows to draw
+    (0x80055E54, 0x000520C0, 0x00052080),  # row pitch 16 + 7 -> 16 + 3
+]
+
+
+def apply(exe, patches):
+    for address, old, new in patches:
+        at = address - LOAD
+        found, = struct.unpack_from("<I", exe, at)
+        require(found == old, f"{address:#x} holds {found:08x}, expected {old:08x}")
+        struct.pack_into("<I", exe, at, new)
+
+
+def dictionary(raw, texts):
+    """DIC.DAT with wider records. `texts`: {id: encoded text}; other records keep their Japanese."""
+    out, pos = bytearray(), 0
+    while (key := struct.unpack_from("<i", raw, pos)[0]) != -1:
+        text = texts.get(key, bytes(raw[pos+13:pos+143]))
+        require(len(text) <= DIC_STRIDE - 14, f"dictionary entry {key} too long")
+        out += raw[pos:pos+13] + text.ljust(DIC_STRIDE - 13, b"\0")
+        pos += 144
+    out += b"\xff\xff\xff\xff"
+    return out + bytes(-len(out) % 2048)

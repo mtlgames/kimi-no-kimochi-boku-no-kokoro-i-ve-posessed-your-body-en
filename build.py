@@ -46,7 +46,7 @@ def repack(disc, output, data_size, audio_size):
         os.replace(disc / name, output / name)
 
 
-def build(output=BUILD, *, marker=False):
+def build(output=BUILD, *, marker=False, english=False):
     data, audio = check_rom.check()
     cue, = (ROOT / "rom").glob("*.cue")
     expected = cue_sheet(data.name, audio.name)
@@ -61,6 +61,9 @@ def build(output=BUILD, *, marker=False):
         if marker:
             from insert import mark
             size += mark(disc / "tree", output) * 2352
+        elif english:
+            from english import insert
+            size += insert(disc / "tree", output) * 2352
         repack(disc, output, size, audio.stat().st_size)
         if not marker and output == BUILD and (output / "marker.tsv").exists():
             (output / "SCR.NFP").unlink(missing_ok=True)
@@ -70,5 +73,7 @@ if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser()
     parser.add_argument("--marker", action="store_true", help="insert the width-test script and English font")
-    build(marker=parser.parse_args().marker)
+    parser.add_argument("--english", action="store_true", help="insert the English of script/*.tsv")
+    args = parser.parse_args()
+    build(marker=args.marker, english=args.english)
     print("built:", BUILD / CUE)

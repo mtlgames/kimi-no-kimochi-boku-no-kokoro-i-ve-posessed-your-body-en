@@ -26,12 +26,16 @@ Codes in the text:
 - `①`-`⑫` are little drawings: ① anger mark, ② ③ question marks, ④ sweat drop, ⑤ filled drop, ⑥ skull, ⑦ outline heart, ⑧ heart,
   ⑨ spiral, ⑩ sweat lines, ⑪ filled sweat, ⑫ broken heart. Keep each kind that occurs, after the sentence it decorates.
 
+No spaces around `{page}`, `{wait}` or `{line}`, and none before an icon (`Yes!⑧`). Rows holding only dots are left out of the
+batch (ids skip): a silence stands there. Branches are not marked: a sudden change of place or mood, or two versions of the
+same scene in a row, is a new one. The first `messselect` row of a group can be the prompt ("Hmm, let's see...").
+
 Limits: `message` rows have none (extra boxes are added), but stay near twice the number of Japanese characters. Choices
 (`messselect`) are one row of 34 characters: short, parallel, clear about what the player does. `26x6` = 26 characters per
 row, 6 rows: a dictionary entry is `Title{line}text`, title first.
 
 ## Output: `work/tl/<batch>.out.tsv`, written with your file-write tool
-`id<TAB>English`, every input id once, same order. Plain ASCII: straight quotes, `...`, `--`; also allowed: the icons, ☆ ★ ♪ ♂ ♀ ◯ ×.
+`id<TAB>English`, every input id once, same order. Correct it with the edit tool too (`sed -i` is blocked). Plain ASCII: straight quotes, `...`, `--`; also allowed: the icons, ☆ ★ ♪ ♂ ♀ ◯ ×.
 
 ## Validate
 `python -X utf8 tools/batches.py check <batch>` from the repo root; fix every reported id until it prints OK. If a glossary
@@ -43,6 +47,8 @@ rule forces nonsense in one line, word around it; if you can't, report it. Try o
   wordplay so that the joke still lands (no translator notes).
 - Natural spoken English. Supply subjects; don't copy Japanese sentence shapes ("As for...", "that kind of thing").
 - Keep the speaker audible: Japanese register markers become English devices (see the voice table).
+- In narration, "she"/"he" may stand where the Japanese repeats a name or 委員長; the check allows it. Keep the name where it is
+  needed for clarity.
 - Glossary names and terms exactly. Never abbreviate a name or term.
 - Honorifics stay, hyphenated: Chiaki-chan, Otori-kun, Yuko-sensei. Given name first. Someone called by bare name stays bare.
 - 「」 "...", 『』 '...' (or "..." for real speech), ・・・ `...`, ！？ `!?`.

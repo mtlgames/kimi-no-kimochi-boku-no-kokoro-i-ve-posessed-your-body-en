@@ -28,6 +28,7 @@ Batch TSV: id, speaker, form, limit, JP. Output: work/tl/bNNN.out.tsv, id<TAB>En
 """
 import csv
 import fnmatch
+import functools
 import hashlib
 import json
 import re
@@ -279,6 +280,13 @@ def glossary():
     return rows
 
 
+@functools.cache
+def people():
+    """First Japanese form of every row under "## Characters" in glossary.md."""
+    part = GLOSSARY.read_text(encoding="utf-8").split("## Characters", 1)[1].split("\n## ", 1)[0]
+    return {line.split("|")[1].split("/")[0].strip() for line in part.splitlines() if line.startswith("|")}
+
+
 def problems(entry, en, terms):
     """Every rule, on one line of English."""
     jp = entry["jp"]
@@ -321,9 +329,11 @@ def problems(entry, en, terms):
         out.append('ordinal suffix after a variable (write "No. [var]")')
     jp_plain = TOKEN.sub("", jp)
     en_terms = " ".join(TOKEN.sub(lambda m: " " if free(m[0]) else m[0], en).replace(NEWLINE, " ").split()).lower()
+    # narration may say "she" where the Japanese repeats the name
+    pronoun = entry.get("box") in ("message", "diary") and not entry.get("speaker") and re.search(r"\b(she|her|hers|he|him|his)\b", en_terms)
     for jps, ens, avoid in terms:
         hit = any(has_term(jp_plain, j) for j in jps)
-        if hit and not any(" ".join(e.split()).lower() in en_terms for e in ens):
+        if hit and not any(" ".join(e.split()).lower() in en_terms for e in ens) and not (pronoun and jps[0] in people()):
             out.append(f"glossary: {jps[0]} -> {ens[0]}")
         # only where the JP names the term: "Gang" the English word is no misspelt Gangr (gloria-union-en)
         if not jps:  # a Phrasing rule from play: any case, phrases that start or end in punctuation too
@@ -335,7 +345,7 @@ def problems(entry, en, terms):
     # a glossary row for name + honorific (a title: 海賊王様 | Pirate King) rules that pair itself
     names = [j for jps, _, _ in terms for j in jps]
     for jp_form, en_form in HONORIFICS.items():
-        if any(n + jp_form in jp_plain and n + jp_form not in names for n in names) and en_form.lower() not in en.lower():
+        if any(n + jp_form in jp_plain and n + jp_form not in names for n in names) and en_form.lower() not in en.lower() and not pronoun:
             out.append(f"honorific {jp_form} needs {en_form}")
     if entry.get("box") in LISTS and len(lines(en)) != len(lines(jp)):  # a reflow joined records: blank rows in game
         out.append(f"list has {len(lines(en))} lines, JP {len(lines(jp))}")

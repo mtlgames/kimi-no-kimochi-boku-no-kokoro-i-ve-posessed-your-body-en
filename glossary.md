@@ -101,6 +101,8 @@ Titles of the in-game dictionary entries (the highlighted words in dialogue) are
 | 下段蹴り | low kick | — | | |
 | 二段蹴り | double kick | — | | |
 | 上段蹴り | high kick | — | | |
+| 必殺技 | killer move / secret weapon | — | | |
+| 特訓 | special training / training | — | | |
 | 押忍 | Osu | — | | |
 | 大凶 | Great Curse | — | fortune slips | |
 | 大吉 | Great Blessing | — | | |

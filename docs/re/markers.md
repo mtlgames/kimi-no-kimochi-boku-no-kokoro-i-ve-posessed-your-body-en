@@ -66,3 +66,16 @@ count Japanese and English differently. The two boxes.py runs check the same IDs
   the original tree. Viewer snapshots test rendering, not runtime expressions or unlock logic.
   Marker coverage proves representative layouts and literal replacement. It cannot prove that
   every branch executes, that translated prose reads well, or that graphics are in English.
+
+## English insertion (phase 6 spike)
+- `python -X utf8 build.py --english` writes the rows of `script/*.tsv` that have English (`tools/english.py`);
+  `tools/tour.py` cold-boots scenes of that build. Verified on A0002014, Y0012008 and the dictionary.
+- Dialogue (`tools/scenes.py`): each `message` call is emitted again with one argument per English row. The control
+  flow is followed to know how many of the 7 rows are taken; where a block overflows, a wait mark, a `messclr` and a
+  new `message` go in, with their entries in the FUNC relocation table. Without edits all 256 scripts come out
+  byte-identical.
+- Dictionary (`tools/patches.py`): records widened from 144 to 192 bytes and six rows drawn 19 pixels apart instead of
+  five at 23, so an entry is a title and five lines of 26 characters. Both readers (organizer `0x80054B20`, move map
+  `0x800626D4`) only count and index records.
+- Diary: `0x80068010..0x80068260` adds up strlen of the day's entries, allocates that much, joins them and scrolls by
+  length / 26. An entry can have any number of 26-character rows if DIARY.DAT's pointer table is written again.
