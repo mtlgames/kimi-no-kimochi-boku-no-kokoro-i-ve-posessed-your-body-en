@@ -3,6 +3,7 @@
 Planned: the text of translated literals, and one translated `message` call turning into an optional `messclr` plus one
 or more `message` calls with a `messclr` between them. Everything else (opcodes, operands, jump and switch targets,
 string addresses, syscall and variable relocations, headers) must be the original's, moved."""
+import re
 import struct
 import unicodedata
 
@@ -17,8 +18,9 @@ TARGETS = (0x11, 0x12, 0x13, 0x22, 0x60)  # opcodes whose last four bytes are a 
 
 
 def decode(raw, pairs):
-    """(text as drawn, control codes). `pairs`: {two-byte code: two letters} read from the built font."""
-    text, codes, i = [], [], 0
+    """(text as drawn, control codes, [(text before the pause, pause)]).
+    `pairs`: {two-byte code: two letters} read from the built font."""
+    text, codes, pauses, i = [], [], [], 0
     while i < len(raw):
         m = textform.RAW.match(raw[i:i + 13].decode("latin-1")) if raw[i:i + 1] == b"@" else None
         if m:
@@ -29,13 +31,14 @@ def decode(raw, pairs):
             two = bytes(raw[i:i + 2])
             if two in WAITS:
                 codes.append(WAITS[two])
+                pauses.append(("".join(text), WAITS[two]))
             else:
                 text.append(pairs.get(two) or two.decode("cp932", "replace"))
             i += 2
         else:
             text.append(chr(raw[i]))
             i += 1
-    return "".join(text), codes
+    return "".join(text), codes, pauses
 
 
 def norm(text):
@@ -61,31 +64,32 @@ class Module:
             return 3 + struct.unpack_from("<H", self.code, pc + 1)[0]
         return 3 + 8 * self.code[pc + 2] if op == 0x15 else 1 + OP_SZ[op]
 
+    # The two matchers below cover instructions that walk() does not compare one by one, so every byte of them,
+    # operands included, has to be the one expected.
+
+    def syscall(self, pc, name, argc):
+        """The syscall of `name` with `argc` arguments at pc (12 bytes), or None."""
+        call = self.calls.get(pc + 5)
+        want = b"\x29" + struct.pack("<I", argc) + b"\x80\0\0\0\0\x2a\0"
+        return call if call and call.function == name and self.code[pc:pc + 12] == want else None
+
     def clear(self, pc):
         """End of a `messclr` call at pc, or None."""
-        c = self.code
-        call = self.calls.get(pc + 5)
-        if c[pc:pc + 5] == b"\x29\0\0\0\0" and call and call.function == "messclr" and c[pc + 10:pc + 11] == b"\x2a":
-            return pc + 12
-        return None
+        return pc + 12 if self.syscall(pc, "messclr", 0) else None
 
     def message(self, pc):
         """(end, [literal bytes], syscall pc) of a `message` call made of pushed literals at pc, or None."""
         c, args = self.code, []
         while pc < len(c) and c[pc] == 0x10:
-            size = self.size(pc)
-            lea = pc + size
-            if c[lea:lea + 1] != b"\x22" or u32(c, lea + 2) != pc + 3 or c[lea + 6:lea + 7] != b"\x28":
+            lea = pc + self.size(pc)
+            if c[lea:lea + 8] != b"\x22\0" + struct.pack("<I", pc + 3) + b"\x28\0":  # LEA, PUSH
                 return None
             args.append(c[pc + 3:lea - 1])
             pc = lea + 8
-        call = self.calls.get(pc + 5)
-        if not (call and call.function == "message" and c[pc:pc + 5] == b"\x29" + struct.pack("<I", len(args))):
+        call = self.syscall(pc, "message", len(args))
+        if not call or c[pc + 12:pc + 18] != b"\x31\x0f" + struct.pack("<I", 4 * len(args)):
             return None
-        tail = pc + 10
-        if c[tail:tail + 1] != b"\x2a" or c[tail + 2:tail + 8] != b"\x31\x0f" + struct.pack("<I", 4 * len(args)):
-            return None
-        return tail + 8, args, call.pc
+        return pc + 18, args, call.pc
 
 
 def font_pairs(data):
@@ -140,7 +144,8 @@ def walk(old, new, messages, literals, pairs):
         require(q < len(b.code), "code ends early")
         moved[p] = q
         if p in spans:
-            end, args, site = a.message(p)
+            require(got := a.message(p), f"{p:#x}: the original message call has an unknown shape")
+            end, args, site = got
             sites[site + 1] = None
             want = messages.get(p)
             if want:
@@ -184,7 +189,9 @@ def walk(old, new, messages, literals, pairs):
             if english is None:
                 require(was == now, f"{p:#x}: literal changed, and nothing translates it")
             else:
-                require(norm(decode(now[3:-1], pairs)[0]) == norm(english), f"{p:#x}: literal is not the script's")
+                text, codes, _ = decode(now[3:-1], pairs)
+                require(norm(text) == norm(english), f"{p:#x}: literal is not the script's")
+                require(codes == decode(was[3:-1], pairs)[1], f"{p:#x}: literal's control codes changed")
             moved[p + 3] = q + 3
         else:
             require(len(was) == len(now), f"{p:#x}: instruction size changed")
@@ -233,5 +240,28 @@ def check_codes(pc, jp, en, calls, pairs):
     require(kind(got, "D") == links, f"{pc:#x}: dictionary links changed")
     require(kind(got, "P") == [f"@P_{c[2:-1]}" for c in textform.TOKEN.findall(en) if c.startswith("{p")
                                 and c != "{page}"], f"{pc:#x}: @P codes changed")
-    for call in calls[:-1]:
-        require(call and "{wait}" in decode(call[-1], pairs)[1], f"{pc:#x}: a box is cleared without a wait")
+    check_pauses(pc, jp, en, calls, pairs)
+
+
+def check_pauses(pc, jp, en, calls, pairs):
+    """The pauses are the source's, closing one included, each after the same text. The one change allowed: a box
+    that is cleared for the next one ends in {wait}, added there or in place of a {page}."""
+    source = en + textform.split_message(jp.replace("[86][A1]", ""))[3]
+    want = [(len(norm(source[:m.start()])), m[0]) for m in re.finditer(r"\{(?:wait|page)\}", source)]
+    require([w for _, w in want] == [c for c in textform.RAW.findall(jp) if c in ("{wait}", "{page}")],
+            f"{pc:#x}: the script's pauses are not the original's")
+    got, drawn = [], ""
+    for n, call in enumerate(calls):
+        for row in call:
+            text, _, pauses = decode(row, pairs)
+            got += [(len(norm(drawn + before)), pause) for before, pause in pauses]
+            drawn += text
+        if n + 1 < len(calls):
+            require(call and call[-1].endswith(b"\x81\x9c"), f"{pc:#x}: a box is cleared without a wait")
+            at = len(norm(drawn))
+            here = [i for i, (where, _) in enumerate(want) if where == at]
+            if here:
+                want[here[-1]] = (at, "{wait}")
+            else:
+                want.insert(sum(where < at for where, _ in want), (at, "{wait}"))
+    require(got == want, f"{pc:#x}: pauses changed: {got} for {want}")

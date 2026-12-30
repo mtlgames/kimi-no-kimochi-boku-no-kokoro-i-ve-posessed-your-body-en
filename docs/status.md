@@ -65,6 +65,11 @@ Updated at the end of every session. Keep it to what the next session needs; his
   - Inserted: all 12,633 rows, 173 images, 18 sprite records, the card title, the secret name keys, the lyrics overlay
     (`tools/lyrics.py` + `lyrics.asm`, checked at every line's first and last frame). 34/34 debug scenes and saves ran on
     the build (before the last story-review wording fixes).
+  - Its second review failed on the script walk (message operands and closing pauses could change unnoticed): fixed.
+    Rebuilt calls now match byte for byte, every pause is compared with the source's, the check passes again.
+  - Two minor findings of that review are open: the width check measures the dictionary's name title as empty
+    (`tools/verify.py`, `DIC_0000`), and pre-commit needs the installed skill (`romdiff.py`, `boxes.py` are not in
+    `tools/`).
   - After the polish pass all 37 story chapters were reviewed again and are `ok` on the present text.
   - Seen in the game so far: dialogue, choices, speech bubble, dictionary, diary, profile, schedule, save/load, name entry,
     title, clock, move map, sound mode, ending card, credits, opening movie. Most redrawn images are not yet seen in game.

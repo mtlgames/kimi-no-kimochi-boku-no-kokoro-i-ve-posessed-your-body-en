@@ -57,6 +57,38 @@ class Alignment(unittest.TestCase):
             with self.assertRaises(ValueError, msg=f"byte {at}"):
                 self.walk(broken)
 
+    def rebuilt_message(self):
+        """(start, syscall) file offsets of the first rebuilt call of the first translated message."""
+        found, moved = self.walk(self.new)
+        pc, _, sites = next(f for f in found if f[0] in self.messages)
+        start = moved[pc]
+        if align.Module(self.new).clear(start) is not None:  # a clear added ahead of the message
+            start += 12
+        return align.CODE + start, align.CODE + sites[0]
+
+    def assert_refused(self, at, value):
+        broken = bytearray(self.new)
+        broken[at:at + len(value)] = value
+        self.assertNotEqual(bytes(broken), self.new)
+        with self.assertRaises(ValueError, msg=f"{value.hex()} at {at:#x}"):
+            self.walk(broken)
+
+    def test_changed_message_operands(self):
+        start, site = self.rebuilt_message()
+        lea = start + align.Module(self.new).size(start - align.CODE)
+        self.assertEqual(self.new[lea + 6:lea + 8], b"\x28\0")
+        self.assert_refused(lea + 7, b"\x01")  # PUSH another register
+        for at in (lea + 1, site + 1, site + 6):  # LEA's register, the syscall's and the next instruction's operand
+            self.assert_refused(at, bytes([self.new[at] ^ 1]))
+
+    def test_changed_pauses(self):
+        waits = [at for at in range(len(self.new)) if self.new[at:at + 2] in align.WAITS]
+        self.assertTrue(waits)
+        for at in waits:  # every pause, the closing ones included: the other kind, then none
+            other = b"\x81\xa5" if self.new[at:at + 2] == b"\x81\x9c" else b"\x81\x9c"
+            self.assert_refused(at, other)
+            self.assert_refused(at, b"\x81\x40")
+
     def test_changed_jump_and_text(self):
         module = align.Module(self.new)
         pc = 0
