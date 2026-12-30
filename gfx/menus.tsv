@@ -1,0 +1,17 @@
+image	erase	box	style	text	jp
+SYS/DEBFONT.PAK/COM_SP01.TIM	0@0,0,32,16	0,0,32,16	legend	Select	選択
+	0@0,16,32,16	0,16,32,16	legend	OK	決定
+	0@0,32,32,16	0,32,32,16	legend	Cancel	キャンセル
+	0@0,48,32,16	0,48,32,16	legend	Cancel	取消
+	0@0,64,32,16	0,64,32,16	legend	Back	戻る
+SYS/DEBFONT.PAK/A06_04S.TIM	0@0,32,64,16	0,32,64,14	room	Organizer	電子手帳
+	0@0,48,64,16	0,48,64,14	room	Settings	設定
+	0@0,64,64,16	0,64,64,14	room	Sleep	寝る
+	0@0,80,64,16	0,80,64,14	room	Go Out	出かける
+SYS/DEBFONT.PAK/A06_05S.TIM	0@0,32,72,16	0,32,72,16	roomon	Organizer	電子手帳
+	0@0,48,72,16	0,48,72,16	roomon	Settings	設定
+	0@0,64,72,16	0,64,72,16	roomon	Sleep	寝る
+	0@0,80,72,16	0,80,72,16	roomon	Go Out	出かける
+SYS/DEBFONT.PAK/A06_06S.TIM	0@0,0,64,16	0,1,64,14	room	Dictionary	辞書
+SYS/DEBFONT.PAK/A06_07S.TIM	0@0,0,72,16	0,0,72,16	roomon	Dictionary	辞書
+SYS/SOUND.PAK/A07_08.TIM	0@0,0,112,16	0,0,112,16	sound	Sound Mode	さうんどもーど

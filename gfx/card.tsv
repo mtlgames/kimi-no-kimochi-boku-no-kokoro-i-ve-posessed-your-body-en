@@ -1,0 +1,29 @@
+image	erase	box	style	text	jp
+SYS/A03.PAK/A03_00_S.TIM	0@33,16,30,16	32,16,16,16	card	/	月
+	0@32,32,40,16	32,32,40,16	card	Aya	あや
+	0@32,48,40,16	32,48,40,16	card	Yuuka	ゆうか
+	0@32,64,40,16	32,64,40,16	card	Chiaki	ちあき
+	0@32,80,40,16	32,80,40,16	card	Yuko	ゆうこ
+	0@32,96,40,16	32,96,40,16	card	Emiri	えみり
+	0@32,112,40,16	32,112,40,16	card	Others	その他
+	0@32,128,88,16	32,128,88,16	card2	Completion Rate	シナリオ達成率
+	0@0,144,64,24	0,144,64,24	card2	Data is|corrupted	データが壊れています
+	0@0,168,64,24	0,168,64,24	card2	File is|corrupted	ファイルが壊れています
+	0@16,192,48,16	16,192,26,16,l	card2	Play	プレイ (時間)
+		40,192,26,16,l	card2	Time	(プレイ) 時間
+	0@16,208,96,16	32,208,40,16,l	card2	Count	回数
+	0@16,224,96,16	16,224,48,16,l	card2	Endings	エンディング
+		64,224,24,16	card2	min	分
+		112,232,24,16	card2	hr	時間
+		136,232,64,16,l	card2	Dictionary	辞書
+		200,232,56,16,l	card2	Memories	思い出
+	0@80,0,24,24	112,208,72,24	cardbig	Morning	朝
+	0@104,0,45,24	104,0,44,24	cardbig	Noon	お昼
+	0@80,24,72,24	80,24,72,24	cardbig	Lunch Break	昼休み
+	0@80,48,72,24	80,48,72,24	cardbig	After School	放課後
+	0@80,72,72,24	80,72,72,24	cardbig	Evening	夕方
+		184,208,72,24	cardbig	Night	夜
+	0@231,32,25,12	232,32,22,10	card2	Back	戻る
+	0@112,160,40,18	112,160,40,17	cardtiny	Memory|Card 1	メモリーカード差込口1
+	0@112,184,40,18	112,184,40,17	cardtiny	Memory|Card 2	メモリーカード差込口2
+	0@152,192,76,16	152,192,76,16,l	card	Play Data	プレイデータ

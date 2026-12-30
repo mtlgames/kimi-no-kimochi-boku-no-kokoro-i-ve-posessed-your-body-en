@@ -120,7 +120,7 @@ Titles of the in-game dictionary entries (the highlighted words in dialogue) are
 | 忘れな草 | forget-me-not | — | | |
 | ふぉーげっとみーのっと | Forget-Me-Not | — | the band Naoto and Aya were in, so written in quotes | |
 | ジャリーズ事務所 | Jarry's Talent Agency | — | parody of Johnny's | |
-| ミクロマン | Microman | — | Takara's own English spelling | |
+| ミクロマン | Microman / Micromen | — | Takara's own English spelling; Micromen for several of them | |
 | アクロイヤー | Acroyear | — | Takara's own English spelling | |
 | ナイスバディ倶楽部 | Nice Body Club | — | late-night TV show | |
 | 振り向いてＡＧＡＩＮ | Look Back AGAIN | — | film | |

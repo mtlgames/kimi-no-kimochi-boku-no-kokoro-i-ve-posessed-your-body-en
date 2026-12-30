@@ -1,0 +1,21 @@
+image	erase	box	style	text	jp
+SYS/MOVEMAP.PAK/PRE_00A.TIM	0@0,0,80,16	0,0,80,16	place	Home	自宅
+	0@0,16,80,16	0,16,80,16	place	Residential Area	住宅街
+	0@0,32,80,16	0,32,80,16	place	Shopping Street	商店街
+	0@0,48,80,16	0,48,80,16	place	Hospital	病院
+	0@0,64,80,16	0,64,80,16	place	Aya's House	彩の家
+	0@0,80,80,16	0,80,80,16	place	Yuuka's House	勇花の家
+	0@0,96,80,16	0,96,80,16	place	Chiaki's House	千晶の家
+	0@0,112,80,16	0,112,80,16	place	Keigo's House	啓吾の家
+	0@0,128,80,16	0,128,80,16	place	Emiri's House	えみりの家
+	0@0,144,80,16	0,144,80,16	place	Park	公園
+	0@80,0,80,16	80,0,80,16	place	Cultural Center	文化センター
+	0@80,16,80,16	80,16,80,16	place	Old Mansion	洋館
+	0@80,32,80,16	80,32,80,16	place	Classroom	教室
+	0@80,48,80,16	80,48,80,16	place	Annex	別館
+	0@80,64,80,16	80,64,80,16	place	Nurse's Office	保健室
+	0@80,80,80,16	80,80,80,16	place	Rooftop	屋上
+	0@80,96,80,16	80,96,80,16	place	School Grounds	校庭
+	0@80,112,80,16	80,112,80,16	place	Mortuary	霊安室
+	0@80,128,80,16	80,128,80,16	place	Gym	体育館
+	0@80,144,80,16	80,144,80,16	place	Pool	プール

@@ -1,0 +1,9 @@
+image	erase	box	style	text	jp
+SYS/A01.PAK/A01_00_S.TIM	0@40,64,32,24	40,64,16,24	hudslash	/	月
+	0@40,88,48,24	40,88,48,24	hud	Morning	あさ
+	0@40,112,48,24	40,112,48,24	hud2	Lunch|Break	ひるやすみ
+	0@40,136,48,24	40,136,48,24	hud2	After|School	ほうかご
+	0@40,160,48,24	40,160,48,24	hud	Evening	ゆうがた
+	0@40,184,48,24	40,184,48,24	hud	Night	よる
+	0@40,208,48,24	40,208,48,24	hud	Noon	おひる
+	5@97,118,46,13	96,116,48,16	button	Checking	ちぇっく中

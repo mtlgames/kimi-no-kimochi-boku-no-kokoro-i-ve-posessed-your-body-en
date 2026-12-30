@@ -1,0 +1,8 @@
+image	erase	box	style	text	jp
+SYS/TITLE.PAK/A00_01_S.TIM	y4@9,6,46,12;y4@7,7,50,10;y4@6,8,52,8	7,4,50,16	button	New Game	はじめから
+SYS/TITLE.PAK/A00_02_S.TIM	y4@9,6,46,12;y4@7,7,50,10;y4@6,8,52,8	7,4,50,16	button	Continue	つづきから
+SYS/TITLE.PAK/A00_03_S.TIM	y4@9,6,46,12;y4@7,7,50,10;y4@6,8,52,8	7,4,50,16	button	Memories	おもいで
+SYS/TITLE.PAK/A00_04_S.TIM	y4@9,6,46,12;y4@7,7,50,10;y4@6,8,52,8	7,4,50,16	button	Settings	せってい
+SYS/TITLE.PAK/A00_05_S.TIM	y4@9,6,46,12;y4@7,7,50,10;y4@6,8,52,8	7,4,50,16	button	Music	おんがく
+SYS/TITLE.PAK/A00_10_S.TIM	0@0,0,256,32	0,0,168,16,r	prompt	Press the START button	すたーとぼたんをおしてね♥
+	m190,0@170,0,18,16;m191,16@171,16,17,16	0,16,168,16,r	prompt	Press the START button	すたーとぼたんをおしてね♥ (blink)

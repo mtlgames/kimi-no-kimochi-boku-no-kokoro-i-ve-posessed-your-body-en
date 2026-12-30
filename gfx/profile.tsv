@@ -1,0 +1,19 @@
+image	erase	box	style	text	jp
+SYS/A05.PAK/A05_00_S.TIM	0@0,0,224,208	0,0,104,24,l	profile	Yuuka Ikoma	生駒 勇花
+		112,0,112,24,l	profile	Genichiro Amagiri	天霧源一郎
+		0,24,112,24,l	profile	Aya Takachiho	高千穂 彩
+		112,24,104,24,l	profile	Keigo Otori	鳳 啓吾
+		0,48,104,24,l	profile	Chiaki Amagiri	天霧 千晶
+		112,48,48,24,l	profile	Yuta	雄太
+		0,72,96,24,l	profile	Alnico	アルニコ
+		112,72,112,24,l	profile	Sayaka Amagiri	天霧沙也加
+		0,96,112,24,l	profile	Emiri Matsuoka	松岡えみり
+		112,96,96,24,l	profile	Yuko Toyoda	豊田裕子
+		0,120,112,24,l	profile	Keiichiro Miyazaki	宮崎圭一郎
+		0,144,96,16,l	proflabel	First Meeting	出会い
+		0,160,96,16,l	proflabel	Personality	性格
+		0,176,96,16,l	proflabel	Hobbies	趣味
+		0,192,96,16,l	proflabel	Special Skill	特技
+		112,144,96,16,l	proflabel	Favorite Place	好きな場所
+		112,160,96,16,l	proflabel	Secret	秘密
+		112,176,96,16,l	proflabel	Album	アルバム
