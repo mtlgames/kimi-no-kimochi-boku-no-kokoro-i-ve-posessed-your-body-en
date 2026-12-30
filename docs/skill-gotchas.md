@@ -8,3 +8,8 @@
 - platform-ps1.md: XA archive FAT start fields may count 32-sector interleave blocks, not sectors; a decoded clip that says the wrong line is the sign (start x32).
 - translation.md: voice clips settle name readings no web page gives; faster-whisper `small` on CPU is enough. `medium`/`large` died silently on 4 GB of free RAM and a pipeline hid the exit code.
 - translation.md: `batches.py lint` skipped rows that hold only dots and marks, so they stayed Japanese full-width; the copy here has `punct`, and lint counts every visible row.
+- graphics.md: pixel fonts must be drawn at their native size (Ark Pixel 10/12, Micro 5 at 11, Jersey 10 at 18.67); any other size blurs or drops strokes.
+- graphics.md: captions baked over artwork: look for the clean picture elsewhere on the disc (SIFT match against backgrounds and sprites, then an affine per layer) before inpainting. 33 of 37 ending cards came back this way.
+- graphics.md: replaced labels are often wider than the Japanese; the menu sprite tables in the executable (u, v, w, h, offset) can move them, so list the needed records while drawing, not at insertion.
+- graphics.md: pictures can contradict the text translation (a "motorcycle" that is a car on its magazine page). Check every picture against the lines that mention it.
+- translation.md: several codex reviews at once can crash with "memory allocation failed" on 16 GB; rerun that report alone, the report file stays empty.

@@ -110,7 +110,7 @@ Titles of the in-game dictionary entries (the highlighted words in dialogue) are
 | 調伏 | subjugation / subjugat | — | exorcising; the book is "All About Subjugation" | |
 | 共犯者 | partner in crime / partners in crime | — | Emiri to the hero | |
 | 絶対正義 | Absolute Justice | — | the TV show "Absolute Justice: Shiro Hibiki" | |
-| 雷神号 | Raijin-go | — | Hibiki's motorcycle, and the coin bank | |
+| 雷神号 | Raijin-go | — | Hibiki's car (red, open; seen in `EF034`; サイドシート = passenger seat), and the coin bank | |
 | 忌垣 | imigaki | — | | |
 | 人形代 | hitokatashiro | — | | |
 | 癸 | Mizunoto | — | | |

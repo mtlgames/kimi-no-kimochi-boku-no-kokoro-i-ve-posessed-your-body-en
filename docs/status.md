@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 6. Translate, not started (phase 5 passed 2026-12-30).
+- **Phase:** 7. Insert, fit, check, not started (phase 6 passed 2026-12-30).
 - **Done:** phase 0 setup; phase 1 research and recon (`docs/re/`); phase 2 debug tool complete:
   - Cold-boot warp (`tools/debug/warp.lua`, zero `--debugger` overhead, supports 31 named scenes + dynamic `spc:<NAME>`
     for any of the 256 `.SPC` scripts and `ending:<N>` for all 28 endings + `FAST`/`UNLOCK` options).
@@ -30,14 +30,39 @@ Updated at the end of every session. Keep it to what the next session needs; his
   Both boxes.py checks reported zero problems. 31/31 cold-boot scenes, 3/3 saves, extra routes including
   quiz and scrolling diary, BIOS card title, ASCII and seven-row stress probes passed. 15 tests green.
   See [markers](re/markers.md) and [widths](boxes.tsv). Current build is a marker disc. Plain build is identity.
-- **Next:** phase 6 — set up batches, control and fit lint against the measured budgets, glossary, independent
-  reviews and story pass. Redraw the graphics survey in parallel. Keep engine fields coordinated with
-  translation (names, secret staff keys, tab labels, debug digits, BIOS title). For final insertion, handle
-  the family-first name UI and verify each secret and dynamic expression. The tour samples layouts, not all
-  script branches. Japanese artwork is expected here.
+- **Phase 6 done:** `python -X utf8 tools/phase6.py` passed (lint, story-pass verdicts, graphics).
+  - Text: all 12,633 rows of `script/scenario.tsv` and `script/system.tsv` are English. Every batch (b001-b087) and all
+    37 story chapters were reviewed independently by codex. All Critical and Important story findings are applied (`DIC_0203` shortened to fit)
+    and nearly all Minor ones; skipped were a few that broke a box width or glossary rule. The 18 chapters marked
+    `fixed` were not reviewed a second time. `tools/review.py` runs the reviews,
+    `tools/findings.py` turns a report into a fix file, `tools/batches.py fix` checks and applies it.
+  - Graphics: all 108 surveyed images have an English version, specified in `gfx/*.tsv` + `gfx/styles.json` and drawn by
+    `tools/gfx.py` (previews in `work/gfx/out/`). Ending cards get their artwork back from the game's own backgrounds and
+    sprites (`gfx/sources.tsv`). Checked only as preview images so far, not in the game.
+- **Next:** phase 7, put it all in the build. The plain build is still the Japanese identity build.
+  1. `tools/english.py` inserts dialogue so far; extend it to system rows (dictionary with `patches.DICTIONARY`, profiles,
+     diary, schedule with `patches.SCHEDULE`, not tested yet, EXE messages, sound test).
+  2. `DIARY.DAT`: rewrite the pointer table (450 u32 from +4, text from 0x70C, two zero bytes after each entry, the last
+     pointer = header word), since English entries have free length.
+  3. Graphics: `gfx.redrawn()` + `gfx.replace()` per archive, then `patches.sprites(exe, gfx/cells.txt)`. Without the sprite
+     patches the save card and profile labels are cut. The unselected move-map labels are drawn at half width by the game:
+     check they can be read.
+  4. PS1 card title: move the string to 0x80043A1C, patch the `lui`/`addiu` at 0x80079A40/44; 31 full-width characters,
+     "Kimi no Kimochi, Boku no Kokoro".
+  5. Name entry (family name first in Japanese), and the secret staff keys: `SECRET` in `tools/insert.py` must match what
+     the English S_URA rows tell the player to type.
+  6. `DIC_0000` has a blank first row in the original.
+  7. Make the English build the default, keep the identity build as a test, then `romdiff`, fit and one-command check.
 - **Open bugs:** none.
 - **Not checked:** keyboard input in the emulator's own window (needs a person at the machine).
-- **Waiting on the user:** non-blocking note on `VOICE/OP.STR`: it is a 141.8 s vocal Japanese opening song (*Melody*)
-  with Japanese lyrics baked into the video frames and no spoken dialogue; re-encoding it would carry ~49 MB of original
-  footage in the patch (above `patchaudit.py`'s 16 MB limit). Default plan unless told otherwise: leave `OP.STR`
-  unmodified (or add lightweight runtime subtitles over the STR player in Phase 5/6).
+- **Waiting on the user:** nothing blocking. Worth a look when convenient:
+  - **Adapted lines (D14):** the cast are high-school students, so lines that described them sexually were rewritten as
+    non-sexual comedy; the scenes, facts and choices stay. All rows are listed in `docs/adapted.md`.
+  - Readings that no source or voice clip settles are guesses: the hero's default first name (Hyota), several staff names
+    in the credits, and the place label for 霊安室 ("Mortuary").
+  - Parts of three pictures are illegible in the original, so their English is ours: the newspaper headline (`EF026`), the
+    brochure small print (`EF025`) and the love letter (`EF063`).
+  - `VOICE/OP.STR` is a 141.8 s vocal Japanese opening song (*Melody*)
+    with Japanese lyrics baked into the video frames and no spoken dialogue; re-encoding it would carry ~49 MB of original
+    footage in the patch (above `patchaudit.py`'s 16 MB limit). Default plan unless told otherwise: leave `OP.STR`
+    unmodified (or add lightweight runtime subtitles over the STR player in Phase 5/6).
