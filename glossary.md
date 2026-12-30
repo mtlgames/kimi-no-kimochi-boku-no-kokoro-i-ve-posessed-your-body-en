@@ -88,7 +88,7 @@ Titles of the in-game dictionary entries (the highlighted words in dialogue) are
 |---|---|---|---|---|
 | 憑依 | possess / possession / possessed / possessing | — | The hero's power | |
 | 御神刀 / ご神刀 | Sacred Blade | — | | |
-| 大祭 | Grand Festival | — | shrine festival on the 19th | |
+| 大祭 | Grand Festival / Festival | — | shrine festival on the 19th; the full name except in the schedule label | |
 | お神酒 | sacred sake | — | | |
 | 式神 | shikigami | — | | |
 | 依代 | yorishiro | — | the vessel an evil spirit is sealed in | |
@@ -126,6 +126,27 @@ Titles of the in-game dictionary entries (the highlighted words in dialogue) are
 | 振り向いてＡＧＡＩＮ | Look Back AGAIN | — | film | |
 | コミック＝トレジャー | Comic Treasure | — | doujin event | |
 | ダイノバイザー | Dyno-Visor | — | | |
+| 共犯者さん | Mr. Partner in Crime | — | Emiri to the hero (E0010008_0037, DIARY_0078) | |
+| 本の森 | Forest of Books | — | bookstore | |
+| ラフ・ダイアモンド | Rough Diamond | — | music magazine | |
+| 理科室 | science room | — | | |
+| 音楽練習室 | music practice room | — | | |
+| 裕子先輩 | Yuko-senpai | — | Aya to Yuko | |
+| 遠野 | Tono | — | a classmate | |
+| 大逆転 | great reversal | — | the oracle, E0004001_0070; quoted again in E0015001_0058 | |
+| 運命を信じる | believe in fate / believes in fate | — | Emiri's route, called back later | |
+| 休息モード | rest mode | — | | |
+| 実力テスト | achievement test / music test | — | the music one in A0043000 | |
+| 奉納殿 | offering hall | — | shrine building | |
+| 神殿 | sanctuary | — | shrine building | |
+| 結界 | barrier | — | | |
+| ご神木 | sacred tree | — | | |
+| 屋形船 | pleasure boat / the boat | — | in full at first mention | |
+| まんじゅう | manju | — | never "buns" | |
+| 四尺玉 | four-foot shell | — | the giant firework | |
+| 仕込み杖 | sword cane | — | | |
+| 東京トレジャーアイランド | Tokyo Treasure Island | — | | |
+| 美奈ちゃん | Mina-chan | — | classmate | |
 
 ## Decisions from earlier batches
 - 2026-12-30: 天霧 is "Amagiri" and 鳳 "Otori" in the voice clips. The earlier "Amagi" was a guess.

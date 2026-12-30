@@ -27,9 +27,9 @@ FACES = {
 # box: (characters per row, rows) of English; 0 rows = no limit (dialogue gets extra boxes at insertion)
 BOXES = {
     "message": (34, 0), "portrait": (32, 0), "messselect": (34, 1), "messselect2": (34, 1), "quiz": (34, 1),
-    "fukidashi": (8, 1), "dictionary": (26, 6), "diary": (26, 0), "profile": (36, 7), "schedule": (16, 1),
-    "sound_test": (26, 1), "save_slot": (32, 1), "memory_card": (32, 1), "name_entry": (20, 1),
-    "card_title": (19, 1), "default_name": (8, 1), "counter": (2, 1),
+    "fukidashi": (8, 1), "dictionary": (26, 6), "diary": (26, 0), "profile": (36, 7), "schedule": (20, 1),
+    "sound_test": (26, 1), "save_slot": (32, 1), "memory_card": (32, 1), "name_entry": (20, 6),
+    "card_title": (31, 1), "default_name": (8, 1), "counter": (2, 1),
 }
 CELLS = {"dictionary": 13, "diary": 13, "profile": 18}
 

@@ -26,6 +26,12 @@ DICTIONARY = [
     (0x80055E54, 0x000520C0, 0x00052080),  # row pitch 16 + 7 -> 16 + 3
 ]
 
+# Schedule labels: the row is one sprite of 8 cells, now 10 (20 characters), inside the highlight bar.
+SCHEDULE = [
+    (0x80069A5C, 0x24020080, 0x240200A0),
+    (0x80069AE4, 0x24020080, 0x240200A0),
+]
+
 
 def apply(exe, patches):
     for address, old, new in patches:

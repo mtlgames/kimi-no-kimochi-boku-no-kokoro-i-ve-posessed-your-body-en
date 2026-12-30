@@ -880,42 +880,42 @@ PROF_0062	profile		幼稚園の頃から空手をやっていて、今やイン�
 PROF_0063	profile		料理も黒帯？小さい頃から僕の為に料理を作ってくれていたので、いつの間にか達人級の腕前になってしまったらしい。家庭的な料理が得意で『勇花特製ピリカラ・ロールキャベツ』が自慢の逸品。　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　		PROF.DAT	3F0C
 PROF_0064	profile		海辺が好きで、シーズンを問わずにサイクリングや、時にはランニングで海まで行くこともある。　　　　　　　　　　特に大好きなのは夏の海で『あつ～い』太陽の下で、一日中はしゃぎまわっている。　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　		PROF.DAT	4008
 PROF_0065	profile		勇花のチャームポイントである、大きくて黄色いリボン。　　　　　　　　　　シワができないように手洗いとアイロン掛けをするのが日課となっている。　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　		PROF.DAT	4104
-SCHEDULE_0001	schedule		お神酒買い出し　		SCHEDULE.DAT	10
-SCHEDULE_0002	schedule		プリント届ける　		SCHEDULE.DAT	30
-SCHEDULE_0003	schedule		勇花と占い　　　		SCHEDULE.DAT	50
-SCHEDULE_0004	schedule		神社で占い　　　		SCHEDULE.DAT	70
-SCHEDULE_0005	schedule		サイクリング　　		SCHEDULE.DAT	90
-SCHEDULE_0008	schedule		爺ちゃんのお見舞		SCHEDULE.DAT	B0
-SCHEDULE_0010	schedule		爺ちゃんのお見舞		SCHEDULE.DAT	D0
-SCHEDULE_0011	schedule		大祭とＩＨ　　　		SCHEDULE.DAT	F0
-SCHEDULE_0014	schedule		デパートで買い物		SCHEDULE.DAT	110
-SCHEDULE_0015	schedule		委員長と買い物　		SCHEDULE.DAT	130
-SCHEDULE_0019	schedule		勇花が番台　　　		SCHEDULE.DAT	150
-SCHEDULE_0020	schedule		勇花が番台　　　		SCHEDULE.DAT	170
-SCHEDULE_0021	schedule		勇花の秘密　　　		SCHEDULE.DAT	190
-SCHEDULE_0022	schedule		勇花と下校　　　		SCHEDULE.DAT	1B0
-SCHEDULE_0023	schedule		勇花が番台　　　		SCHEDULE.DAT	1D0
-SCHEDULE_0027	schedule		勇花が番台　　　		SCHEDULE.DAT	1F0
-SCHEDULE_0031	schedule		えみりとの約束　		SCHEDULE.DAT	210
-SCHEDULE_0032	schedule		えみりとの約束　		SCHEDULE.DAT	230
-SCHEDULE_0033	schedule		えみりとの約束　		SCHEDULE.DAT	250
-SCHEDULE_0034	schedule		えみり手術　　　		SCHEDULE.DAT	270
-SCHEDULE_0037	schedule		ライフガード　　		SCHEDULE.DAT	290
-SCHEDULE_0038	schedule		裕子銭湯　　　　		SCHEDULE.DAT	2B0
-SCHEDULE_0039	schedule		身体測定　　　　		SCHEDULE.DAT	2D0
-SCHEDULE_0040	schedule		花火大会　　　　		SCHEDULE.DAT	2F0
-SCHEDULE_0041	schedule		修学旅行　　　　		SCHEDULE.DAT	310
-SCHEDULE_0042	schedule		修学旅行　　　　		SCHEDULE.DAT	330
-SCHEDULE_0043	schedule		修学旅行　　　　		SCHEDULE.DAT	350
-SCHEDULE_0050	schedule		啓吾と勇花デート		SCHEDULE.DAT	370
-SCHEDULE_0051	schedule		裕子先生とデート		SCHEDULE.DAT	390
-SCHEDULE_0052	schedule		えみり映画鑑賞　		SCHEDULE.DAT	3B0
-SCHEDULE_0053	schedule		勇花の怪しい動き		SCHEDULE.DAT	3D0
-SCHEDULE_0054	schedule		勇花が番台　　　		SCHEDULE.DAT	3F0
-SCHEDULE_0055	schedule		勇花が番台　　　		SCHEDULE.DAT	410
-SCHEDULE_0056	schedule		お神酒買い出し　		SCHEDULE.DAT	430
-SCHEDULE_0057	schedule		アルニコとお風呂		SCHEDULE.DAT	450
-SCHEDULE_0058	schedule		勇花と啓吾映画　		SCHEDULE.DAT	470
+SCHEDULE_0001	schedule		お神酒買い出し　	Buy sacred sake	SCHEDULE.DAT	10
+SCHEDULE_0002	schedule		プリント届ける　	Deliver the handouts	SCHEDULE.DAT	30
+SCHEDULE_0003	schedule		勇花と占い　　　	Fortunes with Yuuka	SCHEDULE.DAT	50
+SCHEDULE_0004	schedule		神社で占い　　　	Fortunes at shrine	SCHEDULE.DAT	70
+SCHEDULE_0005	schedule		サイクリング　　	Cycling trip	SCHEDULE.DAT	90
+SCHEDULE_0008	schedule		爺ちゃんのお見舞	Visit Grandpa	SCHEDULE.DAT	B0
+SCHEDULE_0010	schedule		爺ちゃんのお見舞	Visit Grandpa	SCHEDULE.DAT	D0
+SCHEDULE_0011	schedule		大祭とＩＨ　　　	Festival/Inter-High	SCHEDULE.DAT	F0
+SCHEDULE_0014	schedule		デパートで買い物	Department store	SCHEDULE.DAT	110
+SCHEDULE_0015	schedule		委員長と買い物　	Shop with Class Rep	SCHEDULE.DAT	130
+SCHEDULE_0019	schedule		勇花が番台　　　	Yuuka in the booth	SCHEDULE.DAT	150
+SCHEDULE_0020	schedule		勇花が番台　　　	Yuuka in the booth	SCHEDULE.DAT	170
+SCHEDULE_0021	schedule		勇花の秘密　　　	Yuuka's secret	SCHEDULE.DAT	190
+SCHEDULE_0022	schedule		勇花と下校　　　	Walk home with Yuuka	SCHEDULE.DAT	1B0
+SCHEDULE_0023	schedule		勇花が番台　　　	Yuuka in the booth	SCHEDULE.DAT	1D0
+SCHEDULE_0027	schedule		勇花が番台　　　	Yuuka in the booth	SCHEDULE.DAT	1F0
+SCHEDULE_0031	schedule		えみりとの約束　	Promise to Emiri	SCHEDULE.DAT	210
+SCHEDULE_0032	schedule		えみりとの約束　	Promise to Emiri	SCHEDULE.DAT	230
+SCHEDULE_0033	schedule		えみりとの約束　	Promise to Emiri	SCHEDULE.DAT	250
+SCHEDULE_0034	schedule		えみり手術　　　	Emiri's surgery	SCHEDULE.DAT	270
+SCHEDULE_0037	schedule		ライフガード　　	Lifeguard course	SCHEDULE.DAT	290
+SCHEDULE_0038	schedule		裕子銭湯　　　　	Yuko at bathhouse	SCHEDULE.DAT	2B0
+SCHEDULE_0039	schedule		身体測定　　　　	Physical exam	SCHEDULE.DAT	2D0
+SCHEDULE_0040	schedule		花火大会　　　　	Fireworks Festival	SCHEDULE.DAT	2F0
+SCHEDULE_0041	schedule		修学旅行　　　　	School trip	SCHEDULE.DAT	310
+SCHEDULE_0042	schedule		修学旅行　　　　	School trip	SCHEDULE.DAT	330
+SCHEDULE_0043	schedule		修学旅行　　　　	School trip	SCHEDULE.DAT	350
+SCHEDULE_0050	schedule		啓吾と勇花デート	Keigo & Yuuka's date	SCHEDULE.DAT	370
+SCHEDULE_0051	schedule		裕子先生とデート	Yuko-sensei: date	SCHEDULE.DAT	390
+SCHEDULE_0052	schedule		えみり映画鑑賞　	Movie with Emiri	SCHEDULE.DAT	3B0
+SCHEDULE_0053	schedule		勇花の怪しい動き	Yuuka acting odd	SCHEDULE.DAT	3D0
+SCHEDULE_0054	schedule		勇花が番台　　　	Yuuka in the booth	SCHEDULE.DAT	3F0
+SCHEDULE_0055	schedule		勇花が番台　　　	Yuuka in the booth	SCHEDULE.DAT	410
+SCHEDULE_0056	schedule		お神酒買い出し　	Buy sacred sake	SCHEDULE.DAT	430
+SCHEDULE_0057	schedule		アルニコとお風呂	Bath with Alnico	SCHEDULE.DAT	450
+SCHEDULE_0058	schedule		勇花と啓吾映画　	Yuuka & Keigo: movie	SCHEDULE.DAT	470
 STEST_0000	sound_test		HEARTLINE	HEARTLINE	STEST.DAT	D
 STEST_0001	sound_test		LANGUID A BREAST	LANGUID A BREAST	STEST.DAT	39
 STEST_0002	sound_test		THE RUBBISH	THE RUBBISH	STEST.DAT	65
@@ -937,136 +937,136 @@ STEST_0017	sound_test		SPECIMEN MUSIC	SPECIMEN MUSIC	STEST.DAT	2F9
 STEST_0018	sound_test		OCCUR TO MIND	OCCUR TO MIND	STEST.DAT	325
 STEST_0019	sound_test		BATTLE	BATTLE	STEST.DAT	351
 STEST_0020	sound_test		CHANCE OF VICTORY	CHANCE OF VICTORY	STEST.DAT	37D
-STEST_0021	sound_test		ひろったぁ！		STEST.DAT	3A9
-STEST_0022	sound_test		メリーゴーランド		STEST.DAT	3D5
-STEST_0023	sound_test		おやっ？		STEST.DAT	401
-STEST_0024	sound_test		トランペットのれんしゅう		STEST.DAT	42D
-STEST_0025	sound_test		きみぼくぶるーす		STEST.DAT	459
-STEST_0026	sound_test		アルニコのテーマ		STEST.DAT	485
-STEST_0027	sound_test		ほのぼの		STEST.DAT	4B1
-STEST_0028	sound_test		うっふん		STEST.DAT	4DD
-STEST_0029	sound_test		ふりむいてアゲイン		STEST.DAT	509
-STEST_0030	sound_test		HIBIKI SHIROU	HIBIKI SHIROU	STEST.DAT	535
-STEST_0031	sound_test		サイクリング		STEST.DAT	561
+STEST_0021	sound_test		ひろったぁ！	FOUND IT!	STEST.DAT	3A9
+STEST_0022	sound_test		メリーゴーランド	MERRY-GO-ROUND	STEST.DAT	3D5
+STEST_0023	sound_test		おやっ？	OH MY?	STEST.DAT	401
+STEST_0024	sound_test		トランペットのれんしゅう	TRUMPET PRACTICE	STEST.DAT	42D
+STEST_0025	sound_test		きみぼくぶるーす	KIMIBOKU BLUES	STEST.DAT	459
+STEST_0026	sound_test		アルニコのテーマ	ALNICO'S THEME	STEST.DAT	485
+STEST_0027	sound_test		ほのぼの	HEARTWARMING	STEST.DAT	4B1
+STEST_0028	sound_test		うっふん	OOH LA LA	STEST.DAT	4DD
+STEST_0029	sound_test		ふりむいてアゲイン	LOOK BACK AGAIN	STEST.DAT	509
+STEST_0030	sound_test		HIBIKI SHIROU	SHIRO HIBIKI	STEST.DAT	535
+STEST_0031	sound_test		サイクリング	CYCLING	STEST.DAT	561
 STEST_0032	sound_test		BECOME TENSE	BECOME TENSE	STEST.DAT	58D
 STEST_0033	sound_test		MELODY (MUSICAL BOX)	MELODY (MUSICAL BOX)	STEST.DAT	5B9
 STEST_0034	sound_test		SCHOOL	SCHOOL	STEST.DAT	5E5
 STEST_0035	sound_test		TOWN	TOWN	STEST.DAT	611
 STEST_0036	sound_test		GAME OVER 1	GAME OVER 1	STEST.DAT	63D
 STEST_0037	sound_test		GAME OVER 2	GAME OVER 2	STEST.DAT	669
-STEST_0038	sound_test		MELODY (GUITER SHORT)	MELODY (GUITER SHORT)	STEST.DAT	695
+STEST_0038	sound_test		MELODY (GUITER SHORT)	MELODY (GUITAR SHORT)	STEST.DAT	695
 STEST_0039	sound_test		MOURNFUL SMILE	MOURNFUL SMILE	STEST.DAT	6C1
 STEST_0040	sound_test		MAKE OUT WITH RELATIONS	MAKE OUT WITH RELATIONS	STEST.DAT	6ED
 STEST_0041	sound_test		MELODY	MELODY	STEST.DAT	719
 STEST_0042	sound_test		MELODY (KARAOKE)	MELODY (KARAOKE)	STEST.DAT	745
-STEST_0043	sound_test		MELODY (GUITER ONLY)	MELODY (GUITER ONLY)	STEST.DAT	771
+STEST_0043	sound_test		MELODY (GUITER ONLY)	MELODY (GUITAR ONLY)	STEST.DAT	771
 STEST_0044	sound_test		MELODY (CRY)	MELODY (CRY)	STEST.DAT	79D
 STEST_0045	sound_test		BOUNDS OF UNLIMITED	BOUNDS OF UNLIMITED	STEST.DAT	7C9
-STEST_0046	sound_test		くるまのなかのおと		STEST.DAT	7F5
-STEST_0047	sound_test		がっこうのチャイム		STEST.DAT	821
-STEST_0048	sound_test		うみ１		STEST.DAT	84D
-STEST_0049	sound_test		うみ２		STEST.DAT	879
-STEST_0050	sound_test		やすみじかん１		STEST.DAT	8A5
-STEST_0051	sound_test		やすみじかん２		STEST.DAT	8D1
-STEST_0052	sound_test		やすみじかん３		STEST.DAT	8FD
-STEST_0053	sound_test		こうさてん		STEST.DAT	929
-STEST_0054	sound_test		からてぶのランニング		STEST.DAT	955
-STEST_0055	sound_test		からてぶのれんしゅう		STEST.DAT	981
-STEST_0056	sound_test		ごしんとう		STEST.DAT	9AD
-STEST_0057	sound_test		しんぞう１		STEST.DAT	9D9
-STEST_0058	sound_test		しんぞう２		STEST.DAT	A05
+STEST_0046	sound_test		くるまのなかのおと	INSIDE THE CAR	STEST.DAT	7F5
+STEST_0047	sound_test		がっこうのチャイム	SCHOOL CHIME	STEST.DAT	821
+STEST_0048	sound_test		うみ１	SEA 1	STEST.DAT	84D
+STEST_0049	sound_test		うみ２	SEA 2	STEST.DAT	879
+STEST_0050	sound_test		やすみじかん１	BREAK TIME 1	STEST.DAT	8A5
+STEST_0051	sound_test		やすみじかん２	BREAK TIME 2	STEST.DAT	8D1
+STEST_0052	sound_test		やすみじかん３	BREAK TIME 3	STEST.DAT	8FD
+STEST_0053	sound_test		こうさてん	INTERSECTION	STEST.DAT	929
+STEST_0054	sound_test		からてぶのランニング	KARATE TEAM RUNNING	STEST.DAT	955
+STEST_0055	sound_test		からてぶのれんしゅう	KARATE TEAM PRACTICE	STEST.DAT	981
+STEST_0056	sound_test		ごしんとう	SACRED BLADE	STEST.DAT	9AD
+STEST_0057	sound_test		しんぞう１	HEARTBEAT 1	STEST.DAT	9D9
+STEST_0058	sound_test		しんぞう２	HEARTBEAT 2	STEST.DAT	A05
 STEST_0059	sound_test		IN THE DARK	IN THE DARK	STEST.DAT	A31
 STEST_0060	sound_test		HELL...	HELL...	STEST.DAT	A5D
-STEST_0061	sound_test		かんせい		STEST.DAT	A89
-STEST_0062	sound_test		ことり		STEST.DAT	AB5
-STEST_0063	sound_test		ざわめき１		STEST.DAT	AE1
-STEST_0064	sound_test		ざわめき２		STEST.DAT	B0D
+STEST_0061	sound_test		かんせい	CHEERING	STEST.DAT	A89
+STEST_0062	sound_test		ことり	BIRDS	STEST.DAT	AB5
+STEST_0063	sound_test		ざわめき１	CROWD 1	STEST.DAT	AE1
+STEST_0064	sound_test		ざわめき２	CROWD 2	STEST.DAT	B0D
 STEST_0065	sound_test		TENSION	TENSION	STEST.DAT	B39
-STEST_0066	sound_test		ポルターガイスト		STEST.DAT	B65
-STEST_0067	sound_test		インターハイのかんせい		STEST.DAT	B91
-STEST_0068	sound_test		プール		STEST.DAT	BBD
-STEST_0069	sound_test		せんとう　うんりゅう		STEST.DAT	BE9
-STEST_0070	sound_test		はなびたいかい		STEST.DAT	C15
-STEST_0071	sound_test		バレーボール		STEST.DAT	C41
-STEST_0072	sound_test		きゅうきゅうしゃ		STEST.DAT	C6D
-STEST_0073	sound_test		すいじょうバス		STEST.DAT	C99
-STEST_0074	sound_test		こうじょう		STEST.DAT	CC5
-STEST_0075	sound_test		ハウリング		STEST.DAT	CF1
+STEST_0066	sound_test		ポルターガイスト	POLTERGEIST	STEST.DAT	B65
+STEST_0067	sound_test		インターハイのかんせい	INTER-HIGH CHEERING	STEST.DAT	B91
+STEST_0068	sound_test		プール	POOL	STEST.DAT	BBD
+STEST_0069	sound_test		せんとう　うんりゅう	UNRYU BATHHOUSE	STEST.DAT	BE9
+STEST_0070	sound_test		はなびたいかい	FIREWORKS FESTIVAL	STEST.DAT	C15
+STEST_0071	sound_test		バレーボール	VOLLEYBALL	STEST.DAT	C41
+STEST_0072	sound_test		きゅうきゅうしゃ	AMBULANCE	STEST.DAT	C6D
+STEST_0073	sound_test		すいじょうバス	WATER BUS	STEST.DAT	C99
+STEST_0074	sound_test		こうじょう	FACTORY	STEST.DAT	CC5
+STEST_0075	sound_test		ハウリング	MIC FEEDBACK	STEST.DAT	CF1
 STEST_0076	sound_test		CHAOS	CHAOS	STEST.DAT	D1D
-STEST_0077	sound_test		くうこう		STEST.DAT	D49
-STEST_0078	sound_test		ゆうかのランニング		STEST.DAT	D75
-STEST_0079	sound_test		おばけやしき		STEST.DAT	DA1
-STEST_0080	sound_test		めざましどけい		STEST.DAT	DCD
-STEST_0081	sound_test		るすばんでんわ１		STEST.DAT	DF9
-STEST_0082	sound_test		るすばんでんわ２		STEST.DAT	E25
-STEST_0083	sound_test		かんぜんクリアおめでとう！！		STEST.DAT	E51
-STEST_0084	sound_test		めざましどけい		STEST.DAT	E7D
-STEST_0085	sound_test		るすばんでんわ１		STEST.DAT	EA9
-STEST_0086	sound_test		るすばんでんわ２		STEST.DAT	ED5
-STEST_0087	sound_test		かんぜんクリアおめでとう！！		STEST.DAT	F01
-STEST_0088	sound_test		めざましどけい		STEST.DAT	F2D
-STEST_0089	sound_test		るすばんでんわ１		STEST.DAT	F59
-STEST_0090	sound_test		るすばんでんわ２		STEST.DAT	F85
-STEST_0091	sound_test		かんぜんクリアおめでとう！！		STEST.DAT	FB1
-STEST_0092	sound_test		めざましどけい		STEST.DAT	FDD
-STEST_0093	sound_test		るすばんでんわ１		STEST.DAT	1009
-STEST_0094	sound_test		るすばんでんわ２		STEST.DAT	1035
-STEST_0095	sound_test		かんぜんクリアおめでとう！！		STEST.DAT	1061
-STEST_0096	sound_test		めざましどけい		STEST.DAT	108D
-STEST_0097	sound_test		るすばんでんわ１		STEST.DAT	10B9
-STEST_0098	sound_test		るすばんでんわ２		STEST.DAT	10E5
-STEST_0099	sound_test		かんぜんクリアおめでとう！！		STEST.DAT	1111
+STEST_0077	sound_test		くうこう	AIRPORT	STEST.DAT	D49
+STEST_0078	sound_test		ゆうかのランニング	YUUKA RUNNING	STEST.DAT	D75
+STEST_0079	sound_test		おばけやしき	HAUNTED HOUSE	STEST.DAT	DA1
+STEST_0080	sound_test		めざましどけい	ALARM CLOCK	STEST.DAT	DCD
+STEST_0081	sound_test		るすばんでんわ１	ANSWERING MACHINE 1	STEST.DAT	DF9
+STEST_0082	sound_test		るすばんでんわ２	ANSWERING MACHINE 2	STEST.DAT	E25
+STEST_0083	sound_test		かんぜんクリアおめでとう！！	PERFECT CLEAR! WELL DONE!!	STEST.DAT	E51
+STEST_0084	sound_test		めざましどけい	ALARM CLOCK	STEST.DAT	E7D
+STEST_0085	sound_test		るすばんでんわ１	ANSWERING MACHINE 1	STEST.DAT	EA9
+STEST_0086	sound_test		るすばんでんわ２	ANSWERING MACHINE 2	STEST.DAT	ED5
+STEST_0087	sound_test		かんぜんクリアおめでとう！！	PERFECT CLEAR! WELL DONE!!	STEST.DAT	F01
+STEST_0088	sound_test		めざましどけい	ALARM CLOCK	STEST.DAT	F2D
+STEST_0089	sound_test		るすばんでんわ１	ANSWERING MACHINE 1	STEST.DAT	F59
+STEST_0090	sound_test		るすばんでんわ２	ANSWERING MACHINE 2	STEST.DAT	F85
+STEST_0091	sound_test		かんぜんクリアおめでとう！！	PERFECT CLEAR! WELL DONE!!	STEST.DAT	FB1
+STEST_0092	sound_test		めざましどけい	ALARM CLOCK	STEST.DAT	FDD
+STEST_0093	sound_test		るすばんでんわ１	ANSWERING MACHINE 1	STEST.DAT	1009
+STEST_0094	sound_test		るすばんでんわ２	ANSWERING MACHINE 2	STEST.DAT	1035
+STEST_0095	sound_test		かんぜんクリアおめでとう！！	PERFECT CLEAR! WELL DONE!!	STEST.DAT	1061
+STEST_0096	sound_test		めざましどけい	ALARM CLOCK	STEST.DAT	108D
+STEST_0097	sound_test		るすばんでんわ１	ANSWERING MACHINE 1	STEST.DAT	10B9
+STEST_0098	sound_test		るすばんでんわ２	ANSWERING MACHINE 2	STEST.DAT	10E5
+STEST_0099	sound_test		かんぜんクリアおめでとう！！	PERFECT CLEAR! WELL DONE!!	STEST.DAT	1111
 STEST_0100	sound_test		I LOVE YOU (AYA)	I LOVE YOU (AYA)	STEST.DAT	113D
 STEST_0101	sound_test		I LOVE YOU (CHIAKI)	I LOVE YOU (CHIAKI)	STEST.DAT	1169
-STEST_0102	sound_test		I LOVE YOU (YU-KA)	I LOVE YOU (YU-KA)	STEST.DAT	1195
+STEST_0102	sound_test		I LOVE YOU (YU-KA)	I LOVE YOU (YUUKA)	STEST.DAT	1195
 STEST_0103	sound_test		I LOVE YOU (EMIRI)	I LOVE YOU (EMIRI)	STEST.DAT	11C1
-STEST_0104	sound_test		I LOVE YOU (YU-KO)	I LOVE YOU (YU-KO)	STEST.DAT	11ED
-STEST_0105	sound_test		H!! (AYA)	H!! (AYA)	STEST.DAT	1219
-STEST_0106	sound_test		H!! (CHIAKI)	H!! (CHIAKI)	STEST.DAT	1245
-STEST_0107	sound_test		H!! (YU-KA)	H!! (YU-KA)	STEST.DAT	1271
-STEST_0108	sound_test		H!! (EMIRI)	H!! (EMIRI)	STEST.DAT	129D
-STEST_0109	sound_test		H!! (YU-KO)	H!! (YU-KO)	STEST.DAT	12C9
-EXE_2014	name_entry		ＯＫ？ＹＥＳＮＯよろしいですか？		SLPS_022.71	2014
+STEST_0104	sound_test		I LOVE YOU (YU-KO)	I LOVE YOU (YUKO)	STEST.DAT	11ED
+STEST_0105	sound_test		H!! (AYA)	YOU PERV!! (AYA)	STEST.DAT	1219
+STEST_0106	sound_test		H!! (CHIAKI)	YOU PERV!! (CHIAKI)	STEST.DAT	1245
+STEST_0107	sound_test		H!! (YU-KA)	YOU PERV!! (YUUKA)	STEST.DAT	1271
+STEST_0108	sound_test		H!! (EMIRI)	YOU PERV!! (EMIRI)	STEST.DAT	129D
+STEST_0109	sound_test		H!! (YU-KO)	YOU PERV!! (YUKO)	STEST.DAT	12C9
+EXE_2014	name_entry		ＯＫ？ＹＥＳＮＯよろしいですか？	OK?{line}YES{line}NO{line}Is this okay?	SLPS_022.71	2014
 EXE_2038	name_entry		＿＿＿＿	____	SLPS_022.71	2038
-EXE_2044	name_entry		記号英数ひらがなカタカナ漢字１　漢字２　		SLPS_022.71	2044
-EXE_2070	name_entry		名字を入力して下さい		SLPS_022.71	2070
-EXE_2088	name_entry		名前を入力して下さい		SLPS_022.71	2088
-EXE_22EC	save_slot		　　　　　　　　　は　い・いいえ		SLPS_022.71	22EC
-EXE_2310	save_slot		セーブしなくてもよろしいですか？		SLPS_022.71	2310
-EXE_2334	save_slot		メモリーカードスロットを選んで！		SLPS_022.71	2334
-EXE_2358	save_slot		ここまでの内容をセーブします　　		SLPS_022.71	2358
-EXE_237C	save_slot		選んで下さい　　　　　　　　　　		SLPS_022.71	237C
-EXE_23A0	save_slot		メモリーカードスロットを　　　　		SLPS_022.71	23A0
-EXE_291C	memory_card		正常にアクセスできません　　　　		SLPS_022.71	291C
-EXE_2940	memory_card		正常にセーブされました　　　　　		SLPS_022.71	2940
-EXE_2964	memory_card		ゲームを開始します　　　　　　　		SLPS_022.71	2964
-EXE_2988	memory_card		データのセーブに失敗しました　　		SLPS_022.71	2988
-EXE_29AC	memory_card		セーブしなくてもよろしいですか？		SLPS_022.71	29AC
-EXE_29D0	memory_card		セーブ中にメモリーカードが抜かれ		SLPS_022.71	29D0
-EXE_29F4	memory_card		データをセーブしています　　　　		SLPS_022.71	29F4
-EXE_2A18	memory_card		このデータに上書きしますか？　　		SLPS_022.71	2A18
-EXE_2A3C	memory_card		空きブロックが足りません　　　　		SLPS_022.71	2A3C
-EXE_2A60	memory_card		タイトル画面に戻りますか？　　　		SLPS_022.71	2A60
-EXE_2A84	memory_card		データのロードに失敗しました　　		SLPS_022.71	2A84
-EXE_2AA8	memory_card		接続しなおして下さい　　　　　　		SLPS_022.71	2AA8
-EXE_2ACC	memory_card		メモリーカードが抜かれました　　		SLPS_022.71	2ACC
-EXE_2AF0	memory_card		データを確認しています　　　　　		SLPS_022.71	2AF0
-EXE_2B14	memory_card		　　　　　　　　　は　い・いいえ		SLPS_022.71	2B14
-EXE_2B38	memory_card		このデータをロードしますか？　　		SLPS_022.71	2B38
-EXE_2B5C	memory_card		データがありません　　　　　　　		SLPS_022.71	2B5C
-EXE_2BA4	memory_card		ロードするデータを選んで下さい　		SLPS_022.71	2BA4
-EXE_2BC8	memory_card		ました　接続しなおして下さい　　		SLPS_022.71	2BC8
-EXE_2BEC	memory_card		初期化中にメモリーカードが抜かれ		SLPS_022.71	2BEC
-EXE_2C10	memory_card		初期化は行いませんでした　　　　		SLPS_022.71	2C10
-EXE_2C34	memory_card		初期化中です　　　　　　　　　　		SLPS_022.71	2C34
-EXE_2C58	memory_card		セーブするデータを選んで下さい　		SLPS_022.71	2C58
-EXE_2C7C	memory_card		初期化が終了しました　　　　　　		SLPS_022.71	2C7C
-EXE_2CA0	memory_card		初期化しますか？　は　い・いいえ		SLPS_022.71	2CA0
-EXE_2CC4	memory_card		未初期化のメモリーカードです　　		SLPS_022.71	2CC4
-EXE_2CE8	memory_card		メモリーカードを交換して下さい　		SLPS_022.71	2CE8
-EXE_2D0C	memory_card		メモリーカードが壊れています　　		SLPS_022.71	2D0C
-EXE_2D30	memory_card		メモリーカードを接続して下さい　		SLPS_022.71	2D30
-EXE_2D54	memory_card		メモリーカードがありません　　　		SLPS_022.71	2D54
-EXE_2D78	memory_card		メモリーカードを抜かないで下さい		SLPS_022.71	2D78
-EXE_2D9C	memory_card		メモリーカード確認中です　　　　		SLPS_022.71	2D9C
-EXE_2894	card_title		「君の気持ち、僕のこころ」セーブデータ		SLPS_022.71	2894
+EXE_2044	name_entry		記号英数ひらがなカタカナ漢字１　漢字２　	!?+-{line}0 9{line}ABC{line}abc{line}Aa-Zz{line}aa-zz	SLPS_022.71	2044
+EXE_2070	name_entry		名字を入力して下さい	Enter a last name	SLPS_022.71	2070
+EXE_2088	name_entry		名前を入力して下さい	Enter a first name	SLPS_022.71	2088
+EXE_22EC	save_slot		　　　　　　　　　は　い・いいえ	YES / NO	SLPS_022.71	22EC
+EXE_2310	save_slot		セーブしなくてもよろしいですか？	Are you sure you won't save?	SLPS_022.71	2310
+EXE_2334	save_slot		メモリーカードスロットを選んで！	Choose a memory card slot!	SLPS_022.71	2334
+EXE_2358	save_slot		ここまでの内容をセーブします　　	Your progress will be saved.	SLPS_022.71	2358
+EXE_237C	save_slot		選んで下さい　　　　　　　　　　	memory card slot.	SLPS_022.71	237C
+EXE_23A0	save_slot		メモリーカードスロットを　　　　	Please choose a	SLPS_022.71	23A0
+EXE_291C	memory_card		正常にアクセスできません　　　　	Cannot access it properly.	SLPS_022.71	291C
+EXE_2940	memory_card		正常にセーブされました　　　　　	Saved successfully.	SLPS_022.71	2940
+EXE_2964	memory_card		ゲームを開始します　　　　　　　	The game will now start.	SLPS_022.71	2964
+EXE_2988	memory_card		データのセーブに失敗しました　　	Failed to save the data.	SLPS_022.71	2988
+EXE_29AC	memory_card		セーブしなくてもよろしいですか？	Are you sure you won't save?	SLPS_022.71	29AC
+EXE_29D0	memory_card		セーブ中にメモリーカードが抜かれ	Memory card removed while saving	SLPS_022.71	29D0
+EXE_29F4	memory_card		データをセーブしています　　　　	Saving data...	SLPS_022.71	29F4
+EXE_2A18	memory_card		このデータに上書きしますか？　　	Overwrite this data?	SLPS_022.71	2A18
+EXE_2A3C	memory_card		空きブロックが足りません　　　　	There are not enough free blocks	SLPS_022.71	2A3C
+EXE_2A60	memory_card		タイトル画面に戻りますか？　　　	Return to the title screen?	SLPS_022.71	2A60
+EXE_2A84	memory_card		データのロードに失敗しました　　	Failed to load the data.	SLPS_022.71	2A84
+EXE_2AA8	memory_card		接続しなおして下さい　　　　　　	Please connect it again.	SLPS_022.71	2AA8
+EXE_2ACC	memory_card		メモリーカードが抜かれました　　	The memory card was removed.	SLPS_022.71	2ACC
+EXE_2AF0	memory_card		データを確認しています　　　　　	Checking the data...	SLPS_022.71	2AF0
+EXE_2B14	memory_card		　　　　　　　　　は　い・いいえ	YES / NO	SLPS_022.71	2B14
+EXE_2B38	memory_card		このデータをロードしますか？　　	Load this data?	SLPS_022.71	2B38
+EXE_2B5C	memory_card		データがありません　　　　　　　	There is no data.	SLPS_022.71	2B5C
+EXE_2BA4	memory_card		ロードするデータを選んで下さい　	Please choose data to load.	SLPS_022.71	2BA4
+EXE_2BC8	memory_card		ました　接続しなおして下さい　　	Please reinsert it and try again	SLPS_022.71	2BC8
+EXE_2BEC	memory_card		初期化中にメモリーカードが抜かれ	Card removed while formatting.	SLPS_022.71	2BEC
+EXE_2C10	memory_card		初期化は行いませんでした　　　　	The card was not formatted.	SLPS_022.71	2C10
+EXE_2C34	memory_card		初期化中です　　　　　　　　　　	Formatting...	SLPS_022.71	2C34
+EXE_2C58	memory_card		セーブするデータを選んで下さい　	Please choose data to save.	SLPS_022.71	2C58
+EXE_2C7C	memory_card		初期化が終了しました　　　　　　	Formatting complete.	SLPS_022.71	2C7C
+EXE_2CA0	memory_card		初期化しますか？　は　い・いいえ	Format it?  YES / NO	SLPS_022.71	2CA0
+EXE_2CC4	memory_card		未初期化のメモリーカードです　　	The memory card is unformatted.	SLPS_022.71	2CC4
+EXE_2CE8	memory_card		メモリーカードを交換して下さい　	Please change the memory card.	SLPS_022.71	2CE8
+EXE_2D0C	memory_card		メモリーカードが壊れています　　	The memory card is damaged.	SLPS_022.71	2D0C
+EXE_2D30	memory_card		メモリーカードを接続して下さい　	Please insert a memory card.	SLPS_022.71	2D30
+EXE_2D54	memory_card		メモリーカードがありません　　　	There is no memory card.	SLPS_022.71	2D54
+EXE_2D78	memory_card		メモリーカードを抜かないで下さい	Do not remove the memory card.	SLPS_022.71	2D78
+EXE_2D9C	memory_card		メモリーカード確認中です　　　　	Checking the memory card...	SLPS_022.71	2D9C
+EXE_2894	card_title		「君の気持ち、僕のこころ」セーブデータ	Kimi no Kimochi, Boku no Kokoro	SLPS_022.71	2894

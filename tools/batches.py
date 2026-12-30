@@ -350,7 +350,7 @@ def problems(entry, en, terms):
     if entry.get("box") in LISTS and len(lines(en)) != len(lines(jp)):  # a reflow joined records: blank rows in game
         out.append(f"list has {len(lines(en))} lines, JP {len(lines(jp))}")
         return out + width_problems(entry, en)
-    return out + width_problems(entry, en) + stub(en, jp)
+    return out + width_problems(entry, en) + (stub(en, jp) if entry.get("box") != "name_entry" else [])  # its fields
 
 
 def free(token):
