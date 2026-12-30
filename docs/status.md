@@ -109,7 +109,9 @@ Updated at the end of every session. Keep it to what the next session needs; his
     `docs/release/README.md` placeholder-free, `tools/centre.py` (458 choice rows, 0 off centre), xdelta3 patch re-applied
     to clean Track 1 and verified byte-identical, `patchaudit.py` passed (`carries 4.1 MB`, `ok: no original data found
     in the patch`).
-  - Playable patched disc kept in `build/kimi_en.cue` (`build/kimi_en.bin` CRC32 `77BD3697`, SHA-1
+  - Cleaned after publishing (`clean.py`): `build/`, the playtest folders, the tour frames and the downloaded tools are
+    gone. Before building or emulator work: `python tools/skill.py fetch_emu.py <name>` for each tool, then
+    `python -X utf8 build.py`. The released disc was `build/kimi_en.cue` (`build/kimi_en.bin` CRC32 `77BD3697`, SHA-1
     `9a3be618b80b634fa15db5b8a5ce32af26732a35`; `build/kimi_en_track2.bin` byte-identical to original Track 2).
   - Published on the user's word (D27): public repo, GitHub release `v1.0` with that zip.
 - **Next:** player bug reports (`gh issue list --label bug`).
