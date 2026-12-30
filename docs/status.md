@@ -30,8 +30,8 @@ Updated at the end of every session. Keep it to what the next session needs; his
   Both boxes.py checks reported zero problems. 31/31 cold-boot scenes, 3/3 saves, extra routes including
   quiz and scrolling diary, BIOS card title, ASCII and seven-row stress probes passed. 15 tests green.
   See [markers](re/markers.md) and [widths](boxes.tsv). Current build is a marker disc. Plain build is identity.
-- **Phase 6 done:** `python -X utf8 tools/phase6.py` passed (lint, story-pass verdicts, graphics). Its first review failed;
-  all its findings are fixed.
+- **Phase 6 done:** `python -X utf8 tools/phase6.py` passed (lint, story-pass verdicts, graphics, movie captions). Two
+  reviews failed; all their findings are fixed.
   - Text: all 12,633 rows of `script/scenario.tsv` and `script/system.tsv` are English. codex reviewed every batch
     (b001-b087) and all 37 story chapters, and reviewed each chapter again after every edit until it said `ok` on the
     present text. The verdict holds the hash of the reviewed chapter; `tools/phase6.py` makes the chapters afresh and
@@ -44,6 +44,12 @@ Updated at the end of every session. Keep it to what the next session needs; his
     `tools/gfx.py` (previews in `work/gfx/out/`). 65 of them are signs, props and dictionary pictures added after the
     review (`gfx/signs.tsv`, D15). Ending cards get their artwork back from the game's own backgrounds and sprites
     (`gfx/sources.tsv`). Checked only as preview images so far, not in the game.
+  - The magazine page `EF034` is English in all three pictures that show it: `T_04` gets it bent onto the desk
+    (`gfx/meshes.tsv`), `END013` takes it over from `T_04`. `tools/gfx.py --check` now also tests single places in a picture
+    (survey section 5), clear rects that cut a glyph (reviewed neighbours: `gfx/neighbours.tsv`) and changes outside the
+    declared rects.
+  - Opening movie: the 11 lyric lines have timed English in `gfx/movies.tsv` (`tools/movie.py` checks and previews them on
+    the real frames). The code that draws them is not written yet.
 - **Next:** phase 7, put it all in the build. The plain build is still the Japanese identity build.
   1. `tools/english.py` inserts dialogue so far; extend it to system rows (dictionary with `patches.DICTIONARY`, profiles,
      diary, schedule with `patches.SCHEDULE`, not tested yet, EXE messages, sound test).
@@ -58,7 +64,9 @@ Updated at the end of every session. Keep it to what the next session needs; his
      the English S_URA rows tell the player to type.
   6. `DIC_0000` has a blank first row in the original.
   7. Go through `docs/polish.md`, then re-review the chapters it touched.
-  8. Make the English build the default, keep the identity build as a test, then `romdiff`, fit and one-command check.
+  8. Opening lyrics: draw `gfx/movies.tsv` over `VOICE/OP.STR` while it plays (D19; what the overlay must do is at the end of
+     `docs/re/graphics.md`). Check it in the emulator from the first line to the last.
+  9. Make the English build the default, keep the identity build as a test, then `romdiff`, fit and one-command check.
 - **Open bugs:** none.
 - **Not checked:** keyboard input in the emulator's own window (needs a person at the machine).
 - **Waiting on the user:** nothing blocking. Worth a look when convenient:
@@ -69,7 +77,6 @@ Updated at the end of every session. Keep it to what the next session needs; his
   - Parts of three pictures are illegible in the original, so their English is ours: the newspaper headline (`EF026`), the
     brochure small print (`EF025`) and the love letter (`EF063`).
   - Signs in the scenery are redrawn too (D15, D16); lettering that never formed a character is left as it was.
-  - `VOICE/OP.STR` is a 141.8 s vocal Japanese opening song (*Melody*)
-    with Japanese lyrics baked into the video frames and no spoken dialogue; re-encoding it would carry ~49 MB of original
-    footage in the patch (above `patchaudit.py`'s 16 MB limit). Default plan unless told otherwise: leave `OP.STR`
-    unmodified (or add lightweight runtime subtitles over the STR player in Phase 5/6).
+  - The opening movie shows the song's lyrics in Japanese as part of its picture. Plan unless told otherwise (D19): the file
+    stays as it is and the patch draws our English lines over them while it plays. A new encoding would put ~49 MB of the
+    game's footage into the patch.

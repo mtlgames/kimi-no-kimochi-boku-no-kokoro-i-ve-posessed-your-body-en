@@ -11,6 +11,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import extract  # noqa: E402
 import gfx  # noqa: E402
+import movie  # noqa: E402
 import patches  # noqa: E402
 import tim  # noqa: E402
 
@@ -35,6 +36,47 @@ class SignFaces(unittest.TestCase):
             erase(painted, inside, 25, 1)
             self.assertLessEqual(np.abs(painted.astype(int) - face).max(), 12, erase.__name__)
             self.assertTrue((painted[inside == 0] == face[inside == 0]).all())
+
+
+class Coverage(unittest.TestCase):
+    """The checks that look past "the image changed"."""
+
+    def test_place_left_in_japanese(self):
+        old = np.zeros((40, 40, 3), np.uint8)
+        new = old.copy()
+        new[0:10, 0:10] = 255
+        self.assertIsNone(gfx.untouched(old, new, (0, 0, 12, 12)))
+        self.assertEqual(gfx.untouched(old, new, (20, 20, 12, 12)), 0)
+
+    def test_cut_glyph(self):
+        old = np.zeros((20, 40), np.uint8)
+        old[5:9, 4:20] = 3
+        for right, cut in ((18, True), (24, False)):
+            new = old.copy()
+            new[2:12, 2:right] = 0
+            found = gfx.loose_ends(old, new, [("0", 2, 2, right - 2, 10)])
+            self.assertEqual(bool(found), cut)
+
+    def test_changes_outside(self):
+        row = {"erase": "0@2,2,10,10", "text": "A", "box": "14,2,6,10"}
+        old = np.zeros((20, 40), np.uint8)
+        new = old.copy()
+        new[3, 3] = new[3, 15] = 1
+        self.assertEqual(gfx.strays(old, new, [row]), 0)
+        new[3, 30] = 1
+        self.assertEqual(gfx.strays(old, new, [row]), 1)
+
+    def test_movie_cover_joins_the_rows_around_it(self):
+        frame = np.full((240, 320, 3), 100, np.uint8)
+        frame[210:220, 50:200] = 255
+        movie.cover(frame, (0, 201, 320, 28))
+        self.assertTrue((frame == 100).all())
+
+    def test_movie_lines_in_order(self):
+        todo = list(movie.rows())
+        self.assertEqual(movie.check(todo), [])
+        self.assertTrue(movie.check([dict(todo[0], last=todo[1]["first"]), *todo[1:]]))
+        self.assertTrue(movie.check(todo[1:]))
 
 
 @unittest.skipUnless(TREE.exists(), "run tools/unpack.py first")

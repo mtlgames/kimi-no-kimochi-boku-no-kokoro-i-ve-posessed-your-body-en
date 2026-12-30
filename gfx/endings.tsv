@@ -36,7 +36,7 @@ BGT/END011.TIM	art@2,42,318,30;art@24,77,132,30;art@88,113,212,30;art@4,150,240,
 BGT/END012.TIM	art100@10,69,156,30;art@54,109,252,30;art@10,149,302,30	10,70,143,28	end	Aya and I visited	彩と直人さんのお墓参りに一緒に行った。彩は、僕の胸の中で泣いた・・
 		46,110,228,28	end	Naoto-san's grave together.	(same card)
 		121,150,189,28	end	Aya cried in my arms...	(same card)
-BGT/END013.TIM	art@92,109,138,30	99,110,122,28	end	'It's a se-cret.'	『ひ・み・つ』
+BGT/END013.TIM	art@92,109,138,30;carry@160,60,160,130	99,110,122,28	end	'It's a se-cret.'	『ひ・み・つ』 (and the magazine of T_04)
 BGT/END014.TIM	art@10,73,278,30;art@32,113,148,30;art@76,153,234,30	10,74,291,28	end	We enjoyed the school trip together.	修学旅行を一緒に楽しんだ。観覧車の中で、勇花は瞳を閉じた・・・
 		76,114,168,28	end	On the Ferris wheel,	(same card)
 		113,154,197,28	end	Yuuka closed her eyes...	(same card)

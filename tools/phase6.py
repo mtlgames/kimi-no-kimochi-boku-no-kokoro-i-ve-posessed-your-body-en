@@ -1,5 +1,5 @@
 """Phase 6 gate: the whole script passes lint, every story chapter has an ok verdict given on exactly the text the script
-makes today, every surveyed image is redrawn and fits.
+makes today, every surveyed image is redrawn and fits, every surveyed movie caption has its timed English.
 
     python -X utf8 tools/phase6.py"""
 import hashlib
@@ -14,6 +14,7 @@ STEPS = [
     ["tools/batches.py", "lint"],
     ["tools/batches.py", "check"],
     ["tools/gfx.py", "--check"],
+    ["tools/movie.py", "--check"],
     ["tools/skill.py", "qa_gate.py", "check", "work/qa/story/manifest.tsv", "work/qa/story/verdicts"],
 ]
 

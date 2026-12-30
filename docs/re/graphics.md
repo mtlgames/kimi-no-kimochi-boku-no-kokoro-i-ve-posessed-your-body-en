@@ -102,7 +102,7 @@ Added after the phase-6 review: lettering inside the scenery, first left out as 
 | `BGT.NFP` / `E_06.TIM` | 320×240 | Child's sign `あまぐり たべたい` | done |
 | `BGT.NFP` / `E_09A.TIM`, `E_09B.TIM` | 2 × 320×240 | Cinema lamps `非常口`, `出口` | done |
 | `BGT.NFP` / `C_24.TIM`, `NAME_G.TIM` | 2 × 320×240 | Photo book `早瀬由美 写真集 ～夏の想い～` | done |
-| `BGT.NFP` / `T_04.TIM` | 320×240 | Magazine: `アイテム１０`, `正義 響史郎` | done |
+| `BGT.NFP` / `T_04.TIM` | 320×240 | Magazine: the page `EF034` lying on the desk, both sides of the spread | done |
 | `BGT.NFP` / `T_17A.TIM`, `T_17B.TIM` | 2 × 320×240 | Infirmary log `保健室日誌`; comic sound effects `ドカ`, `ビカッ` | done |
 | `BGT.NFP` / `EF030.TIM` | 320×240 | English notebook: Japanese glosses | done |
 | `BGT.NFP` / `EF060A.TIM`, `EF060B.TIM` | 2 × 320×240 | Phone keys `転送`, `ファックス`, `メモリー`, `留守`, `保留` | done |
@@ -111,6 +111,31 @@ Added after the phase-6 review: lettering inside the scenery, first left out as 
 | `SYS.NFP` / `DIC_0036.TIM`, `DIC_0037.TIM` | 2 × 240×160 8bpp | Charts of the ten stems and twelve branches | done |
 | `SYS.NFP` / `DIC_0049.TIM`, `DIC_0050.TIM`, `DIC_0053.TIM`, `DIC_0063.TIM`, `DIC_0064.TIM`, `DIC_0065.TIM`, `DIC_0070.TIM`, `DIC_0071.TIM` | 8 × 240×160 8bpp | `小さな巨人 ミクロマン` logos, `スパイマジシャンシリーズ`, `ミクロマンコマンド` | done |
 | `SYS.NFP` / `DIC_0168.TIM` | 240×160 8bpp | Wrapper `鳥越神社 大祓形代` | done |
+
+### 5. Lettering checked place by place (x,y,w,h)
+
+An image can change and still keep Japanese somewhere else in it. `tools/gfx.py --check` looks at each place below on its
+own: at least a quarter of its pixels must differ from the original. Every copy of the EF034 magazine page is here.
+
+| Archive / File | Place | Japanese text / contents | Status |
+|---|---|---|---|
+| `BGT.NFP` / `EF034.TIM` | 50,122,43,21 | Car bonnet `雷神` (RAIJIN) | done |
+| `BGT.NFP` / `EF034.TIM` | 198,166,102,24 | `絶対正義` (Absolute Justice) | done |
+| `BGT.NFP` / `EF034.TIM` | 205,194,112,36 | `響史郎` (Shiro Hibiki) | done |
+| `BGT.NFP` / `T_04.TIM` | 227,126,33,29 | The same page on the desk: `正義 響史郎` (Justice / Shiro Hibiki) | done |
+| `BGT.NFP` / `T_04.TIM` | 264,111,30,30 | `最後の大放出！`, `激レアアイテム１０` (Final Sale! / 10 Items) | done |
+| `BGT.NFP` / `T_04.TIM` | 178,96,30,32 | The car page's caption lines | done |
+| `BGT.NFP` / `END013.TIM` | 227,134,33,27 | Ending card, the same magazine 8 px lower: `正義 響史郎` | done |
+| `BGT.NFP` / `END013.TIM` | 264,119,30,30 | `最後の大放出！`, `激レアアイテム１０` | done |
+
+### 6. Movies
+
+| File | Size | Japanese text / contents | Status |
+|---|---|---|---|
+| `VOICE/OP.STR` | 320×240, 15 fps | 11 caption lines: the lyrics of the opening song, part of the picture | done |
+
+`done` = timed English in `gfx/movies.tsv`, checked and previewed on the real frames by `tools/movie.py`. Phase 7 draws it
+over the movie while it plays (D19); the player code still has to be written.
 
 ## Kept Japanese or unused (verified, out of redraw scope)
 
@@ -122,9 +147,10 @@ Added after the phase-6 review: lettering inside the scenery, first left out as 
   characters, so there is nothing to translate and nothing a player could read as Japanese text. Everything that forms a
   readable character is in section 4 instead.
   - `BGT.NFP`: menu boards `BGA300`, `A_03`; cinema posters `BG3400` to `BG3402`; posters `BGE400`, `BGE401`; magazines
-    `BG1800`, `BG1801` and the left page of `T_04`; labels `BG4703`, `BG4800` to `BG4802`; signs about 5 px high
-    `BG2903`; brush marks on the grave tablets of `BG7103`; the purple banner of `BGA803`; speech bubbles of `T_17B`.
+    `BG1800`, `BG1801` and the three small lines under `EXTRA RARE` in `T_04` and `END013`; labels `BG4703`, `BG4800` to
+    `BG4802`; signs about 5 px high `BG2903`; brush marks on the grave tablets of `BG7103`; the purple banner of `BGA803`; speech bubbles of `T_17B`.
   - `SYS.NFP`: `DIC_0028`, `DIC_0030`, `DIC_0045`, `DIC_0108`, `DIC_0112`, `DIC_0131`, `DIC_0144`.
+- **A stamp:** the red seal in `BGT.NFP/KAZUSA.TIM`, Nobunaga's name in seal script beside the same name in English (D20).
 - **Unreferenced/unused dev files (0 refs in EXE/SCR/SYS):** `BGT.NFP/TAITL2.TIM`, `OP_TEST.TIM`, `TIME0000.TIM`,
   `OMAKE.TIM`; dev placeholder cards `SYS.NFP/MVB210.TIM`, `MVB211.TIM` (referenced in table? verify in Phase 2).
 
@@ -136,6 +162,14 @@ Added after the phase-6 review: lettering inside the scenery, first left out as 
   bottom** of the video frames (`君の微笑み思い出すたび`, `口ずさむメロディがせつなくて`, ... `時間をとめて`) and the
   title logo at the start. No spoken plot dialogue.
 - **Patch-audit note (`platform-ps1.md` §FMV subtitles):** Re-encoding `OP.STR` carries ~49 MB of original footage in
-  the xdelta patch (exceeds `patchaudit.py`'s 16 MB `MAX_CARRY_MB` limit). Because it is a vocal song (not spoken
-  dialogue), either leave `OP.STR` untouched or overlay English lyric subtitles at runtime via the STR player
-  (`0x800600B8`) — flag as a non-blocking question in `docs/status.md`.
+  the xdelta patch (exceeds `patchaudit.py`'s 16 MB `MAX_CARRY_MB` limit). So the file stays as it is and the English is
+  drawn at run time from the STR player (`0x800600B8`), decided in D19.
+- **What the overlay must do (phase 7), as `tools/movie.py` previews it:** count decoded frames from 0; from `first` to
+  `last` of a row in `gfx/movies.tsv`, before the frame is shown, (1) rebuild the band `0,201,320,28` in each column as
+  a straight blend from the pixel in row 200 to the one in row 229, which removes the caption without a box, (2) draw the
+  English line (white, 2 px dark outline) in `16,200,288,30`. The Japanese fades in and out over about 5 frames; `first`
+  and `last` include its faintest frames, so nothing shows before or after. Not looked into yet: whether the player keeps a
+  whole decoded frame in RAM or sends it to VRAM in slices (then read the band back, or draw it as sprites), and the time
+  left per frame. The 64 KB of free RAM (`exe.md`) hold 11 lines of 288×30 at 2bpp (24 KB).
+- **Skipping:** "Watch the Opening" and the boot sequence may both play this file; the overlay belongs in the player, not
+  in one of its callers.

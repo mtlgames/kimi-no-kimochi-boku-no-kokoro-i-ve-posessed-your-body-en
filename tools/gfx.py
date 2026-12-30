@@ -2,10 +2,13 @@
 
     python -X utf8 tools/gfx.py [GROUP ..]        redraw; previews (Japanese | English) in work/gfx/out/GROUP/
     python -X utf8 tools/gfx.py --check           every "todo"/"done" row of docs/re/graphics.md has its images here,
-                                                  every text fits its box, every image here is in the survey
+                                                  every text fits its box, every image here is in the survey, and
+                                                  the places the survey lists one by one really changed, no clear rect
+                                                  cuts a glyph, nothing changed outside the rects and boxes
 
 gfx/<group>.tsv columns:
-  image   ARCHIVE/FILE.TIM or ARCHIVE/PACK.PAK/FILE.TIM; empty = the image of the row above
+  image   ARCHIVE/FILE.TIM or ARCHIVE/PACK.PAK/FILE.TIM; empty = the image of the row above;
+          `IMAGE#NAME` = a second version of that image that only other pictures use (a mesh), never put on the disc
   erase   rects cleared before drawing, `MODE@x,y,w,h`, joined by `;`   (all of an image's rects first, then its texts)
             N        fill with palette index N (4/8bpp)
             #rrggbb  fill with a colour
@@ -24,6 +27,9 @@ gfx/<group>.tsv columns:
             view     take over what the English version of another picture changed in this rect: thumbnails and other
                      cuts of the same art (gfx/sources.tsv has the picture and its place). Whatever stands in front
                      of it here stays; viewN = how far the two originals may differ (default 60)
+            pageNAME+G  the same for a page lying in the picture, bent as mesh NAME of gfx/meshes.tsv says: what the
+                     English version of the flat page changed, grown by G px and shaded like the page here
+            carry    the same as view for an ending card, whose picture fades out (its first line in gfx/sources.tsv)
             keep     put the original back after the texts are drawn (something in front of the sign)
             art      ending cards: put the artwork under the caption back (gfx/sources.tsv); one rect per line of
                      the caption, all in one cell; artN counts strokes darker than N (default 24; 256 = all)
@@ -38,7 +44,8 @@ gfx/<group>.tsv columns:
 Styles: font (path under fonts/), size, axes (variable fonts), mono (1-bit rendering at the pixel grid), fill (palette
 index, `#rrggbb`, or [[row, index], ..] by row from the box top), rings (outlines from the letter outwards, 1 px each),
 aa (palette index between fill and ring, for smooth edges; not with mono),
-glow [colour, radius] (RGB images), lead (line pitch), stagger (px each line steps right), rotate (degrees), embolden (px), path ([[x, y], ..]:
+glow [colour, radius] (RGB images), emboss [colour, dx, dy] (RGB images: the lit edge of letters pressed into a surface),
+lead (line pitch), stagger (px each line steps right), rotate (degrees), embolden (px), path ([[x, y], ..]:
 one line follows that curve through the image), narrow
 (smallest x scale allowed to make a line fit, default 1)."""
 import argparse
@@ -78,7 +85,7 @@ def rows(group):
 
 
 def groups():
-    return sorted(p.stem for p in GFX.glob("*.tsv") if p.stem != "sources")
+    return sorted(p.stem for p in GFX.glob("*.tsv") if p.stem not in ("sources", "meshes", "movies", "neighbours"))
 
 
 @functools.cache
@@ -119,7 +126,7 @@ class Source:
 
     @functools.lru_cache(None)
     def raw(self, image):
-        parts = image.split("/")
+        parts = image.partition("#")[0].split("/")
         data = self.archive(parts[0])[parts[1]]
         return tim.pak_entries(data)[parts[2]] if len(parts) == 3 else data
 
@@ -307,6 +314,9 @@ def draw_rgb(img, cover, st, box):
         layers.append((grown, colour))
     for alpha, colour in reversed(layers):
         blend(alpha, colour)
+    if "emboss" in st:
+        colour, dx, dy = st["emboss"]
+        blend(cv2.warpAffine(cover, np.float32([[1, 0, dx], [0, 1, dy]]), (w, h)), colour)
     fill = st["fill"]
     blend(cover * st.get("opacity", 1), fill)
     img[y:y + h, x:x + w] = view.round().clip(0, 255).astype(np.uint8)
@@ -445,6 +455,76 @@ def view(rgb, image, source, area, limit):
         rgb[use] = new[use].round().clip(0, 255)
 
 
+@functools.cache
+def meshes():
+    """gfx/meshes.tsv: {mesh: (source picture, its points, the same points on the page that shows it)}."""
+    out = {}
+    for line in (GFX / "meshes.tsv").read_text(encoding="utf-8").splitlines()[1:]:
+        name, image, *point = line.split("\t")
+        out.setdefault(name, (image, []))[1].append([float(v) for v in point])
+    return {name: (image, np.array(p)[:, :2], np.array(p)[:, 2:]) for name, (image, p) in out.items()}
+
+
+def spline(at, value, where):
+    """Thin-plate spline through value[i] at at[i], evaluated at the points `where`."""
+    def bend(a, b):
+        r2 = ((a[:, None] - b[None]) ** 2).sum(2)
+        return np.where(r2 > 0, r2 * np.log(np.maximum(r2, 1e-12)), 0)
+
+    n, flat = len(at), np.c_[np.ones(len(at)), at]
+    w = np.linalg.solve(np.block([[bend(at, at), flat], [flat.T, np.zeros((3, 3))]]), np.r_[value, np.zeros((3, 2))])
+    return bend(where, at) @ w[:n] + np.c_[np.ones(len(where)), where] @ w[n:]
+
+
+def page(rgb, source, area, inside, name, grow):
+    """A page seen lying in the picture: take over what the English version of the flat page changed, bent the same way
+    and shaded like the page (its colour against the flat page's, away from the lettering)."""
+    image, flat, bent = meshes()[name]
+    h, w = inside[area].shape
+    yy, xx = np.mgrid[:h * SS, :w * SS]
+    points = np.stack([area[1].start + (xx.ravel() + .5) / SS - .5, area[0].start + (yy.ravel() + .5) / SS - .5], 1)
+    where = spline(bent, flat, points).reshape(h * SS, w * SS, 2).astype(np.float32)
+
+    def cut(a):
+        a = cv2.remap(a, where[..., 0], where[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        return cv2.resize(a, (w, h), interpolation=cv2.INTER_AREA).astype(np.float32)
+
+    first, last = source.tim(image).rgb(), english(image, source)
+    changed = cut(((np.abs(last.astype(int) - first).max(2) > 24) * 255).astype(np.uint8)) > 40
+    changed = cv2.dilate(changed.astype(np.uint8), FULL, iterations=grow) & inside[area]
+    old, new, now = cut(first), cut(last), rgb[area].astype(np.float32)
+    plain = ((changed == 0) & (inside[area] > 0)).astype(np.float32)[..., None]
+
+    def mean(a):
+        return cv2.GaussianBlur(a * plain, (0, 0), 5)
+
+    shade = ((mean(now) + 1).mean(2) / (mean(old) + 1).mean(2)).clip(.5, 1.05)[..., None]
+    soft = cv2.GaussianBlur(changed.astype(np.float32), (0, 0), .6)[..., None] * inside[area][..., None]
+    rgb[area] = (now * (1 - soft) + new * shade * soft).round().clip(0, 255)
+
+
+def carry(rgb, image, source, area, lettering):
+    """Like `view` for an ending card, whose picture fades out: the changes are faded like the art around them."""
+    name, matrix = art_sources()[image][0]
+    size = (rgb.shape[1], rgb.shape[0])
+    old, new = (cv2.warpAffine(a.astype(np.float32), matrix, size) for a in (source.tim(name).rgb(), english(name, source)))
+    now = rgb.astype(np.float32)
+    changed = cv2.dilate((np.abs(new - old).max(2) > 6).astype(np.uint8), FULL)
+    weight = (1 - lettering).astype(np.float32)
+
+    def mean(a):
+        return cv2.boxFilter(a * weight, -1, (15, 15), normalize=False) / n
+
+    n = cv2.boxFilter(weight, -1, (15, 15), normalize=False) + 1e-3
+    mo, mn = (np.dstack([mean(a[..., c]) for c in range(3)]) for a in (old, now))
+    var = sum(mean(old[..., c] ** 2) for c in range(3)) - (mo ** 2).sum(2)
+    cov = sum(mean(old[..., c] * now[..., c]) for c in range(3)) - (mo * mn).sum(2)
+    fit = (cov / (var + 30)).clip(0, 1)[..., None] * (new - mo) + mn
+    use = np.zeros(changed.shape, bool)
+    use[area] = changed[area] > 0
+    rgb[use] = fit[use].round().clip(0, 255)
+
+
 def english(image, source):
     """The redrawn picture `image`, in RGB."""
     if image not in source.english:
@@ -462,7 +542,7 @@ def nearest(palette, colours):
 
 
 def erase(state, spec, image, source):
-    art = []
+    art, faded = [], []
     for part in filter(None, spec.split(";")):
         mode, rect = part.split("@")
         nums = [int(v) for v in rect.split(",")]
@@ -483,6 +563,11 @@ def erase(state, spec, image, source):
             flat_face(px, inside, *(int(v) for v in mode[4:].split("+")))
         elif re.fullmatch(r"rows\d+\+\d", mode):
             row_face(px, inside, *(int(v) for v in mode[4:].split("+")))
+        elif mode.startswith("page"):
+            name, grow = mode[4:].split("+")
+            page(px, source, area, inside, name, int(grow))
+        elif mode == "carry":
+            faded.append(area)
         elif mode.startswith("view"):
             view(px, image, source, area, int(mode[4:] or 60))
         elif re.fullmatch(r"\d+", mode):
@@ -524,8 +609,13 @@ def erase(state, spec, image, source):
             raise ValueError(f"unknown erase mode {mode!r}")
         if len(nums) != 4:
             px[inside == 0] = whole[inside == 0]
+    lettering = np.zeros(state["px"].shape[:2], np.uint8)
     if art:
-        state["px"][:] = restore_art(state["px"].copy(), image, source, art)
+        before = state["px"].copy()
+        state["px"][:] = restore_art(before, image, source, art)
+        lettering = (before != state["px"]).any(-1).astype(np.uint8)
+    for area in faded:
+        carry(state["px"], image, source, area, lettering)
 
 
 def redraw(image, todo, source, problems):
@@ -582,7 +672,9 @@ def redrawn(source, names=None, problems=None):
         for image, todo in by_image.items():
             if image in out:
                 problems.append(f"{image} is drawn by two groups")
-            out[image] = redraw(image, todo, source, problems)
+            data = redraw(image, todo, source, problems)
+            if "#" not in image:
+                out[image] = data
     return out
 
 
@@ -606,7 +698,7 @@ def survey():
     out = set()
     for line in (ROOT / "docs" / "re" / "graphics.md").read_text(encoding="utf-8").splitlines():
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
-        if len(cells) < 4 or cells[-1] not in ("todo", "done"):
+        if len(cells) < 4 or cells[-1] not in ("todo", "done") or cells[0].endswith(".STR`"):  # movies: tools/movie.py
             continue
         where = re.findall(r"`([^`]+)`", cells[0])
         prefix = where[0].split(".")[0] + ("/" + where[1] if len(where) > 1 and where[1].endswith(".PAK") else "")
@@ -624,6 +716,88 @@ def survey():
     return out
 
 
+def places():
+    """[(image, x, y, w, h)]: the places the survey lists one by one (its second column is a rect)."""
+    out = []
+    for line in (ROOT / "docs" / "re" / "graphics.md").read_text(encoding="utf-8").splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) > 3 and re.fullmatch(r"\d+(,\d+){3}", cells[1]):
+            archive, name = re.findall(r"`([^`]+)`", cells[0])
+            out.append((f"{archive.split('.')[0]}/{name}", *(int(v) for v in cells[1].split(","))))
+    return out
+
+
+def rects(row):
+    """[(mode, x, y, w, h)] of a row's erase column; a polygon gives its bounds."""
+    out = []
+    for part in filter(None, row["erase"].split(";")):
+        mode, rect = part.split("@")
+        nums = [int(v) for v in rect.split(",")]
+        out.append((mode, *(nums if len(nums) == 4 else cv2.boundingRect(np.array(nums, np.int32).reshape(-1, 2)))))
+    return out
+
+
+def loose_ends(old, new, clears):
+    """The plain clear rects whose original strokes go on past the edge and are still there: a glyph cut in half, or a
+    neighbour that touches it (`clears`: rects() of the whole image; pixels are palette indices)."""
+    out = []
+    for mode, x, y, w, h in clears:
+        if not mode.isdigit():
+            continue
+        ink = np.pad(old != int(mode), 1)
+        inside = np.zeros(ink.shape, np.uint8)
+        inside[y + 1:y + h + 1, x + 1:x + w + 1] = 1
+        near = cv2.dilate(inside * ink, FULL).astype(np.uint8)
+        if (near.astype(bool) & (inside == 0) & ink & np.pad(old == new, 1)).any():
+            out.append((x, y, w, h))
+    return out
+
+
+def strays(old, new, todo):
+    """How many pixels changed outside every rect and text box of the image's rows."""
+    allowed = np.zeros(old.shape[:2], bool)
+    for row in todo:
+        soft = 8  # restore_art goes that far past a caption's rect: its halo and the blend
+        areas = [(max(x - soft, 0), max(y - soft, 0), w + 2 * soft, h + 2 * soft) if mode.startswith("art") else (x, y, w, h)
+                 for mode, x, y, w, h in rects(row)] + ([parse_box(row["box"])[0][:4]] if row["text"] else [])
+        for x, y, w, h in areas:
+            allowed[y:y + h, x:x + w] = True
+    changed = old != new
+    return int(((changed.any(-1) if changed.ndim == 3 else changed) & ~allowed).sum())
+
+
+def glyph_problems(source, new):
+    """rectcover for the whole project: glyphs cut by a clear rect (reviewed neighbours: gfx/neighbours.tsv), and pixels
+    changed where nothing was declared."""
+    seen = {tuple(line.split("\t")[:2]) for line in (GFX / "neighbours.tsv").read_text(encoding="utf-8").splitlines()[1:]}
+    out = []
+    by_image = {}
+    for group in groups():
+        for row in rows(group):
+            by_image.setdefault(row["image"], []).append(row)
+    for image, todo in by_image.items():
+        if image not in new:
+            continue
+        old, now = source.tim(image), tim.Tim(new[image])
+        far = strays(old.pixels, now.pixels, todo)
+        if far:
+            out.append(f"{image}: {far} pixels changed outside its rects and boxes")
+        if old.depth in (4, 8):
+            for rect in loose_ends(old.pixels, now.pixels, [r for row in todo for r in rects(row)]):
+                key = (image, ",".join(map(str, rect)))
+                if key not in seen:
+                    out.append(f"{image} at {key[1]}: a stroke goes on past the rect; clear all of it, or list the rect "
+                               "in gfx/neighbours.tsv once you have seen that it belongs to the art beside it")
+    return out
+
+
+def untouched(old, new, rect, share=.25):
+    """The share of the rect's pixels that differ, if it is too small for lettering to have been replaced there."""
+    x, y, w, h = rect
+    part = (old != new)[y:y + h, x:x + w].any(-1).mean()
+    return part if part < share else None
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("groups", nargs="*")
@@ -638,6 +812,11 @@ def main():
         problems += [f"surveyed, not redrawn: {m}" for m in sorted(surveyed - set(new))]
         problems += [f"redrawn, not surveyed: {m}" for m in sorted(set(new) - surveyed)]
         problems += [f"unchanged: {name}" for name, data in new.items() if data == bytes(source.raw(name))]
+        problems += glyph_problems(source, new)
+        for image, *rect in places():
+            part = untouched(source.tim(image).rgb(), tim.Tim(new.get(image, source.raw(image))).rgb(), rect)
+            if part is not None:
+                problems.append(f"{image} at {rect}: only {part:.0%} of the pixels changed, the Japanese may still be there")
     else:
         for image, data in new.items():
             pal = source.palette(image)

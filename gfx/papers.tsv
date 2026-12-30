@@ -29,6 +29,12 @@ BGT/EF034.TIM	#081862@226,25,92,28;#ffffff@207,58,113,17;#ffffff@207,80,113,17	2
 		59,209,34,14,l	aditem	Resin	レジン製
 		107,209,80,14,l	aditem	Fully posable	フル可動
 		59,220,130,14,l	aditem	With special Shiro phone card	響史郎スペシャルテレカ付き
+	flat14+1@60,122,98,130,81,145,45,138	61,123,96,131,83,144,48,136	hood	RAIJIN	雷神 (on the bonnet)
+BGT/EF034.TIM#small	#ffffff@207,58,113,17;#ffffff@207,80,113,17;red60+4@198,164,122,68	234,57,84,20	smallhead:20	FINAL SALE!	最後の大放出！
+		242,79,76,22	smallhead:24	10 ITEMS	激レアアイテム１０
+		239,146,80,23	smallhero:26	JUSTICE	絶対正義
+		237,167,80,23	smallhero:26	SHIRO	響史郎
+		235,188,80,23	smallhero:26	HIBIKI	響史郎
 BGT/EF036.TIM	close15@49,49,106,8	50,46,100,14,l	diary	We walked to school together this	(the Japanese small print runs all three endings of the diary together; ours is the older entries YY038002_0006-0009, read out on every path)
 	close15@49,58,106,9	50,55,100,14,l	diary	morning.	
 	close15@49,68,106,8	50,65,100,14,l	diary		
