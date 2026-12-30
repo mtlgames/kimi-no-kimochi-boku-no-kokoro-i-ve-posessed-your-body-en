@@ -51,8 +51,17 @@ Updated at the end of every session. Keep it to what the next session needs; his
   - Opening movie: the 11 lyric lines have timed English in `gfx/movies.tsv` (`tools/movie.py` checks and previews them on
     the real frames).
 - **Phase 7 done:** `python -X utf8 tools/phase7.py` passed (lint, unit tests, graphics, movie captions, polish list, build,
-  writes checked file by file against the original, smoke). `python -X utf8 build.py` now makes the English build
-  (`--japanese`: identity).
+  `tools/verify.py`, smoke). `python -X utf8 build.py` now makes the English build (`--japanese`: identity).
+  - Its first review failed; all findings are fixed, the check passes again and 34/34 debug scenes and saves ran on
+    the fixed build.
+  - Row width is measured as encoded (letter pairs, padding before symbols): `textform.cells`.
+  - `tools/verify.py` (also in the pre-commit check, `tools/check.py`): every script module is walked beside the
+    original (`tools/align.py`), in-place writes are checked against the build's log (`build/writes/`, `romdiff.py
+    --writes`), archives and PAKs leaf by leaf, no Japanese left, and the rows as drawn (`build/english.tsv`) pass
+    `boxes.py`.
+  - Schedule: the arrow of a slot with several entries covered characters 19 and 20; label and arrow moved
+    (`patches.SCHEDULE`). Card title: all 31 characters seen in the BIOS card browser.
+  - `view_strings.py` reads the selected disc's own text; `--ids` are the script's IDs on either disc.
   - Inserted: all 12,633 rows, 173 images, 18 sprite records, the card title, the secret name keys, the lyrics overlay
     (`tools/lyrics.py` + `lyrics.asm`, checked at every line's first and last frame). 34/34 debug scenes and saves ran on
     the build (before the last story-review wording fixes).
@@ -64,7 +73,6 @@ Updated at the end of every session. Keep it to what the next session needs; his
   - The game-over text overlaps the "Game is over..." picture; compare with the original.
   - Default name in the dictionary title ("Hyota  Tendo") has a wide gap.
   - `S_URA____0061` names the 'ABC' tab of the name entry: confirm on screen.
-  - Memory card title: the bytes read back right; the BIOS card browser was not seen (dark frame).
   - `tools/marker_gate.py`'s extra routes (name, save, load, quiz, diary, dictionary) also run on the English build.
 - **Open bugs:** none.
 - **Not checked:** keyboard input in the emulator's own window (needs a person at the machine).

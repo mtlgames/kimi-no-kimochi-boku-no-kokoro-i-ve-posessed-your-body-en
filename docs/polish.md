@@ -177,7 +177,7 @@ export; the game shows the right name.
 ## 32_yuuka_6_inside_yuuka_1
 
 - [x] YY011008_0039 - Impact of the finishing axe kick - Missing the glossary's sound-effect formatting - `*Ka-WHAAAM!!!*`
-- [x] YY011008_0100 - The hero panics at Emiri's observation - Missing sound-effect formatting - `*Gulp, gulp, GULP!*`
+- [x] YY013008_0100 - The hero panics at Emiri's observation - Missing sound-effect formatting - `*Gulp, gulp, GULP!*`
 - [x] YY013008_0014 - The hero looks over the body he's possessing - The English briefly sounds as though he's looking at Yuuka from outside her body - `With this body... couldn't I pull off this killer combination right away?{page}I looked down at myself again. Or rather, at Yuuka's body.`
 
 ## 33_yuuka_7_inside_yuuka_2

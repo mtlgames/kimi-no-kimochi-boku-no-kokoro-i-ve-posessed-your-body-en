@@ -91,13 +91,13 @@ class DebugToolsTests(unittest.TestCase):
         self.assertEqual(len(rows), len(set(rows)), "duplicate scene names in scenes.tsv")
 
     def test_view_strings_extract(self):
-        scr = ROOT / "work/disc/tree/SCR.NFP"
-        if not scr.exists():
-            self.skipTest("work/disc/tree/SCR.NFP not unpacked")
-        msgs = view_strings.extract_spc_messages("C0001012", scr)
+        original = next((ROOT / "rom").glob("*.cue"), None)
+        if not original:
+            self.skipTest("no disc in rom/")
+        msgs = view_strings.disc_messages("C0001012", original)
         self.assertGreater(len(msgs), 10)
-        self.assertEqual(msgs[0][0], "C0001012_0000")
-        self.assertNotIn(b"@V", msgs[0][1])
+        self.assertEqual(msgs[0][0][0], "C0001012_0000")
+        self.assertNotIn(b"@V", msgs[0][0][1])
 
 
 if __name__ == "__main__":

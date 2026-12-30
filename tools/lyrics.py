@@ -1,6 +1,7 @@
 """Put the opening movie's English lyrics (gfx/movies.tsv) into the EXE: line bitmaps drawn as tools/movie.py previews
 them, and the code of tools/lyrics.asm. The blob is appended to the EXE and copied at startup to 64 KB of RAM the game
 never touches (docs/re/exe.md)."""
+import hashlib
 import struct
 import subprocess
 import tempfile
@@ -15,6 +16,11 @@ from spc import require
 ROOT = Path(__file__).resolve().parents[1]
 RUN_AT, ROOM = 0x8011E000, 0x10000
 LOAD, HEADER, STUB = 0x80010000, 0x800, 0x80043A5C
+ENTRY, STUB_ROOM = 0x800137F0, 0x40  # as in tools/lyrics.asm
+DECDCTIN, LOADIMAGE = 0x80087DDC, 0x800896F0
+STUB_ORIGINAL = "c57c85fd303252cc728fb45416c9ceeb0619040b"  # sha1 of those 64 bytes
+HOOKS = ((0x80060684, 0x0C000000 | (DECDCTIN >> 2) & 0x3FFFFFF),  # jal DecDCTin
+         (0x80060C78, 0x0C000000 | (LOADIMAGE >> 2) & 0x3FFFFFF))  # jal LoadImage
 BOX = (16, 200, 288, 30)  # tools/lyrics.asm draws exactly this box
 COVER = "0,201,320,28"
 
@@ -70,8 +76,20 @@ def data():
     return bytes(out), len(rows)
 
 
-def install(exe):
-    """The EXE with the blob appended and hooked."""
+def check_original(exe):
+    """What tools/lyrics.asm replaces: the entry point, the two calls it redirects and the compressor it overwrites."""
+    for address, old in HOOKS:
+        found, = struct.unpack_from("<I", exe, address - LOAD + HEADER)
+        require(found == old, f"{address:#x} holds {found:08x}, expected {old:08x}")
+    found, = struct.unpack_from("<I", exe, 0x10)
+    require(found == ENTRY, f"entry point {found:#x}, expected {ENTRY:#x}")
+    at = STUB - LOAD + HEADER
+    require(hashlib.sha1(exe[at:at + STUB_ROOM]).hexdigest() == STUB_ORIGINAL, f"{STUB:#x}: not the original code")
+
+
+def install(exe, note=None):
+    """The EXE with the blob appended and hooked. `note(offset, bytes, writer)` logs each write."""
+    check_original(exe)
     size, = struct.unpack_from("<I", exe, 0x1C)
     require(size == len(exe) - HEADER, "unexpected EXE size")
     loaded_at = LOAD + size
@@ -96,4 +114,10 @@ def install(exe):
     grown = blob.ljust(-(-len(blob) // 2048) * 2048, b"\0")
     struct.pack_into("<I", patched, 0x10, STUB)  # entry point
     struct.pack_into("<I", patched, 0x1C, size + len(grown))
+    if note:
+        places = [(0x10, 4, "entry point"), (0x1C, 4, "size"), (STUB - LOAD + HEADER, STUB_ROOM, "lyrics stub")]
+        places += [(address - LOAD + HEADER, 4, "lyrics hook") for address, _ in HOOKS]
+        for at, length, writer in places:
+            note(at, patched[at:at + length], writer)
+        note(len(exe), grown, "lyrics blob")
     return patched + grown

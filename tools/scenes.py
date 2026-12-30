@@ -91,13 +91,21 @@ def segments(jp, en, portrait):
         elif piece.strip():
             got = [r for para in piece.strip().split("{line}") for r in textform.wrap(para.strip(), width)]
             if middle:
-                got = [" " * ((width - textform.cells(r)) // 2) + r for r in got]
+                got = [centre(r, width) for r in got]
             out.append([codes, got, ""])
             codes = []
     require(not voices and not faces, "voice or face code lost")
     if codes:
         out.append([codes, [], ""])
     return out, blank
+
+
+def centre(row, width):
+    """The row behind leading blanks. They shift the letter pairs, so the padded row is measured again."""
+    pad = max(0, width - textform.cells(row)) // 2
+    while pad and textform.cells(" " * pad + row) > width:
+        pad -= 1
+    return " " * pad + row
 
 
 def pages(jp, en, portrait, used, font):

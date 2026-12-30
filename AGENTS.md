@@ -5,7 +5,8 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 ## Commands (run from repo root)
 - Build:    `python -X utf8 build.py`          -> build/kimi_en.cue + kimi_en.bin (data) + kimi_en_track2.bin (audio). Checks `rom.sha1` first. English; `--japanese` repacks with no edits.
 - Markers: `python -X utf8 tools/marker_gate.py` builds with `--marker`, cold-boots and tests every layout in `docs/boxes.tsv`.
-- Check:    `python -X utf8 tools/check.py`    (tests + lint; the pre-commit hook runs this)
+- Check:    `python -X utf8 tools/check.py`    (tests, strict lint, fresh English build through `tools/verify.py`; pre-commit runs it)
+- Shots:    `python -X utf8 tools/box_shots.py` (schedule and card-title proof shots `docs/boxes.tsv` names, English build)
 - Extract:  `python -X utf8 tools/extract.py --out work/new-dump` (fresh directory only; format in `docs/re/extraction.md`)
 - Smoke:    `python -X utf8 tools/smoke.py`    (cold boot to the name entry; uses the original disc until a build exists)
 - Debug:    `python -X utf8 tools/debug/regen.py` (regenerates all 31 scene states + boot-checks `work/saves/*.mcd`); `tools/debug/view_strings.py` (string viewer); `tools/debug/save.py` (save editor)

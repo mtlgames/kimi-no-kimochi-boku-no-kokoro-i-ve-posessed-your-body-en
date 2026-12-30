@@ -126,22 +126,36 @@ def speaker(tags, jp, last):
     return name if tags else f"{name} (cont.)", last
 
 
-def wrap(text, width):
-    """Greedy word wrap of one paragraph; tokens take no room, an icon takes two cells."""
-    out, line, used = [], "", 0
+def wrap(text, width, paired=True):
+    """Greedy word wrap of one paragraph, each candidate row measured as it will be encoded."""
+    out, line = [], ""
     for word in text.split(" "):
-        n = cells(word)
-        if line and used + 1 + n > width:
+        longer = f"{line} {word}" if line else word
+        if line and cells(longer, paired) > width:
             out.append(line)
-            line, used = word, n
+            line = word
         else:
-            used += n + (1 if line else 0)
-            line = f"{line} {word}" if line else word
+            line = longer
     return out + [line]
 
 
-def cells(text):
-    return sum(2 if ord(c) > 126 else 1 for c in TOKEN.sub("", text))
+def cells(text, paired=True):
+    """Half cells the row takes on screen; tokens take no room. The dialogue font draws two letters to a cell, and a
+    full-width symbol takes a cell of its own, so an odd run of letters before one (or at the end) is padded: the same
+    walk as scenes.encode_row. `paired` False: one sprite or full-width glyph per character."""
+    plain = TOKEN.sub("", text)
+    if not paired:
+        return sum(2 if ord(c) > 126 else 1 for c in plain)
+    i = count = 0
+    while i < len(plain):
+        alone = ord(plain[i]) > 126 or i + 1 < len(plain) and ord(plain[i + 1]) > 126
+        i += 1 if alone else 2
+        count += 2
+    return count
+
+
+# boxes drawn one character at a time (sprite font, BIOS font, debug digits)
+UNPAIRED = {"fukidashi", "sound_test", "card_title", "counter"}
 
 
 def rows(box, portrait, en):
@@ -150,7 +164,7 @@ def rows(box, portrait, en):
     out = []
     for para in re.split(r"\{line\}|(?<=\{page\})|(?<=\{wait\})", en):
         if para.strip() or "{line}" in en:
-            out += wrap(para.strip(), width)
+            out += wrap(para.strip(), width, box not in UNPAIRED)
     return out
 
 
@@ -159,7 +173,8 @@ def problems(box, portrait, en):
     group = "portrait" if box == "message" and portrait else box
     width, most = BOXES[group]
     got = rows(box, portrait, en)
-    out = [f"{cells(r)} characters in a {width}-character row: {r!r}" for r in got if cells(r) > width]
+    paired = box not in UNPAIRED
+    out = [f"{cells(r, paired)} characters in a {width}-character row: {r!r}" for r in got if cells(r, paired) > width]
     if most and len(got) > most:
         out.append(f"{len(got)} rows of {width}, the box holds {most}")
     if box == "dictionary" and "{line}" not in en:

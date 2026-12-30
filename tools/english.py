@@ -14,6 +14,7 @@ import textform
 from insert import SECRET, archive, keyboard, wide
 from latin import SPACE, Font
 from spc import require
+from writes import Writes
 
 ROOT = Path(__file__).resolve().parents[1]
 # EXE slots whose box draws a YES / NO cursor: the answers stay where the original had them.
@@ -81,16 +82,19 @@ def diary(raw, texts):
     return out + bytes(-len(out) % 2048)
 
 
-def card_title(exe, text):
+def card_title(exe, text, log):
     """The memory card shows it in the BIOS font: full-width, and longer than the old slot."""
     data = wide(text)
     require(len(data) <= 62, f"card title: {len(data) // 2} characters, the card holds 31")
-    at = CARD_TITLE - patches.LOAD
-    exe[at:at + 64] = data.ljust(64, b"\0")
-    patches.apply(exe, patches.CARD_TITLE)
+    log.put(extract.EXE, exe, CARD_TITLE - patches.LOAD, data.ljust(64, b"\0"), "card title")
+    patches.apply(exe, patches.CARD_TITLE, exe_note(log))
 
 
-def graphics(tree, system, exe):
+def exe_note(log):
+    return lambda offset, data, writer: log.note(extract.EXE, offset, data, writer)
+
+
+def graphics(tree, system, exe, log):
     """The redrawn images, into SYS.NFP (already open) and the other archives."""
     problems = []
     images = gfx.redrawn(gfx.Source(tree), problems=problems)
@@ -99,21 +103,23 @@ def graphics(tree, system, exe):
     opened = {name: system if name == "SYS" else extract.members(tree / f"{name}.NFP") for name in names}
     for name, members in opened.items():
         gfx.replace(members, name, images)
-    cells = patches.sprites(exe, (ROOT / "gfx" / "cells.txt").read_text(encoding="utf-8"))
+    cells = patches.sprites(exe, (ROOT / "gfx" / "cells.txt").read_text(encoding="utf-8"), exe_note(log))
     grown = sum(archive(tree / f"{name}.NFP", members) for name, members in opened.items() if name != "SYS")
     print(f"{len(images)} images, {cells} sprite records")
     return grown
 
 
 def insert(tree, output):
-    """Returns how many sectors the disc grew."""
+    """Returns how many sectors the disc grew. In-place writes are logged under output/writes/."""
     en = translations()
     entries = list(extract.entries(tree))  # before the tree changes
     scripts = extract.members(tree / "SCR.NFP")
     system = {k: bytearray(v) for k, v in extract.members(tree / "SYS.NFP").items()}
     exe = bytearray((tree / extract.EXE).read_bytes())
-    font = Font(system["FNT15X15.DAT"])
+    log = Writes({**system, extract.EXE: exe})
+    font = Font(system["FNT15X15.DAT"], lambda offset, data, writer: log.note("FNT15X15.DAT", offset, data, writer))
     keyboard(system["KANJI.DAT"], font)
+    log.note("KANJI.DAT", 0, system["KANJI.DAT"], "name keyboard")
     blocks, edits = defaultdict(dict), defaultdict(dict)
     dic, days, secrets, done = {}, {}, 0, set()
     spans = {name: scenes.message_spans(raw) for name, raw in scripts.items()}
@@ -153,32 +159,35 @@ def insert(tree, output):
         elif box == "schedule":
             require(len(text) <= 20, f"{entry.key}: {text}")
             # 20 characters and a NUL in the record's 24 bytes
-            system[entry.source][offset:offset + 24] = font.encode(text.ljust(20)).ljust(24, b"\0")
+            log.put(entry.source, system[entry.source], offset,
+                    font.encode(text.ljust(20)).ljust(24, b"\0"), entry.key)
         elif box == "sound_test":
             raw = unicodedata.normalize("NFKC", text).encode("ascii")
             require(len(raw) <= 28, f"{entry.key}: {text}")
-            system[entry.source][offset:offset + 29] = (raw + b"\0").ljust(29, b" ")
+            log.put(entry.source, system[entry.source], offset, (raw + b"\0").ljust(29, b" "), entry.key)
         elif box in ("name_entry", "save_slot", "memory_card"):
             data = slot(entry, text, font)
         elif box == "card_title":
-            card_title(exe, text)
+            card_title(exe, text, log)
         else:
             raise ValueError(f"{entry.key}: no inserter for {box}")
         if data is not None:
             require(len(data) == len(original), f"{entry.key}: size changed")
             target = exe if entry.source == extract.EXE else system[entry.source]
-            target[offset:offset + len(data)] = data
+            log.put(entry.source, target, offset, data, entry.key)
         done.add(entry.key)
     require(secrets == len(SECRET), "the secret name keys moved")
     left = sorted({e.key for e in entries if not e.data and e.key in en} - done)
     require(not left, f"{len(left)} translated rows not inserted: {left[:20]}")
     for name, raw in scripts.items():
         scripts[name] = scenes.rewrite(raw, edits[name], scenes.paginate(raw, blocks[name], font))
-    patches.apply(exe, patches.DICTIONARY + patches.SCHEDULE + patches.GIVEN_NAME_FIRST + patches.MOVEMAP)
+    patches.apply(exe, patches.DICTIONARY + patches.SCHEDULE + patches.GIVEN_NAME_FIRST + patches.MOVEMAP,
+                  exe_note(log))
     system["DIC.DAT"] = patches.dictionary(system["DIC.DAT"], dic)
     system["DIARY.DAT"] = diary(system["DIARY.DAT"], days)
-    grown = graphics(tree, system, exe)
-    new = lyrics.install(exe)
+    grown = graphics(tree, system, exe, log)
+    new = lyrics.install(exe, exe_note(log))
+    log.save(output / "writes")
     grown += (len(new) - len(exe)) // 2048
     (tree / extract.EXE).write_bytes(new)
     grown += archive(tree / "SCR.NFP", scripts) + archive(tree / "SYS.NFP", system)

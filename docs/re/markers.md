@@ -62,8 +62,9 @@ count Japanese and English differently. The two boxes.py runs check the same IDs
 - Check the quiz in T0018004 with the variables populated. The six answers also recur in
   ordinary dialogue. The counter digits are concatenated in the _MAP_SYS debug display.
   `probe/v_counter_p1.png` tests the eight-digit layout through the game's message renderer.
-- `tools/debug/view_strings.py` uses the matching SCR.NFP beside the built cue, falling back to
-  the original tree. Viewer snapshots test rendering, not runtime expressions or unlock logic.
+- `tools/debug/view_strings.py` reads the selected disc's own SCR.NFP. It takes the original or an English disc
+  (long messages are matched to their source ID by `tools/align.py`), not the marker disc: `tools/marker_gate.py`
+  drives `string_viewer.lua` itself. Viewer snapshots test rendering, not runtime expressions or unlock logic.
   Marker coverage proves representative layouts and literal replacement. It cannot prove that
   every branch executes, that translated prose reads well, or that graphics are in English.
 

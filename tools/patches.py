@@ -26,10 +26,14 @@ DICTIONARY = [
     (0x80055E54, 0x000520C0, 0x00052080),  # row pitch 16 + 7 -> 16 + 3
 ]
 
-# Schedule labels: the row is one sprite of 8 cells, now 10 (20 characters), inside the highlight bar.
+# Schedule labels: the row is one sprite of 8 cells, now 10 (20 characters), inside the highlight bar. It starts 4
+# pixels further left (x 110..270), and the arrow of a slot with several entries moves 10 right (it bounces 0..4 pixels
+# from x 270), or it covers characters 19 and 20.
 SCHEDULE = [
     (0x80069A5C, 0x24020080, 0x240200A0),
     (0x80069AE4, 0x24020080, 0x240200A0),
+    (0x80069AC4, 0x24620044, 0x24620040),  # label x: row + 68 -> 64
+    (0x80069F9C, 0x246200D6, 0x246200E0),  # arrow x: row + 214 -> 224
 ]
 
 
@@ -54,15 +58,18 @@ GIVEN_NAME_FIRST = [
 MOVEMAP = [(0x8006D9FC, 0x24020400, 0x24020200), (0x8006DB60, 0x24430008, 0x24430000)]
 
 
-def apply(exe, patches):
+def apply(exe, patches, note=None):
+    """`note(offset, bytes, writer)` logs each write (tools/writes.py)."""
     for address, old, new in patches:
         at = address - LOAD
         found, = struct.unpack_from("<I", exe, at)
         require(found == old, f"{address:#x} holds {found:08x}, expected {old:08x}")
         struct.pack_into("<I", exe, at, new)
+        if note:
+            note(at, struct.pack("<I", new), f"patch {address:#x}")
 
 
-def sprites(exe, table):
+def sprites(exe, table, note=None):
     """Point the menu sprite records at the English labels that moved or grew on their sheet. `table`: gfx/cells.txt,
     address <tab> sheet <tab> old u,v,w,h[,offset x] <tab> new <tab> note."""
     count = 0
@@ -74,6 +81,8 @@ def sprites(exe, table):
             found, = struct.unpack_from("<h", exe, at + place)
             require(found == was, f"sprite {address}+{place} holds {found}, expected {was}")
             struct.pack_into("<h", exe, at + place, now)
+            if note and was != now:
+                note(at + place, struct.pack("<h", now), f"sprite {address}+{place}")
         count += 1
     return count
 

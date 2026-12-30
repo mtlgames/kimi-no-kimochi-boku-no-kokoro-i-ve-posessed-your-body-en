@@ -66,8 +66,10 @@ def slots():
 
 
 class Font:
-    def __init__(self, data):
+    def __init__(self, data, note=None):
+        """`note(offset, bytes, writer)` logs each glyph written into `data`."""
         self.data = data
+        self.note = note
         self.codes = {"  ": SPACE}
         self.free = slots()
         # Save-stable codes for the name keyboard, including the default names.
@@ -81,6 +83,8 @@ class Font:
             if not code:
                 raise ValueError("out of digraph slots")
             self.data[offset:offset+30] = bitmap(pair)
+            if self.note:
+                self.note(offset, bitmap(pair), f"glyph {pair!r}".replace("#", "\\x23"))
             self.codes[pair] = code
         return self.codes[pair]
 

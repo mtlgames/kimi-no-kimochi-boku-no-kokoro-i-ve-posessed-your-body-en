@@ -14,9 +14,9 @@ name_tabs	stored	8	work/qa/marker/pairs/f002200.png	Left rail x18..85, four 16px
 dictionary	self	26	work/qa/marker/dic/final.png	13 cells at 18px pitch x45..278, title plus 4 lines. First record substitutes player name.	26
 diary	self	26	work/qa/marker/past/f003050.png	13 cells at 18px x45..278, 5 visible lines. Scroll in rows of 26 bytes. Keep record row count.	26
 profile	self	36	work/states/memories_profile.png	18 cells at 16px x16..303, 7 lines at 16px pitch, fixed 252 bytes.	36
-schedule	none	16	work/states/organizer_diary.png	8 cells x114..241 after portrait. Preserve record tail.	16
+schedule	none	20	work/qa/schedule/f004240.png	English build: label x110..270 after portrait, the arrow of a slot with several entries from x270 (patches.SCHEDULE; tools/box_shots.py). The original drew 8 cells x114..241.	16
 sound_test	none	26	work/states/sound_mode.png	x48..271 single line, 26 ASCII sprites at 8px. 28 starts left of backing.	28
 save_slot	none	32	work/states/save_menu.png	16 cells at 16px x48..303. Two independent strings stack at y176 and 192.	32
 memory_card	none	32	work/qa/marker/save/final.png	Same lower panel as slot prompts, 256px per row.	32
 card_confirm	none	32	work/qa/marker/load/final.png	Bottom row. Reserve last 7 cells for the prompt and cursor.	32
-card_title	none	19	work/qa/marker/bios/final.png	BIOS card browser, 19 fullwidth Shift-JIS glyphs spanning 304px, storage limited to 38 bytes.	38
+card_title	none	62	work/qa/card/bios/final.png	English build: the BIOS card browser shows all 31 fullwidth glyphs on one line, without scrolling (tools/box_shots.py). The title field holds 32; the original slot held 19.	38
