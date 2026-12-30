@@ -106,9 +106,16 @@ def view(box, jp):
     return jp.strip("　")
 
 
+#: voiced lines whose speaker the face and voice letter get wrong (story review); by voice clip
+SPEAKERS = {"a0026335": "Yuta", "a0026350": "Yuta", "AA028110": "Aya"}
+
+
 def speaker(tags, jp, last):
     """(name to show, face to carry on to a voiced line with no portrait of its own)."""
     voice = re.search(r"@[Vv](.)_", jp)
+    clip = re.search(r"@[Vv]._(\w+)", jp)
+    if clip and clip[1] in SPEAKERS:
+        return SPEAKERS[clip[1]], last
     if tags:
         last = face(tags.split(",")[0])
     elif not voice:

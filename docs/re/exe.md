@@ -26,11 +26,13 @@ All addresses verified from the PS-X EXE header and MIPS disassembly (`disasm.py
 - **Inside `SLPS_022.71` (in-place, no loader needed):**
   - `0x80043A1C..0x80043DDC` (**960 bytes**, file `0x03421C..0x0345DC`): unused PackBits RLE compressor. **0 static callers**
     in the EXE, and **0 post-boot reads/writes** across dialogue, organizer, memories, and ending/credits runs.
+    **Used:** `0x80043A1C` memory card title (64 B), `0x80043A5C` startup stub of the lyrics overlay (64 B).
   - **DO NOT USE** the EXE zero runs `0x800BA00D..0x800BB078` (9 live refs in `libgpu`/`libcd`) or `0x800BB388..0x800BB7A9` (40 live refs in `libsnd`).
 - **In RAM (if hooks exceed 960 bytes):**
   - `0x8011E000..0x8012DFFF` (**64 KB**): sits between BSS end (`0x8011DC60`) and the game's custom heap (`0x8012E000`).
     Only touched by BIOS boot/EXE load (`frame < 600`) and `InitHeap` (`0x8001387C` at startup); **0 post-boot reads/writes**
     across dialogue, organizer, memories, and ending/credits watch runs. Safe for runtime scratch / string viewer / hook payloads.
+    **Used in the English build:** the opening movie's lyrics overlay, code and bitmaps (`tools/lyrics.py`).
 
 ## BIOS font check (`Krom2RawAdd`, verified)
 

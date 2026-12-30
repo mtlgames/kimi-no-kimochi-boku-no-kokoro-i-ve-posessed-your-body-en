@@ -134,8 +134,15 @@ own: at least a quarter of its pixels must differ from the original. Every copy 
 |---|---|---|---|
 | `VOICE/OP.STR` | 320×240, 15 fps | 11 caption lines: the lyrics of the opening song, part of the picture | done |
 
-`done` = timed English in `gfx/movies.tsv`, checked and previewed on the real frames by `tools/movie.py`. Phase 7 draws it
-over the movie while it plays (D19); the player code still has to be written.
+`done` = timed English in `gfx/movies.tsv`, checked and previewed on the real frames by `tools/movie.py`, and drawn over
+the movie while it plays by `tools/lyrics.py` + `tools/lyrics.asm` (D19).
+
+### Drawing facts found in phase 7
+
+- **Title prompt** (`A00_10_S.TIM`): the game draws 13 cells of 16 px at an 11 px screen pitch, so the English is one letter
+  per cell (`gfx/title.tsv`); cell 12 keeps the original heart. Two blink states, at y=0 and y=16.
+- **Move-map place labels:** unselected places were drawn at half size (depth `0x400` set at `0x8006D9FC`), unreadable in
+  English; `patches.MOVEMAP` draws all at `0x200` and drops the 8 px label nudge at `0x8006DB60`.
 
 ## Kept Japanese or unused (verified, out of redraw scope)
 
@@ -164,12 +171,14 @@ over the movie while it plays (D19); the player code still has to be written.
 - **Patch-audit note (`platform-ps1.md` §FMV subtitles):** Re-encoding `OP.STR` carries ~49 MB of original footage in
   the xdelta patch (exceeds `patchaudit.py`'s 16 MB `MAX_CARRY_MB` limit). So the file stays as it is and the English is
   drawn at run time from the STR player (`0x800600B8`), decided in D19.
-- **What the overlay must do (phase 7), as `tools/movie.py` previews it:** count decoded frames from 0; from `first` to
-  `last` of a row in `gfx/movies.tsv`, before the frame is shown, (1) rebuild the band `0,201,320,28` in each column as
-  a straight blend from the pixel in row 200 to the one in row 229, which removes the caption without a box, (2) draw the
-  English line (white, 2 px dark outline) in `16,200,288,30`. The Japanese fades in and out over about 5 frames; `first`
-  and `last` include its faintest frames, so nothing shows before or after. Not looked into yet: whether the player keeps a
-  whole decoded frame in RAM or sends it to VRAM in slices (then read the band back, or draw it as sprites), and the time
-  left per frame. The 64 KB of free RAM (`exe.md`) hold 11 lines of 288×30 at 2bpp (24 KB).
-- **Skipping:** "Watch the Opening" and the boot sequence may both play this file; the overlay belongs in the player, not
-  in one of its callers.
+- **What the overlay does, as `tools/movie.py` previews it:** frames count from 0; from `first` to `last` of a row in
+  `gfx/movies.tsv` it (1) rebuilds the band `0,201,320,28` in each column as a straight blend from the pixel in row 200 to
+  the one in row 229, which removes the caption without a box, (2) draws the English line (white, 2 px dark outline) in
+  `16,200,288,30`. The Japanese fades in and out over about 5 frames; `first` and `last` include its faintest frames.
+- **The player:** decodes 320×240 in 24-bit and uploads twenty 16 px strips (24×240 VRAM halfwords, 48 bytes a row) from
+  its slice callback (`LoadImage` call at `0x80060C78`). The disc's frame number is at `0x80114180` (from 1); it is latched
+  when the frame goes into the decoder (`DecDCTin` call at `0x80060684`), since the disc reads ahead. The hooks edit each
+  strip in RAM before its upload, so nothing is read back from VRAM. The code is in the player, so every caller gets it.
+- **Where it lives:** a blob appended to the EXE, copied at startup to `0x8011E000` by a stub in the unused compressor
+  (`exe.md`). Line bitmaps are 4 bpp with 16 (grey, picture weight) pairs.
+- **Checked** in the emulator: the frame just outside and just inside every interval, dumped as uploaded.

@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 7. Insert, fit, check, not started (phase 6 passed 2026-12-30).
+- **Phase:** 8. QA in the emulator, not started (phase 7 passed 2026-12-30).
 - **Done:** phase 0 setup; phase 1 research and recon (`docs/re/`); phase 2 debug tool complete:
   - Cold-boot warp (`tools/debug/warp.lua`, zero `--debugger` overhead, supports 31 named scenes + dynamic `spc:<NAME>`
     for any of the 256 `.SPC` scripts and `ending:<N>` for all 28 endings + `FAST`/`UNLOCK` options).
@@ -39,7 +39,7 @@ Updated at the end of every session. Keep it to what the next session needs; his
     then `python -X utf8 tools/review.py --story` (updates the manifest and reviews only the stale ones). Ten verdicts carry
     the note "filed again": the manifest was updated after those reviews, and the hashes prove the text is the same.
   - The chapter export labels alternatives and pictures from the bytecode (`tools/branches.py`).
-  - Open Minor findings: `docs/polish.md`, for phase 7.
+  - Minor findings: `docs/polish.md`, all fixed or waived in phase 7.
   - Graphics: all 173 surveyed images have an English version, specified in `gfx/*.tsv` + `gfx/styles.json` and drawn by
     `tools/gfx.py` (previews in `work/gfx/out/`). 65 of them are signs, props and dictionary pictures added after the
     review (`gfx/signs.tsv`, D15). Ending cards get their artwork back from the game's own backgrounds and sprites
@@ -49,24 +49,23 @@ Updated at the end of every session. Keep it to what the next session needs; his
     (survey section 5), clear rects that cut a glyph (reviewed neighbours: `gfx/neighbours.tsv`) and changes outside the
     declared rects.
   - Opening movie: the 11 lyric lines have timed English in `gfx/movies.tsv` (`tools/movie.py` checks and previews them on
-    the real frames). The code that draws them is not written yet.
-- **Next:** phase 7, put it all in the build. The plain build is still the Japanese identity build.
-  1. `tools/english.py` inserts dialogue so far; extend it to system rows (dictionary with `patches.DICTIONARY`, profiles,
-     diary, schedule with `patches.SCHEDULE`, not tested yet, EXE messages, sound test).
-  2. `DIARY.DAT`: rewrite the pointer table (450 u32 from +4, text from 0x70C, two zero bytes after each entry, the last
-     pointer = header word), since English entries have free length.
-  3. Graphics: `gfx.redrawn()` + `gfx.replace()` per archive, then `patches.sprites(exe, gfx/cells.txt)`. Without the sprite
-     patches the save card and profile labels are cut. The unselected move-map labels are drawn at half width by the game:
-     check they can be read.
-  4. PS1 card title: move the string to 0x80043A1C, patch the `lui`/`addiu` at 0x80079A40/44; 31 full-width characters,
-     "Kimi no Kimochi, Boku no Kokoro".
-  5. Name entry (family name first in Japanese), and the secret staff keys: `SECRET` in `tools/insert.py` must match what
-     the English S_URA rows tell the player to type.
-  6. `DIC_0000` has a blank first row in the original.
-  7. Go through `docs/polish.md`, then re-review the chapters it touched.
-  8. Opening lyrics: draw `gfx/movies.tsv` over `VOICE/OP.STR` while it plays (D19; what the overlay must do is at the end of
-     `docs/re/graphics.md`). Check it in the emulator from the first line to the last.
-  9. Make the English build the default, keep the identity build as a test, then `romdiff`, fit and one-command check.
+    the real frames).
+- **Phase 7 done:** `python -X utf8 tools/phase7.py` passed (lint, unit tests, graphics, movie captions, polish list, build,
+  writes checked file by file against the original, smoke). `python -X utf8 build.py` now makes the English build
+  (`--japanese`: identity).
+  - Inserted: all 12,633 rows, 173 images, 18 sprite records, the card title, the secret name keys, the lyrics overlay
+    (`tools/lyrics.py` + `lyrics.asm`, checked at every line's first and last frame). 34/34 debug scenes and saves ran on
+    the build (before the last story-review wording fixes).
+  - After the polish pass all 37 story chapters were reviewed again and are `ok` on the present text.
+  - Seen in the game so far: dialogue, choices, speech bubble, dictionary, diary, profile, schedule, save/load, name entry,
+    title, clock, move map, sound mode, ending card, credits, opening movie. Most redrawn images are not yet seen in game.
+- **Next:** phase 8, QA in the emulator (tour routes, visual-QA verdicts, every graphics-text row in a zoomed shot, stress
+  saves, `textcover.py`). Points to look at:
+  - The game-over text overlaps the "Game is over..." picture; compare with the original.
+  - Default name in the dictionary title ("Hyota  Tendo") has a wide gap.
+  - `S_URA____0061` names the 'ABC' tab of the name entry: confirm on screen.
+  - Memory card title: the bytes read back right; the BIOS card browser was not seen (dark frame).
+  - `tools/marker_gate.py`'s extra routes (name, save, load, quiz, diary, dictionary) also run on the English build.
 - **Open bugs:** none.
 - **Not checked:** keyboard input in the emulator's own window (needs a person at the machine).
 - **Waiting on the user:** nothing blocking. Worth a look when convenient:

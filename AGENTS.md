@@ -3,8 +3,8 @@
 Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.json; other agents: `<skill>/SKILL.md`; `python tools/skill.py` prints the skill's directory, `python tools/skill.py emu.py ...` runs one of its scripts). Read it before ROM, text or QA work.
 
 ## Commands (run from repo root)
-- Build:    `python -X utf8 build.py`          -> build/kimi_en.cue + kimi_en.bin (data) + kimi_en_track2.bin (audio). Checks `rom.sha1` first.
-- Markers: `python -X utf8 tools/marker_gate.py` builds with `--marker`, cold-boots and tests every layout in `docs/boxes.tsv`. Plain build still does identity.
+- Build:    `python -X utf8 build.py`          -> build/kimi_en.cue + kimi_en.bin (data) + kimi_en_track2.bin (audio). Checks `rom.sha1` first. English; `--japanese` repacks with no edits.
+- Markers: `python -X utf8 tools/marker_gate.py` builds with `--marker`, cold-boots and tests every layout in `docs/boxes.tsv`.
 - Check:    `python -X utf8 tools/check.py`    (tests + lint; the pre-commit hook runs this)
 - Extract:  `python -X utf8 tools/extract.py --out work/new-dump` (fresh directory only; format in `docs/re/extraction.md`)
 - Smoke:    `python -X utf8 tools/smoke.py`    (cold boot to the name entry; uses the original disc until a build exists)

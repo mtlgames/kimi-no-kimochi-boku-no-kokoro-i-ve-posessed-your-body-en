@@ -1,4 +1,8 @@
-"""Rebuild SLPS-02271 with its original two-track layout."""
+"""Rebuild SLPS-02271 with its original two-track layout.
+
+    python -X utf8 build.py               the English build
+    python -X utf8 build.py --japanese    repack with no edits (byte-identical to the original)
+    python -X utf8 build.py --marker      the width-test build"""
 import os
 import shutil
 import subprocess
@@ -72,8 +76,9 @@ def build(output=BUILD, *, marker=False, english=False):
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser()
-    parser.add_argument("--marker", action="store_true", help="insert the width-test script and English font")
-    parser.add_argument("--english", action="store_true", help="insert the English of script/*.tsv")
+    kind = parser.add_mutually_exclusive_group()
+    kind.add_argument("--marker", action="store_true", help="insert the width-test script and English font")
+    kind.add_argument("--japanese", action="store_true", help="repack with no edits")
     args = parser.parse_args()
-    build(marker=args.marker, english=args.english)
+    build(marker=args.marker, english=not (args.marker or args.japanese))
     print("built:", BUILD / CUE)

@@ -10,7 +10,6 @@ import numpy as np
 
 import gfx
 import movie
-from skill import SKILL  # noqa: F401  (keeps tools/ the import root for unpack)
 from spc import require
 
 ROOT = Path(__file__).resolve().parents[1]
