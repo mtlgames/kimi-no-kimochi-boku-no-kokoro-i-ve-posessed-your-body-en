@@ -14,5 +14,6 @@ Addresses are for the dump in `rom.sha1` (`SLPS-02271`, Japan, Takara, 1999-09-1
 | [exe.md](exe.md) | `SLPS_022.71` header, RAM/BSS/heap map, free space, BIOS calls, EXE text, debug leads | verified from MIPS disassembly; free RAM candidates need Phase 2/5 watch tour |
 | [scripts.md](scripts.md) | `SCRP` chunk format, 46-opcode VM, relocation rules, `@` and `▼`/`●` control codes | verified across all 256/256 `.SPC` files |
 | [extraction.md](extraction.md) | script format, coverage, exclusions and insertion notes | byte-exact across 43,237 fields |
+| [markers.md](markers.md) | English glyph encoding, marker builds, keyboard, per-window limits and tour | cold boots plus full script relocation checks |
 | [text-and-fonts.md](text-and-fonts.md) | `FNT15X15.DAT`, `FNT11X11.DAT`, glyph renderers, all 11 `SYS.NFP` `.DAT` formats | verified from disassembly and full-file parse |
 | [graphics.md](graphics.md) | complete graphics-text survey (1,192 TIMs across all NFPs/PAKs) and `VOICE/OP.STR` | verified by full decode and visual inspection |

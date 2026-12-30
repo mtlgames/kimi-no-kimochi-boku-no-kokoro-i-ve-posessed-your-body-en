@@ -3,7 +3,7 @@
     python -X utf8 tools/debug/view_strings.py --spc A0002014 --ids 0,1,2,3 --out work/qa/viewer
     python -X utf8 tools/debug/view_strings.py --spc C0001012 --range 0:10 --out work/qa/viewer --sheet
 
-Extracts the requested message blocks from work/disc/tree/SCR.NFP (stripping @V voice tags so headless
+Extracts messages from SCR.NFP beside the cue, else work/disc/tree/SCR.NFP (stripping @V voice tags so headless
 runs never stall on XA audio), writes list.tsv, invokes emu.py --debugger with string_viewer.lua,
 and optionally builds a contact sheet of the captured pages."""
 import argparse
@@ -49,7 +49,9 @@ def main(argv=None):
     ap.add_argument("--sheet", action="store_true", help="Build contact sheet of rendered pages")
     a = ap.parse_args(argv)
 
-    msgs = extract_spc_messages(a.spc, ROOT / "work/disc/tree/SCR.NFP")
+    disc = Path(a.rom).resolve() if a.rom else default_disc().resolve()
+    archive = disc.parent / "SCR.NFP"
+    msgs = extract_spc_messages(a.spc, archive if archive.exists() else ROOT / "work/disc/tree/SCR.NFP")
     if a.ids:
         picked = [msgs[int(i)] for i in a.ids.split(",")]
     elif a.rng:
@@ -65,7 +67,6 @@ def main(argv=None):
         for mid, raw in picked:
             f.write(f"{mid}\t{raw.hex()}\n")
 
-    disc = Path(a.rom).resolve() if a.rom else default_disc().resolve()
     viewer_lua = (ROOT / "tools/debug/string_viewer.lua").resolve()
     cmd = [
         sys.executable, "-X", "utf8", str(Path(SKILL) / "scripts/emu.py"),

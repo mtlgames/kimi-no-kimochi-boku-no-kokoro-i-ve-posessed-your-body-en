@@ -158,6 +158,7 @@ local function cheats()
 end
 
 L.on_frame(function(n)
+  if TAPS and TAPS[n] then L.press(TAPS[n], 6) end
   cheats()
 
   -- PROJECT 1 & 3: wait for title screen idle (tsk_title state 0x20), then warp
@@ -264,6 +265,11 @@ L.on_frame(function(n)
 
   if SCENE_FLAG then
     local ok = warped and peek(SCENE_FLAG) == SCENE_VAL
+    -- Original bubble starts with 82 E2. English uses the small ASCII font.
+    if warped and SCENE == "fukidashi" and SCENE_FLAG == FUKIDASHI_TXT then
+      local c = peek(FUKIDASHI_TXT)
+      ok = ok or (c >= 32 and c <= 126 and r16(FUKIDASHI_TXT - 2) > 0)
+    end
     if ok ~= last_mark then
       L.log((ok and "SCENE_OK " or "SCENE_FAIL ") .. (SCENE or "-") .. " frame " .. n)
       last_mark = ok

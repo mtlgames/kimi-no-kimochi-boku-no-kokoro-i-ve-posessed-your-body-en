@@ -5,5 +5,6 @@ per file; a font with no known licence doesn't go into a release.
 
 | File | Source (URL, version) | Licence | Redistributable in a patch | Used for | Changes made |
 |---|---|---|---|---|---|
-| <fonts/vwf_8px.png> | <drawn for this project> | <MIT, same as repo> | yes | <dialogue VWF> | <-> |
-| <fonts/Title.ttf> | <url, v1.2> | <OFL 1.1> | <yes, as rendered glyphs> | <typeset.py title cards> | <-> |
+| `tools/latin.py` | Drawn here for SLPS-02271 | MIT (project licence) | yes | English dialogue, choices, organizer, names and card UI | 95 original ASCII patterns packed two per 15×15 cell |
+
+The bubble, sound test, single keys and BIOS card title use fonts already in the game or console.

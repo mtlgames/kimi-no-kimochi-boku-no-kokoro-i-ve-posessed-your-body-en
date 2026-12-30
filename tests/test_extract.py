@@ -15,6 +15,18 @@ import unpack  # noqa: E402
 
 
 class Extraction(unittest.TestCase):
+    def test_script_relocation(self):
+        for name, raw in self.sources.items():
+            if not name.endswith(".SPC"):
+                continue
+            self.assertEqual(spc.rewrite(raw, {}).ljust(len(raw), b"\0"), raw, name)
+            before = spc.calls(raw)
+            changes = {spc.CODE + t.offset: b"test relocation" for c in before for t in c.literals}
+            after = spc.calls(spc.rewrite(raw, changes))
+            self.assertEqual([c.function for c in before], [c.function for c in after])
+            self.assertEqual([t.raw for c in after for t in c.literals],
+                             [b"test relocation"] * len(changes))
+
     @classmethod
     def setUpClass(cls):
         check_rom.check()

@@ -1,0 +1,22 @@
+#group	wrap	line_max	shot	note	jp_max
+message	stored	34	work/states/dlg_aya.png	x16 to 305 at 17px per pair, y24 step 22, up to 7 rows including page waits. v_edge_p1 reaches x320.	36
+portrait	stored	32	work/states/dlg_yuuka.png	Reserve first 17px cell for icon and indent. x33 to 305, same 7 rows.	38
+messselect	none	34	work/states/choice_1.png	Centered in x8..311, first line is prompt, 17 cells clear both corners.	34
+messselect2	none	34	work/states/choice_2.png	Alternate choice layout, same 289px of ink within 304px bar.	34
+quiz	none	34	work/qa/marker/quiz/final.png	Dynamic prompt and answers also used as dialogue, 17 cells x16..304.	34
+counter	none	2	work/qa/marker/probe/v_counter_p1.png	Debug possession bit display. Eight 17px fullwidth digits, one per variable.	2
+fukidashi	none	8	work/states/fukidashi.png	Small sprite font, 8px per ASCII letter, 64px plus bubble ends.	16
+default_name	none	8	work/states/name_entry.png	Four 18px slots per name. Each slot holds a pair or a single wide key.	4
+name_entry	none	20	work/qa/marker/name/f001900.png	x18..178 before name cursor x194, ten 16px cells. Second prompt f002020.	20
+name_confirm	stored	16	work/qa/marker/name/f002140.png	Top 128px question, separate 3/3/2 fullwidth cell prompts on left.	16
+name_blank	none	8	work/states/name_entry.png	Four underline cells behind each editable field, 18px pitch.	8
+name_tabs	stored	8	work/qa/marker/pairs/f002200.png	Left rail x18..85, four 16px cells. Last two tabs use two spaced cells each.	8
+dictionary	self	26	work/qa/marker/dic/final.png	13 cells at 18px pitch x45..278, title plus 4 lines. First record substitutes player name.	26
+diary	self	26	work/qa/marker/past/f003050.png	13 cells at 18px x45..278, 5 visible lines. Scroll in rows of 26 bytes. Keep record row count.	26
+profile	self	36	work/states/memories_profile.png	18 cells at 16px x16..303, 7 lines at 16px pitch, fixed 252 bytes.	36
+schedule	none	16	work/states/organizer_diary.png	8 cells x114..241 after portrait. Preserve record tail.	16
+sound_test	none	26	work/states/sound_mode.png	x48..271 single line, 26 ASCII sprites at 8px. 28 starts left of backing.	28
+save_slot	none	32	work/states/save_menu.png	16 cells at 16px x48..303. Two independent strings stack at y176 and 192.	32
+memory_card	none	32	work/qa/marker/save/final.png	Same lower panel as slot prompts, 256px per row.	32
+card_confirm	none	32	work/qa/marker/load/final.png	Bottom row. Reserve last 7 cells for the prompt and cursor.	32
+card_title	none	19	work/qa/marker/bios/final.png	BIOS card browser, 19 fullwidth Shift-JIS glyphs spanning 304px, storage limited to 38 bytes.	38

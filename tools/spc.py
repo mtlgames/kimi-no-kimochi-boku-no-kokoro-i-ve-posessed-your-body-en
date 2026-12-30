@@ -46,7 +46,7 @@ class Call:
         return b"\n".join(filter(None, (VOICE.sub(b"", item.raw) for item in self.literals)))
 
 
-def relocations(raw, pos):
+def relocations(raw, pos, sites=None):
     end = u32(raw, 4) + 4
     require(raw[end:end+4] == b"TERM" and not any(raw[end+4:]), "bad TERM/pad")
     symbols = {}
@@ -61,6 +61,8 @@ def relocations(raw, pos):
             name = raw[pos:stop].decode("ascii")
             pos = stop + 1
             while target := u32(raw, pos):
+                if sites is not None:
+                    sites.append(pos)
                 require(target not in symbols, f"duplicate relocation at {target:#x}")
                 symbols[target] = (tag, name)
                 pos += 4
@@ -120,3 +122,49 @@ def calls(raw):
     require(targets <= starts, f"targets outside instruction boundaries: {targets - starts}")
     require(0 <= len(code)-pc <= 3 and code[pc-1] == 0x8F and not any(code[pc:]), "bad HALT/pad")
     return result
+
+
+def rewrite(raw, changes):
+    """Replace literals by original file offset and relocate every reference."""
+    end = 16 + u32(raw, 12)
+    old = raw[CODE:end]
+    new = bytearray()
+    mapping, refs = {}, []
+    pc = 0
+    changes = changes.copy()
+    while pc < len(old) and old[pc]:
+        op = old[pc]
+        mapping[pc] = len(new)
+        if op == 0x10:
+            start = pc + 3
+            pc = start + struct.unpack_from("<H", old, pc+1)[0]
+            text = changes.pop(CODE + start, old[start:pc-1])
+            require(b"\0" not in text, "embedded NUL")
+            mapping[start] = len(new) + 3
+            new.extend(struct.pack("<BH", op, len(text)+1) + text + b"\0")
+            continue
+        if op == 0x15:
+            size = 3 + 8 * old[pc+2]
+            refs.extend(range(len(new)+7, len(new)+size, 8))
+        else:
+            size = 1 + OP_SZ[op]
+            if op in (0x11, 0x12, 0x13, 0x22, 0x60):
+                refs.append(len(new) + size - 4)
+            if op in (0x70, 0x71, 0x80):
+                mapping[pc+1] = len(new) + 1
+        new.extend(old[pc:pc+size])
+        pc += size
+    require(not changes, f"unused replacements {list(changes)}")
+    for site in refs:
+        struct.pack_into("<I", new, site, mapping[u32(new, site)])
+    new += bytes((-len(new)) % 4)
+    sites = []
+    relocations(raw, end, sites)
+    tail = bytearray(raw[end:u32(raw, 4)+8])
+    for site in sites:
+        struct.pack_into("<I", tail, site-end, mapping[u32(raw, site)])
+    result = bytearray(raw[:CODE]) + new + tail
+    struct.pack_into("<I", result, 4, len(result)-8)
+    struct.pack_into("<I", result, 12, len(new)+6)
+    calls(result)
+    return bytes(result)
