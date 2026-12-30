@@ -6,6 +6,7 @@ from pathlib import Path
 
 import extract
 import gfx
+import lyrics
 import patches
 import scenes
 import spc
@@ -177,7 +178,9 @@ def insert(tree, output):
     system["DIC.DAT"] = patches.dictionary(system["DIC.DAT"], dic)
     system["DIARY.DAT"] = diary(system["DIARY.DAT"], days)
     grown = graphics(tree, system, exe)
-    (tree / extract.EXE).write_bytes(exe)
+    new = lyrics.install(exe)
+    grown += (len(new) - len(exe)) // 2048
+    (tree / extract.EXE).write_bytes(new)
     grown += archive(tree / "SCR.NFP", scripts) + archive(tree / "SYS.NFP", system)
     print(f"{len(done)} rows in English, {len(font.codes)} pairs, {grown} sectors added")
     return grown
