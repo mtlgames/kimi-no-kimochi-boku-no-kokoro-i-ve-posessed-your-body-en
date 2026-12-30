@@ -8,6 +8,8 @@ address	sheet	old u,v,w,h[,offset x]	new	note
 800B1D0E	A03_00_S	56,208,16,16	96,224,16,16	blank (the counter word after the number of plays)
 800B1D86	A03_00_S	72,208,40,16	200,232,56,16	Memories
 800B1DE0	A03_00_S	64,224,24,16	136,232,64,16	Dictionary
+800AF13A	A01_00_S	40,88,40,24	40,88,48,24	Morning (date display)
+800AF1D0	A01_00_S	40,184,40,24	40,184,48,24	Night (date display)
 800B1408	A05_00_S	16,144,48,16,76	0,144,96,16,100	First Meeting
 800B1426	A05_00_S	16,160,32,16,68	0,160,96,16,100	Personality
 800B1444	A05_00_S	16,176,32,16,68	0,176,96,16,100	Hobbies

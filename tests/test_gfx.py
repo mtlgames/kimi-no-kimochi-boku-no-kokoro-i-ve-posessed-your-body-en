@@ -101,7 +101,7 @@ class Graphics(unittest.TestCase):
         exe = bytearray((TREE / extract.EXE).read_bytes())
         size = len(exe)
         table = (ROOT / "gfx" / "cells.txt").read_text(encoding="utf-8")
-        self.assertEqual(patches.sprites(exe, table), 16)
+        self.assertEqual(patches.sprites(exe, table), 18)
         self.assertEqual(len(exe), size)
 
 

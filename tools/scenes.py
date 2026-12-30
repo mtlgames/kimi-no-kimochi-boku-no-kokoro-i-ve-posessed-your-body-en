@@ -179,19 +179,20 @@ def message_spans(raw):
     """{pc of the first literal: (pc of the syscall, call)} for message calls made only of pushed literals."""
     code, out = raw[CODE:16 + u32(raw, 12)], {}
     for call in spc.calls(raw):
-        if call.function != "message" or not call.literals:
+        args = [lit for lit in call.literals if lit.pushed]  # the others are assigned to variables before the call
+        if call.function != "message" or not args:
             continue
-        pc = call.literals[0].offset - 3
+        pc = args[0].offset - 3
         ok = True
-        for lit in call.literals:
-            ok = ok and lit.pushed and lit.offset - 3 == pc
+        for lit in args:
+            ok = ok and lit.offset - 3 == pc
             pc = lit.offset + len(lit.raw) + 1 + 6 + 2  # LEA, PUSH
-        n = len(call.literals)
+        n = len(args)
         ok = ok and code[pc] == 0x29 and u32(code, pc+1) == n and pc + 5 == call.pc
         tail = call.pc + 5
         ok = ok and code[tail] == 0x2A and code[tail+2:tail+4] == b"\x31\x0f" and u32(code, tail+4) == 4 * n
-        if ok:  # else its text is computed (quiz questions, debug digits): rewrite() swaps those literals in place
-            out[call.literals[0].offset - 3] = call
+        if ok:  # else its arguments are computed (debug digits): rewrite() swaps those literals in place
+            out[args[0].offset - 3] = call
     return out
 
 
@@ -229,7 +230,7 @@ def paginate(raw, english, font):
                 calls, used, clear = pages(*english[pc], used, font)
                 done[pc] = (calls, clear)
             else:
-                used = min(BOX_ROWS, used + sum(not a.raw.startswith(b"@") for a in call.literals))
+                used = min(BOX_ROWS, used + sum(a.pushed and not a.raw.startswith(b"@") for a in call.literals))
             after = [call.pc + 5]
         else:
             if pc in clears:

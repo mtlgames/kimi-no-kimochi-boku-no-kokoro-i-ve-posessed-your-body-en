@@ -33,6 +33,27 @@ SCHEDULE = [
 ]
 
 
+# Memory card title: strcpy from 0x80043A1C (the unused compressor) instead of the 38-byte slot at 0x80012094.
+CARD_TITLE = [
+    (0x80079A40, 0x3C058001, 0x3C058004),
+    (0x80079A44, 0x24A52094, 0x24A53A1C),
+]
+
+# Dictionary entry 0 shows the player's name: given name first (D1). 0x800BC4F0 = family, 0x800BC4E8 = given.
+_FAMILY, _GIVEN = 0x2484C4F0, 0x2484C4E8  # addiu a0, a0, ...
+GIVEN_NAME_FIRST = [
+    (0x80054698, _FAMILY, _GIVEN), (0x800546B0, _FAMILY, _GIVEN),  # first name drawn, and its length
+    (0x800546E8, _GIVEN, _FAMILY), (0x80054700, _GIVEN, _FAMILY),  # second name, and its length
+    (0x80054724, _FAMILY, _GIVEN),  # where the second starts: after the first
+]
+
+
+# Move map: unselected places were drawn at half size (depth 0x400), where English cannot be read. All at 0x200 now;
+# the dim colour still marks them.
+# The label was nudged 8 pixels right because the Japanese used 64 of its 80; the English is centred in all 80.
+MOVEMAP = [(0x8006D9FC, 0x24020400, 0x24020200), (0x8006DB60, 0x24430008, 0x24430000)]
+
+
 def apply(exe, patches):
     for address, old, new in patches:
         at = address - LOAD

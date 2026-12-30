@@ -4,5 +4,23 @@ SYS/TITLE.PAK/A00_02_S.TIM	y4@9,6,46,12;y4@7,7,50,10;y4@6,8,52,8	7,4,50,16	butto
 SYS/TITLE.PAK/A00_03_S.TIM	y4@9,6,46,12;y4@7,7,50,10;y4@6,8,52,8	7,4,50,16	button	Memories	おもいで
 SYS/TITLE.PAK/A00_04_S.TIM	y4@9,6,46,12;y4@7,7,50,10;y4@6,8,52,8	7,4,50,16	button	Settings	せってい
 SYS/TITLE.PAK/A00_05_S.TIM	y4@9,6,46,12;y4@7,7,50,10;y4@6,8,52,8	7,4,50,16	button	Music	おんがく
-SYS/TITLE.PAK/A00_10_S.TIM	0@0,0,256,32	0,0,168,16,r	prompt	Press the START button	すたーとぼたんをおしてね♥
-	m190,0@170,0,18,16;m191,16@171,16,17,16	0,16,168,16,r	prompt	Press the START button	すたーとぼたんをおしてね♥ (blink)
+SYS/TITLE.PAK/A00_10_S.TIM	0@0,0,192,16;0@0,16,192,16	0,0,16,16	prompt	P	すたーとぼたんをおしてね♥
+		16,0,16,16	prompt	R	すたーとぼたんをおしてね♥
+		32,0,16,16	prompt	E	すたーとぼたんをおしてね♥
+		48,0,16,16	prompt	S	すたーとぼたんをおしてね♥
+		64,0,16,16	prompt	S	すたーとぼたんをおしてね♥
+		96,0,16,16	prompt	S	すたーとぼたんをおしてね♥
+		112,0,16,16	prompt	T	すたーとぼたんをおしてね♥
+		128,0,16,16	prompt	A	すたーとぼたんをおしてね♥
+		144,0,16,16	prompt	R	すたーとぼたんをおしてね♥
+		160,0,16,16	prompt	T	すたーとぼたんをおしてね♥
+		0,16,16,16	prompt	P	すたーとぼたんをおしてね♥ (blink)
+		16,16,16,16	prompt	R	すたーとぼたんをおしてね♥ (blink)
+		32,16,16,16	prompt	E	すたーとぼたんをおしてね♥ (blink)
+		48,16,16,16	prompt	S	すたーとぼたんをおしてね♥ (blink)
+		64,16,16,16	prompt	S	すたーとぼたんをおしてね♥ (blink)
+		96,16,16,16	prompt	S	すたーとぼたんをおしてね♥ (blink)
+		112,16,16,16	prompt	T	すたーとぼたんをおしてね♥ (blink)
+		128,16,16,16	prompt	A	すたーとぼたんをおしてね♥ (blink)
+		144,16,16,16	prompt	R	すたーとぼたんをおしてね♥ (blink)
+		160,16,16,16	prompt	T	すたーとぼたんをおしてね♥ (blink)
