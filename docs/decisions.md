@@ -16,7 +16,7 @@ D1-D9 come from the owner's standing answers in the harness prompt (2026-12-30).
 | D6 | 2026-12-30 | Specs and plans | need approval, pre-approved | Pre-approved; keep going through every checkpoint. |
 | D7 | 2026-12-30 | Existing saves or savestates | user's, none | None: build the debug tool. |
 | D8 | 2026-12-30 | Review agent | claude, codex, opencode, antigravity | codex (the harness's setting; it wins over this table if it changes). |
-| D9 | 2026-12-30 | Publishing | publish, stop at the zip | Stop at a built and verified release zip. Never `gh release create`, never change the repo's visibility. Pushing to main is approved. |
+| D9 | 2026-12-30 | Publishing | publish, stop at the zip | Replaced by D27 for v1.0. Stop at a built and verified release zip. Never `gh release create`, never change the repo's visibility. Pushing to main is approved. |
 | D10 | 2026-12-30 | Reading of the default name 憑太 (no source gives one) | Hyota, Ryuta | Hyota: 憑 is read "hyo", the pun on 憑依 (possession). The player can change it and nobody says it aloud. The agent's default, not asked: say so if a published reading turns up. |
 | D11 | 2026-12-30 | 天霧, 鳳 | Amagi or Amagiri; Ohtori or Otori | Amagiri and Otori, as the actors say them (`tools/voice.py`, clips A0018320, C0002120, C0003120, C0007165). |
 | D12 | 2026-12-30 | English longer than the Japanese box | shorten the text, add boxes | Add boxes: `tools/scenes.py` rebuilds the message calls, so dialogue has no hard length limit. |
@@ -34,3 +34,4 @@ D1-D9 come from the owner's standing answers in the harness prompt (2026-12-30).
 | D24 | 2026-12-31 | The original's own English and its slips | correct, keep | Keep it where it is part of a picture or a soundtrack title ("Forget-me-not", "E.Matuoka", "TTI", "KARATE TEAM PRACTISE", "des.1998"). One text row is corrected: quiz answer "JOYNUS", because the track is called "JOYOUS". The agent's default, not asked. |
 | D25 | 2026-12-31 | Strings the tour never shows | visit all, waive | 12 waived with a reason each in `docs/text_unshown.tsv`: default names replaced by the player's, map-script digits, a quiz town the dice cannot reach, the BIOS card title. |
 | D26 | 2026-12-31 | Quotation marks on the ending cards | '...' like the original's 『』, "..." | "..." for speech, as in the dialogue (glossary, style rules); '...' stays for titles and stressed words. |
+| D27 | 2026-12-31 | Publish v1.0? | publish, stop at the zip | Publish, then clean up ("publish then clean up"). Done like the sibling games: public repo under `mtlgames`, GitHub release v1.0. Covers v1.0 only; ask again before a later release. |

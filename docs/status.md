@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 9. Release done (2026-12-31).
+- **Phase:** 9. v1.0 published (2026-12-31), GitHub release `v1.0`.
 - **Done:** phase 0 setup; phase 1 research and recon (`docs/re/`); phase 2 debug tool complete:
   - Cold-boot warp (`tools/debug/warp.lua`, zero `--debugger` overhead, supports 31 named scenes + dynamic `spc:<NAME>`
     for any of the 256 `.SPC` scripts and `ending:<N>` for all 28 endings + `FAST`/`UNLOCK` options).
@@ -111,8 +111,8 @@ Updated at the end of every session. Keep it to what the next session needs; his
     in the patch`).
   - Playable patched disc kept in `build/kimi_en.cue` (`build/kimi_en.bin` CRC32 `77BD3697`, SHA-1
     `9a3be618b80b634fa15db5b8a5ce32af26732a35`; `build/kimi_en_track2.bin` byte-identical to original Track 2).
-  - Stopped at the verified release zip per D9 (no `gh release create`, repo visibility unchanged).
-- **Next:** user playtest / publish when ready (D9).
+  - Published on the user's word (D27): public repo, GitHub release `v1.0` with that zip.
+- **Next:** player bug reports (`gh issue list --label bug`).
 - **Open bugs:** none.
 - **Not checked:** keyboard input in the emulator's own window (needs a person at the machine).
 - **Waiting on the user:** nothing blocking. Worth a look when convenient:
