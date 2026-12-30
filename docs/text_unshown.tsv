@@ -1,0 +1,12 @@
+S_000001_x000F	Default family name that the start script stores in the name variable, from which dialogue draws it (every walked line with the name in it) until name entry replaces it. This row is only the stored copy.
+S_000001_x002C	Default given name, as above.
+S_000003_x10A7	Default family name in the developers' start menu S_000003, as above.
+S_000003_x10C4	Default given name in S_000003, as above.
+_MAP_SYS_x0208	Digit 0, the start value of a string variable of the map script. The only display that takes such digits is the developers' possession flags line, and a digit is the same in both languages.
+_MAP_SYS_x0228	Digit 0, as above.
+_MAP_SYS_x0248	Digit 0, as above.
+_MAP_SYS_x02B4	Digit 0, as above.
+_MAP_SYS_x489C	Digit 0 of the developers' possession flags line (its label at 4935 is walked).
+_MAP_SYS_x48C1	Digit 1 of the same line.
+S_URA____x1E11	The quiz can't reach it on either disc: wrong answers are picked with rand(19), so 0-18, from a table of 20 towns, and none of the seven right answers is town 19.
+EXE_2894	Title of the save file. Only the console's own memory card browser draws it, in the BIOS font: tools/box_shots.py card makes that shot (work/qa/card/bios/final.png).

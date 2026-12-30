@@ -104,6 +104,14 @@ class Graphics(unittest.TestCase):
         self.assertEqual(patches.sprites(exe, table), 18)
         self.assertEqual(len(exe), size)
 
+    def test_sprite_at_the_edge_of_its_sheet(self):
+        """u + w = 256 wraps to 0 in the console's byte coordinates: "Memories" came out as noise in the game."""
+        head, row = "address\tsheet\told\tnew\tnote\n", f"{patches.LOAD:08X}\tA\t0,0,0,0\t%s\tx\n"
+        self.assertEqual(patches.sprites(bytearray(64), head + row % "199,232,56,16"), 1)
+        for cell in ("200,232,56,16", "0,240,16,16"):
+            with self.assertRaises(ValueError):
+                patches.sprites(bytearray(64), head + row % cell)
+
 
 if __name__ == "__main__":
     unittest.main()

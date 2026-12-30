@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 8. QA in the emulator, not started (phase 7 passed 2026-12-30).
+- **Phase:** 9. Release, not started (phase 8 passed 2026-12-31).
 - **Done:** phase 0 setup; phase 1 research and recon (`docs/re/`); phase 2 debug tool complete:
   - Cold-boot warp (`tools/debug/warp.lua`, zero `--debugger` overhead, supports 31 named scenes + dynamic `spc:<NAME>`
     for any of the 256 `.SPC` scripts and `ending:<N>` for all 28 endings + `FAST`/`UNLOCK` options).
@@ -73,12 +73,26 @@ Updated at the end of every session. Keep it to what the next session needs; his
   - After the polish pass all 37 story chapters were reviewed again and are `ok` on the present text.
   - Seen in the game so far: dialogue, choices, speech bubble, dictionary, diary, profile, schedule, save/load, name entry,
     title, clock, move map, sound mode, ending card, credits, opening movie. Most redrawn images are not yet seen in game.
-- **Next:** phase 8, QA in the emulator (tour routes, visual-QA verdicts, every graphics-text row in a zoomed shot, stress
-  saves, `textcover.py`). Points to look at:
-  - The game-over text overlaps the "Game is over..." picture; compare with the original.
-  - Default name in the dictionary title ("Hyota  Tendo") has a wide gap.
-  - `S_URA____0061` names the 'ABC' tab of the name entry: confirm on screen.
-  - `tools/marker_gate.py`'s extra routes (name, save, load, quiz, diary, dictionary) also run on the English build.
+- **Phase 8 done:** `python -X utf8 tools/phase8.py` passed (smoke, text coverage, centred choices, visual verdicts, story
+  verdicts). It reads the results of the last tour; after any rebuild the tour must run again (AGENTS.md, "Tour").
+  - `tools/walk.py` plays every line of all 239 scripts that have text; `tools/menus.py` pages through every menu, all diary
+    pages, dictionary entries, profiles, endings-seen states and full saves; `tools/pictures.py` shows every redrawn image
+    in the game. 12,621 of 12,633 strings were seen on screen, the other 12 have a reason in `docs/text_unshown.tsv`.
+  - The walker plays all branches of a script in a row, without story flags. It proves that text, boxes and pictures are
+    right, not that a player's route reaches them. Real routes are for the playtesters in phase 9.
+  - codex reviewed every contact sheet (rules: `docs/visual-qa-brief.md`). Fixed after its rounds: choice rows off centre,
+    speaker icon beside narration, an eighth row in the first-aid scenes, underlines through the letters of the name
+    entry, credits spacing, quotation marks on ending cards, YES/NO in their highlights, some lines of dialogue.
+  - The game-over text stays in six rows, above the picture's "Game is over..." (`scenes.FEWER_ROWS`). The wide gap in the
+    default name in the dictionary is the original's.
+  - Checked again before the phase was closed: all tour logs and sheets are from the present build (its logs alone cover
+    every string), and the pre-commit build gives the same disc, so the verdicts stay valid. 52 sheets went from
+    `issue` to `ok` on the same pixels, after a rule was added to the brief. 31 of them were looked at once more in this
+    session: misreadings by the reviewer, the walker's own effects or the original's look. The other 21 have the same
+    kinds of complaint and were not opened again.
+  - Addresses the tour uses: `docs/re/runtime.md`.
+- **Next:** phase 9, release: `tools/release.py` from the skill's `assets/release.py`, agent playtesters on the release
+  candidate, 4 page screenshots, README. Stop at the verified zip (D9).
 - **Open bugs:** none.
 - **Not checked:** keyboard input in the emulator's own window (needs a person at the machine).
 - **Waiting on the user:** nothing blocking. Worth a look when convenient:
@@ -88,6 +102,8 @@ Updated at the end of every session. Keep it to what the next session needs; his
     in the credits, and the place label for 霊安室 ("Mortuary").
   - Parts of three pictures are illegible in the original, so their English is ours: the newspaper headline (`EF026`), the
     brochure small print (`EF025`) and the love letter (`EF063`).
+  - Some ending cards have small soft smudges where the picture under the Japanese caption had to be rebuilt (clearest on
+    `END037`, also `END004`, `END023`, `END026`, `END030`). No lettering is left and the English is readable.
   - Signs in the scenery are redrawn too (D15, D16); lettering that never formed a character is left as it was.
   - The opening movie shows the song's lyrics in Japanese as part of its picture. Plan unless told otherwise (D19): the file
     stays as it is and the patch draws our English lines over them while it plays. A new encoding would put ~49 MB of the

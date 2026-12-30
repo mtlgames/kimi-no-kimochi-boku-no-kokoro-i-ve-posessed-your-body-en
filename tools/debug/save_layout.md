@@ -37,7 +37,7 @@ checksum routine = `0x8001C88C` XOR8 + `0x8001C914` SUM32) and a game-written `m
 | `0x004` | `0x004` | `g_loadflag` | Load state flag (`1` when saved in-game) |
 | `0x008` | `0x004` | `g_endflag` | Ending flag |
 | `0x00C` | `0x004` | `g_newgameflag` | New-game flag |
-| `0x010` | `0x008` | `0x800DF114..1B` | `4 × u16le`: `month` (`9`), `day` (`1..30`), `wday` (`0=Sun..6=Sat`), `time_slot` (`1=Morning..5=Night`) |
+| `0x010` | `0x008` | `0x800DF114..1B` | `4 × u16le`: `month` (`9`), `day` (`1..30`), `wday` (`0=Sun..6=Sat`), `time_slot` (`0=Night 1=Morning 2=Lunch Break 3=After School 4=Evening 5=Noon`) |
 | `0x022` | `0x010` | `g_scrname` | Current `.SPC` script name (ASCII, NUL-terminated, e.g. `_MAP_SYS`) |
 | `0x032` | `0x010` | `g_firstname` | Protagonist given name (Shift-JIS, NUL-terminated) |
 | `0x042` | `0x010` | `g_familyname` | Protagonist family name (Shift-JIS, NUL-terminated) |

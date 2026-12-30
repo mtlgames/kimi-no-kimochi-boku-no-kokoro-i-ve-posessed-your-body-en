@@ -37,6 +37,42 @@ SCHEDULE = [
 ]
 
 
+# Choices are centred on cells of 17 pixels that hold two English letters, so a row with an odd number of letters stood
+# 4 pixels left. 0x8003008C (called only here) counted a row's cells; now it returns the width: 17 a cell, less 8 when
+# the last cell is a letter and a blank, which latin.Font keeps on lead byte 0x88. The callers no longer multiply by 17,
+# and the prompt uses it too, in place of 0x8001C42C.
+CHOICE = [
+    (0x8003008C, 0x27BDFFF0, 0x00001021),  # v0 = 0
+    (0x80030090, 0xAFBE0008, 0x00003021),  # a2 = 0, lead byte of the last cell
+    (0x80030094, 0x03A0F021, 0x90830000),  # next: v1 = *a0
+    (0x80030098, 0xAFC40010, 0x00000000),
+    (0x8003009C, 0xAFC00000, 0x1060000D),  # 0: end
+    (0x800300A0, 0x8FC20010, 0x34050040),
+    (0x800300A4, 0x00000000, 0x10650009),  # '@': code
+    (0x800300A8, 0x90430000, 0x2C650080),
+    (0x800300AC, 0x00000000, 0x14A00004),  # below 0x80: single
+    (0x800300B0, 0x14600003, 0x24420011),  # (either way) v0 += 17
+    (0x800300B4, 0x00000000, 0x00603021),  # a2 = v1
+    (0x800300B8, 0x0800C064, 0x0800C025),  # next, a0 += 2
+    (0x800300BC, 0x00000000, 0x24840002),
+    (0x800300C0, 0x8FC20010, 0x00003021),  # single: a2 = 0
+    (0x800300C4, 0x00000000, 0x0800C025),  # next, a0 += 1
+    (0x800300C8, 0x90430000, 0x24840001),
+    (0x800300CC, 0x24020040, 0x0800C025),  # code: next, a0 += 5
+    (0x800300D0, 0x14620007, 0x24840005),
+    (0x800300D4, 0x00000000, 0x34050088),  # end: a2 == 0x88?
+    (0x800300D8, 0x8FC20010, 0x14C50002),
+    (0x800300DC, 0x00000000, 0x00000000),
+    (0x800300E0, 0x24430005, 0x2442FFF8),  # v0 -= 8
+    (0x800300E4, 0xAFC30010, 0x03E00008),  # return v0
+    (0x800300E8, 0x0800C062, 0x00000000),
+    (0x8002F5F8, 0x0C00710B, 0x0C00C023),  # the prompt: jal 0x8003008C
+    (0x8002F628, 0x00602821, 0x00000000), (0x8002F62C, 0x00052100, 0x00000000), (0x8002F630, 0x00832021, 0x00602021),
+    (0x8002F760, 0x00402821, 0x00000000), (0x8002F764, 0x00052100, 0x00000000), (0x8002F768, 0x00822021, 0x00402021),
+    (0x8002F8E4, 0x00402821, 0x00000000), (0x8002F8E8, 0x00052100, 0x00000000), (0x8002F8EC, 0x00822021, 0x00402021),
+]
+
+
 # Memory card title: strcpy from 0x80043A1C (the unused compressor) instead of the 38-byte slot at 0x80012094.
 CARD_TITLE = [
     (0x80079A40, 0x3C058001, 0x3C058004),
@@ -77,6 +113,8 @@ def sprites(exe, table, note=None):
         address, _, old, new, _ = line.split("\t")
         at = int(address, 16) - LOAD
         old, new = ([int(v) for v in cell.split(",")] for cell in (old, new))
+        # Texture coordinates are bytes: a cell that ends at 256 wraps to 0 and draws the whole sheet backwards.
+        require(new[0] + new[2] < 256 and new[1] + new[3] < 256, f"sprite {address} reaches the edge of its sheet")
         for place, was, now in zip((8, 10, 12, 14, 20), old, new, strict=False):
             found, = struct.unpack_from("<h", exe, at + place)
             require(found == was, f"sprite {address}+{place} holds {found}, expected {was}")

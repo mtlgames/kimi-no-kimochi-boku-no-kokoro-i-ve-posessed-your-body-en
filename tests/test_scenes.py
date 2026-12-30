@@ -31,6 +31,43 @@ class Measure(unittest.TestCase):
         self.assertEqual(textform.wrap(row, 34), ["a" * 31 + " b", "☆"])
 
 
+class Pages(unittest.TestCase):
+    FACE = "@F_900{line}　"
+
+    def test_narration_after_speech_has_no_icon(self):
+        jp = f"{self.FACE}わー！！{{page}}{{line}}声が聞こえてきた。{{wait}}"
+        font = latin.Font(bytearray(0x40000))
+        speech, story = "Wow! " * 40, "I heard it. " * 20
+        self.assertEqual(scenes.told(jp), [False, True])
+        calls, _, _ = scenes.pages(jp, f"{speech}{{page}}{story}", True, 0, font)
+        indented = [a.startswith(latin.SPACE) for c in calls for a in c if not a.startswith(b"@")]
+        self.assertEqual(indented, sorted(indented, reverse=True))  # the speech, then the narration
+        self.assertEqual(set(indented), {True, False})
+        alone = [c for c in calls if not any(a.startswith(latin.SPACE) for a in c)]
+        self.assertTrue(alone, "the narration needs a box of its own here")
+        self.assertFalse(any(a.startswith(b"@F") for c in alone for a in c))
+
+    def test_a_script_with_a_lower_box(self):
+        font = latin.Font(bytearray(0x40000))
+        calls, used, _ = scenes.pages(f"{self.FACE}喝！！{{wait}}", "{line}".join(["row"] * 7), True, 0, font, 6)
+        self.assertEqual([sum(not a.startswith(b"@") for a in c) for c in calls], [6, 1])
+        self.assertEqual(used, 1)
+        self.assertIn("GAMEOVER.SPC", extract.members(unpack.TREE / "SCR.NFP"))  # the name in scenes.FEWER_ROWS
+
+    def test_answers_from_variables_take_rows(self):
+        """TT018004 prints the three answers the player picked; the next line ran out of the box at its eighth row."""
+        unpack.unpack()
+        raw = extract.members(unpack.TREE / "SCR.NFP")["TT018004.SPC"]
+        spans = scenes.message_spans(raw)
+        font = latin.Font(bytearray(0x40000))
+        first = next(pc for pc, call in spans.items() if call.pc == 0x1244)
+        jp = "@VH_TT018150{line}@f_T00{line}　回の組み合わせを繰り返します。{wait}"
+        done = scenes.paginate(raw, {first: (jp, "{line}".join(["row"] * 5), True)}, font)
+        self.assertTrue(done[first][1], "three answers and five rows need a new box")
+        done = scenes.paginate(raw, {first: (jp, "{line}".join(["row"] * 4), True)}, font)
+        self.assertFalse(done[first][1])
+
+
 class Alignment(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

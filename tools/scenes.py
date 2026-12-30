@@ -14,8 +14,10 @@ from latin import SPACE
 from spc import CODE, OP_SZ, require, u32
 
 BOX_ROWS = 7
+FEWER_ROWS = {"GAMEOVER.SPC": 6}  # the picture's "Game is over..." stands in the seventh row
 WAIT, PAGE = b"\x81\x9c", b"\x81\xa5"
 MARK = {"{wait}": WAIT, "{page}": PAGE}
+SOUND = re.compile(r"@[Vv][^_]_\w{8}|@[Ff]_\w{3}")  # a voice or icon code
 
 
 # ---- English rows to message arguments ----
@@ -68,35 +70,53 @@ def raw_code(token):
     raise ValueError(f"no code for {token}")
 
 
+def told(jp):
+    """For each part of a portrait message between waits: is it narration? Only speech is indented behind its icon."""
+    out = []
+    for part in re.split(r"\{(?:page|wait)\}", jp):
+        rows = [r for r in (SOUND.sub("", a) for a in part.split("{line}")) if r.strip("　")]
+        if rows:
+            out.append(not rows[0].startswith("　") and "@F" not in part.upper())
+    return out
+
+
 def segments(jp, en, portrait):
-    """[(codes before the text, [row texts], wait token)]: the message cut at every wait, voice and face change."""
-    lead, blank, args, close = textform.split_message(jp.replace("[86][A1]", ""))
-    middle = textform.centred(args)
+    """[(codes before the text, [row texts], wait token, narration?)]: cut at every wait, voice and face change."""
+    jp = jp.replace("[86][A1]", "")
+    lead, blank, args, close = textform.split_message(jp)
+    narration = told(jp) if portrait else []
+    middle = textform.centred(args, 3 if portrait else 2)
     raw = [m[0] for a in args for m in textform.RAW.finditer(a)]
     voices = [t for t in raw if t[:2].upper() == "@V"]
     faces = [t for t in raw if t[:2].upper() == "@F"]
     width = textform.BOXES["portrait" if portrait else "message"][0]
     out, codes = [], list(lead)
+    part, filled = 0, False  # the part between waits we are in, and whether it has text yet
     for piece in re.split(r"(\{(?:page|wait|voice|face:\w+)\})", en + close):
         if piece == "{voice}":
             codes.append(voices.pop(0))
         elif piece.startswith("{face:"):
             codes.append(faces.pop(0))
         elif piece in MARK:
+            part, filled = part + filled, False
             if out and not out[-1][2]:
                 out[-1][2] = piece
             else:
-                out.append([codes, [""], piece])
+                out.append([codes, [""], piece, False])
                 codes = []
         elif piece.strip():
-            got = [r for para in piece.strip().split("{line}") for r in textform.wrap(para.strip(), width)]
+            filled = True
+            plain = any(narration) and narration[part]
+            room = textform.BOXES["message"][0] if plain else width
+            got = [r for para in piece.strip().split("{line}") for r in textform.wrap(para.strip(), room)]
             if middle:
                 got = [centre(r, width) for r in got]
-            out.append([codes, got, ""])
+            out.append([codes, got, "", plain])
             codes = []
     require(not voices and not faces, "voice or face code lost")
+    require(not any(narration) or part + filled == len(narration), f"parts differ from the Japanese: {en}")
     if codes:
-        out.append([codes, [], ""])
+        out.append([codes, [], "", False])
     return out, blank
 
 
@@ -108,33 +128,34 @@ def centre(row, width):
     return " " * pad + row
 
 
-def pages(jp, en, portrait, used, font):
+def pages(jp, en, portrait, used, font, most=BOX_ROWS):
     """(calls, rows in the last box, clear the box first?). A call is a list of argument byte strings."""
     parts, blank = segments(jp, en, portrait)
     clear = False
     first = len(parts[0][1]) if parts else 0
-    if used and used + min(first, BOX_ROWS) > BOX_ROWS:
+    if used and used + min(first, most) > most:
         clear, used = True, 0
     total = sum(len(p[1]) for p in parts)
-    blank = max(0, min(blank, BOX_ROWS - used - total)) if not used else 0
+    blank = max(0, min(blank, most - used - total)) if not used else 0
     calls, call, face = [], [SPACE] * blank, None
     used += blank
     lead = SPACE if portrait else b""
-    for codes, texts, wait in parts:
+    for codes, texts, wait, narration in parts:
         for code in codes:
             if code[:2].upper() == "@F":
                 face = code.encode("ascii")
         need = len(texts)
-        if used + need > BOX_ROWS and used and (need <= BOX_ROWS) and calls + [call] != [[]]:
+        icon = [face] if face and portrait and not narration else []
+        if used + need > most and used and (need <= most) and calls + [call] != [[]]:
             close(calls, call)
-            call, used = [face] if face and portrait else [], 0
+            call, used = icon[:], 0
             codes = [c for c in codes if c[:2].upper() != "@F"]
         call += [c.encode("ascii") for c in codes]
         for n, text in enumerate(texts):
-            if used == BOX_ROWS:
+            if used == most:
                 close(calls, call)
-                call, used = [face] if face and portrait else [], 0
-            call.append(encode_row(text, font, lead) or SPACE)
+                call, used = icon[:], 0
+            call.append(encode_row(text, font, b"" if narration else lead) or SPACE)
             used += 1
         if wait:
             call[-1] += MARK[wait]
@@ -223,9 +244,13 @@ def flow(raw):
     return nxt
 
 
-def paginate(raw, english, font):
-    """{first literal pc: (calls, clear first)}. `english` maps the same pc to (jp, en, portrait) or is missing."""
+def paginate(raw, english, font, most=BOX_ROWS):
+    """{first literal pc: (calls, clear first)}. `english` maps the same pc to (jp, en, portrait) or is missing.
+    `most`: rows a box of this script may fill."""
     spans, clears = message_spans(raw), {c.pc for c in spc.calls(raw) if c.function == "messclr"}
+    # Messages with computed arguments: a row for each string variable (@P_nn: the answers picked in the first-aid test).
+    computed = {c.pc: sum(a.raw.startswith(b"@P") for a in c.literals) or 1
+                for c in spc.calls(raw) if c.function == "message" and c not in spans.values()}
     nxt = flow(raw)
     state, done, work = {0: 0}, {}, [0]
     rounds = defaultdict(int)
@@ -235,14 +260,15 @@ def paginate(raw, english, font):
         if pc in spans:
             call = spans[pc]
             if pc in english:
-                calls, used, clear = pages(*english[pc], used, font)
+                calls, used, clear = pages(*english[pc], used, font, most)
                 done[pc] = (calls, clear)
             else:
-                used = min(BOX_ROWS, used + sum(a.pushed and not a.raw.startswith(b"@") for a in call.literals))
+                used = min(most, used + sum(a.pushed and not a.raw.startswith(b"@") for a in call.literals))
             after = [call.pc + 5]
         else:
             if pc in clears:
                 used = 0
+            used = min(most, used + computed.get(pc, 0))
             after = nxt[pc]
         for p in after:
             if p in nxt and used > state.get(p, -1) and rounds[p] < 40:
@@ -251,7 +277,7 @@ def paginate(raw, english, font):
                 work.append(p)
     for pc in english:  # after a HALT: no way in, so it starts an empty box
         if pc not in done:
-            calls, _, clear = pages(*english[pc], 0, font)
+            calls, _, clear = pages(*english[pc], 0, font, most)
             done[pc] = (calls, clear)
     return done
 

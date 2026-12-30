@@ -1027,7 +1027,7 @@ STEST_0107	sound_test		H!! (YU-KA)	YOU PERV!! (YUUKA)	STEST.DAT	1271
 STEST_0108	sound_test		H!! (EMIRI)	YOU PERV!! (EMIRI)	STEST.DAT	129D
 STEST_0109	sound_test		H!! (YU-KO)	YOU PERV!! (YUKO)	STEST.DAT	12C9
 EXE_2014	name_entry		ＯＫ？ＹＥＳＮＯよろしいですか？	OK?{line}YES{line}NO{line}Is this okay?	SLPS_022.71	2014
-EXE_2038	name_entry		＿＿＿＿	____	SLPS_022.71	2038
+EXE_2038	name_entry		＿＿＿＿	＿＿＿＿	SLPS_022.71	2038
 EXE_2044	name_entry		記号英数ひらがなカタカナ漢字１　漢字２　	!?+-{line}0 9{line}ABC{line}abc{line}Aa-Zz{line}aa-zz	SLPS_022.71	2044
 EXE_2070	name_entry		名字を入力して下さい	Enter a last name	SLPS_022.71	2070
 EXE_2088	name_entry		名前を入力して下さい	Enter a first name	SLPS_022.71	2088

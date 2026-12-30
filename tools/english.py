@@ -58,7 +58,7 @@ def slot(entry, text, font):
     size = len(entry.parts[0][1])
     if entry.key in YES_NO:
         question = text.removesuffix("YES / NO").strip()
-        text = question.ljust(18) + " YES  /  NO   "
+        text = question.ljust(18) + " YES  /   NO  "  # each within 4 px of the middle of its highlight
     if entry.key in NAME_ENTRY:
         labels = text.split("{line}")
         widths = NAME_ENTRY[entry.key]
@@ -166,7 +166,8 @@ def insert(tree, output):
             require(len(raw) <= 28, f"{entry.key}: {text}")
             log.put(entry.source, system[entry.source], offset, (raw + b"\0").ljust(29, b" "), entry.key)
         elif box in ("name_entry", "save_slot", "memory_card"):
-            data = slot(entry, text, font)
+            # The full-width underlines of the name cells stay: half-width ones cut through the letters.
+            data = original if text == entry.fields()[3] else slot(entry, text, font)
         elif box == "card_title":
             card_title(exe, text, log)
         else:
@@ -180,8 +181,9 @@ def insert(tree, output):
     left = sorted({e.key for e in entries if not e.data and e.key in en} - done)
     require(not left, f"{len(left)} translated rows not inserted: {left[:20]}")
     for name, raw in scripts.items():
-        scripts[name] = scenes.rewrite(raw, edits[name], scenes.paginate(raw, blocks[name], font))
-    patches.apply(exe, patches.DICTIONARY + patches.SCHEDULE + patches.GIVEN_NAME_FIRST + patches.MOVEMAP,
+        most = scenes.FEWER_ROWS.get(name, scenes.BOX_ROWS)
+        scripts[name] = scenes.rewrite(raw, edits[name], scenes.paginate(raw, blocks[name], font, most))
+    patches.apply(exe, patches.DICTIONARY + patches.SCHEDULE + patches.GIVEN_NAME_FIRST + patches.MOVEMAP + patches.CHOICE,
                   exe_note(log))
     system["DIC.DAT"] = patches.dictionary(system["DIC.DAT"], dic)
     system["DIARY.DAT"] = diary(system["DIARY.DAT"], days)

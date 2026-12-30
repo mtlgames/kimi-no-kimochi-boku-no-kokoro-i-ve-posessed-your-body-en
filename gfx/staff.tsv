@@ -84,7 +84,7 @@ SYS/STAFF.PAK/STAFF_03.TIM	0@0,0,128,16	0,0,128,16,l	staff	Sakae Ando	安藤栄
 	0@128,32,128,16	128,32,128,16	staff	Erina Nakajima	中島えりな
 	0@128,48,128,16	128,48,128,16	role	Sound Producer	サウンドプロデューサー
 	0@128,64,128,16	128,64,84,16,l	stafflong	Keiichi Shiraishi	白石慶一(SIS WORKS Inc)
-		208,64,48,16,l	stafftiny	(SIS WORKS)	白石慶一(SIS WORKS Inc)
+		213,64,43,16,l	stafftiny	(SIS WORKS)	白石慶一(SIS WORKS Inc)
 	0@128,80,128,16	128,80,128,16	role	Director	ディレクター
 	0@128,96,128,16	135,96,84,16,l	stafflong	Kunio Iwai	岩井邦男(SIS WORKS Inc)
 		190,96,48,16,l	stafftiny	(SIS WORKS)	岩井邦男(SIS WORKS Inc)

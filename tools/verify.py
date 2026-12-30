@@ -40,7 +40,8 @@ TITLE_REF = 0x80079A40  # lui/addiu that loads the title's address
 def exe_ranges(size, entries):
     """Every place in SLPS_022.71 the build may write, as (file offset, length)."""
     spans = [(e.parts[0][0], len(e.parts[0][1])) for e in entries if e.source == extract.EXE]
-    words = patches.DICTIONARY + patches.SCHEDULE + patches.CARD_TITLE + patches.GIVEN_NAME_FIRST + patches.MOVEMAP
+    words = (patches.DICTIONARY + patches.SCHEDULE + patches.CARD_TITLE + patches.GIVEN_NAME_FIRST + patches.MOVEMAP
+             + patches.CHOICE)
     spans += [(address - patches.LOAD, 4) for address, *_ in words]
     for line in (ROOT / "gfx" / "cells.txt").read_text(encoding="utf-8").splitlines()[1:]:
         spans.append((int(line.split("\t")[0], 16) - patches.LOAD + 8, 14))  # a sprite record's cell
@@ -164,9 +165,10 @@ def scripts(old, new, entries, en, rows):
             portrait = bool(e.speaker)
             for call in calls:
                 lines = [rows.text(r) for r in call]
-                if portrait:  # the first cell is the icon's
-                    lines = [line.removeprefix("  ") for line in lines]
-                rows.add(e.key, "portrait" if portrait else "message", lines)
+                if portrait:  # speech leaves the first cell to the icon; narration between speeches has the whole row
+                    rows.add(e.key, "portrait", [line[2:] for line in lines if line.startswith("  ")])
+                    lines = [line for line in lines if not line.startswith("  ")]
+                rows.add(e.key, "message", lines)
         for call in align.spc.calls(new[name]):
             for lit in call.literals:
                 if JAPANESE.search(rows.text(lit.raw)) and not any(raw[o:o + len(lit.raw)] == lit.raw for o in plain):

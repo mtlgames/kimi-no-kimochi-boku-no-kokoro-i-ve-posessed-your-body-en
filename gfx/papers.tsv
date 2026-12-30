@@ -6,8 +6,8 @@ SYS/DIC_0147.TIM	dark200+2@202,0,38,60;dark200+2@172,60,68,100;red40+1@181,34,19
 		171,62,26,96,c	brochure:16^-90	Best Route	おすすめコ
 		178,34,26,19	deal:11	DEAL	得
 BGT/EF025.TIM	#ffffff@2,14,67,62	2,14,67,62,l,t	microtext	Take the river|breeze in your|face as bridge|after bridge|slides past.|Stop off for|shops, cafes|and gardens,|then hop back|on the next bus	(illegible microtext)
-BGT/EF025.TIM	#ffffff@2,84,67,60	2,84,67,60,l,t	microtext	Take the river|breeze in your|face as bridge|after bridge|slides past.|Stop off for|shops, cafes|and gardens,|then hop back	(illegible microtext)
-BGT/EF025.TIM	#ffffff@2,151,67,60	2,151,67,60,l,t	microtext	Take the river|breeze in your|face as bridge|after bridge|slides past.|Stop off for|shops, cafes|and gardens,|then hop back	(illegible microtext)
+BGT/EF025.TIM	#ffffff@2,84,67,60	2,84,67,60,l,t	microtext	Take the river|breeze in your|face as bridge|after bridge|slides past.|Stop off for|shops, cafes|and gardens.|Hop on today!	(illegible microtext)
+BGT/EF025.TIM	#ffffff@2,151,67,60	2,151,67,60,l,t	microtext	Take the river|breeze in your|face as bridge|after bridge|slides past.|Stop off for|shops, cafes|and gardens.|Hop on today!	(illegible microtext)
 BGT/EF025.TIM	#ffffff@2,221,67,19	2,221,67,19,l,t	microtext	Take the river|breeze in your|face as bridge	(illegible microtext)
 SYS/DIC_0147.TIM	#eeeeee@3,0,31,46	2,0,33,46,l,t	microtext	River|cruise|past 12|bridges|with a|stop at|shops	(illegible microtext)
 SYS/DIC_0147.TIM	#eeeeee@3,57,31,48	2,57,33,48,l,t	microtext	River|cruise|past 12|bridges|with a|stop at|shops	(illegible microtext)
@@ -18,7 +18,7 @@ SYS/DIC_0005.TIM	x188@190,30,28,70;x150@151,38,20,82	189,29,30,72,c	newsname:20^
 		149,36,24,86,c	newshead:18^-90	TOWN IN UPROAR	(illegible headline)・・・落とし
 BGT/EF032.TIM	#ffffff@64,70,182,114	62,66,188,98,l	note	I'd love to go to the fireworks|festival. Won't you be my|bodyguard? If that's okay, please|come to the bench on the|tree-lined avenue at 11.	花火大会に行きたいのだけれど、ボディガードになってもらえないかしら。もし、オーケーなら、並木道の途中のベンチのあるところに11時に来て下さい。
 		160,164,88,22,r	note	Yuko	裕子より
-BGT/EF034.TIM	#081862@226,25,92,28;#ffffff@207,58,113,17;#ffffff@207,80,113,17	224,24,96,34,l,t	adblue	Super-rare and super-geeky!|Miss out now, and you'll|never see these again.	究めてレア！究めてマニアック！今回を逃すともう手に入らない逸品ばかりをそろえました。
+BGT/EF034.TIM	#081862@226,25,92,28;#ffffff@207,58,113,17;#ffffff@207,80,113,17	224,24,96,34,l,t	adblue	So rare! So geeky!|Miss them now,|and they're gone.	究めてレア！究めてマニアック！今回を逃すともう手に入らない逸品ばかりをそろえました。
 		207,56,113,20,l	adhead	Final Clearance!	最後の大放出！
 		207,79,111,20,l	adhead:18	10 Ultra-Rare Items	激レアアイテム１０
 	red60+4@198,164,122,68	196,164,124,30	adhero	Absolute Justice	絶対正義
@@ -62,7 +62,7 @@ BGT/EF062.TIM	close11@22,24,276,190;dark110+2@60,204,130,20;#c4e4c4@28,47,262,1;
 		30,151,214,18,l	letter	I am now going to hold the Grand	
 		30,166,214,18,l	letter	Festival once more, at a certain	
 		30,181,214,18,l	letter	shrine in Tokyo.	
-BGT/EF063.TIM	inkgrey@56,26,68,11;inkgrey@56,37,196,82;inkgrey@56,121,196,34;inkgrey@56,155,152,32	57,23,70,17,l	loveletter	To you,	(blurred, illegible; neutral, because the script reads out one of three different letters over it)
+BGT/EF063.TIM	inkgrey@56,26,68,11;inkgrey@56,37,196,63;close13@56,100,196,55;close13@56,155,152,32	57,23,70,17,l	loveletter	To you,	(blurred, illegible; neutral, because the script reads out one of three different letters over it)
 		57,33,196,17,l	loveletter	It feels a little strange to write	
 		57,43,196,17,l	loveletter	a letter like this, but some things	
 		57,54,196,17,l	loveletter	are hard to say out loud.	

@@ -1379,7 +1379,7 @@ A0028008_0015	message	@F_A00	@VK_a0028110{line}@F_A00{line}　う、うん、ち
 A0028008_0016	message		・・・ん？{page}{line}そう言えば、前にもこんなこと、あっ{line}たよな。{page}	...Hm?{page}Come to think of it, didn't this happen once before?	A0028008.SPC	12E1,12F9,1327
 A0028008_0017	message		・・・たしか、先週の同じ時間に・・・{line}考えすぎかな？{page}	...At the same time last week, if I remember right... Am I reading too much into it?	A0028008.SPC	134F,137F
 A0028008_0018	message	@F_A00	@VK_a0028115{line}@F_A00{line}　先生、あたし・・・帰りますね。{wait}	Sensei, I'll... be going now.	A0028008.SPC	13AD,13C5,13D7
-A0028008_0019	message	@F_T00	@VK_a0028120{line}@F_T00{line}　あっ、そうね、彩・・・ちゃん、気{line}　をつけて。{page}	Oh, of course. Take care, Aya... -chan.	A0028008.SPC	1423,143B,144D,147B
+A0028008_0019	message	@F_T00	@VK_a0028120{line}@F_T00{line}　あっ、そうね、彩・・・ちゃん、気{line}　をつけて。{page}	Oh, of course. Take care, Aya...-chan.	A0028008.SPC	1423,143B,144D,147B
 A0028008_0020	message		はい、と彼女は振り返らずに答え、保{line}健室を出て行った。{wait}	"I will," she answered without turning around, and left the nurse's office.	A0028008.SPC	14FB,1529
 A0028008_0021	message	@F_M00	@VB_a0028125{line}@F_M00{line}　・・・・・・{line}　先生、あの、委員長は・・・？{page}	......{line}Um, Sensei, is the class rep...?	A0028008.SPC	15E5,15FD,160F,1629
 A0028008_0022	message		カタン、カタンとたてつけの悪い戸棚{line}から、消毒と止血の器材を出している{line}裕子先生に目顔で、『このまま帰して{line}いいの？』と尋ねた。{wait}	Yuko-sensei was rattling the disinfectant and bandages out of a cupboard that didn't open properly. I gave her a look that asked, 'Is it okay to let her go like that?'	A0028008.SPC	1667,1695,16C3,16F1
@@ -1687,7 +1687,7 @@ A0038000_0009	message		・・・う！！{page}{line}もしかして、@D_0052�
 A0038000_0010	message	@f_M00	@VB_a0038120{line}@f_M00{line}　啓吾、オレ、電話してくる。もし、{line}　何かあって間に合わなくても・・・{wait}	Keigo, I'm gonna go make a call. If something comes up and I don't make it back in time...	A0038000.SPC	996,9AE,9C0,9EE
 A0038000_0011	message	@f_K00	@VK_a0038125{line}@f_K00{line}　おう、後はまかせて、行ってこい、{line}　青少年。{wait}	Yeah, leave the rest to me. Go get 'em, young man.	A0038000.SPC	A3C,A54,A66,A94
 A0038000_0012	message	@f_F00	@VK_a0038130{line}@f_F00{line}　はい、高千穂ですが？{page}	Yes, Takachiho residence.	A0038000.SPC	C58,C70,C82
-A0038000_0013	message	@f_M00	@VB_a0038135{line}@f_M00{line}　・・・宮崎さんだろ、あんた。{page}	...That's you, isn't it, Miyazaki-san?	A0038000.SPC	CB8,CD0,CE2
+A0038000_0013	message	@f_M00	@VB_a0038135{line}@f_M00{line}　・・・宮崎さんだろ、あんた。{page}	...Hey, you. You're Miyazaki-san, right?	A0038000.SPC	CB8,CD0,CE2
 A0038000_0014	message	@f_F00	@VK_a0038140{line}@f_F00{line}　あんた呼ばわりされる覚えもないが{line}　な。おまえこそ、何の用だ。{wait}	I don't recall saying you could take that tone with me. What do YOU want?	A0038000.SPC	D20,D38,D4A,D78
 A0038000_0015	message	@f_M00	@VB_a0038145{line}@f_M00{line}　委員長・・・彩さんがまだ、修学旅{line}　行の集合場所に来てないんだけどな。{page}	The class rep... Aya-san hasn't shown up at the meeting place for the school trip yet.	A0038000.SPC	DC0,DD8,DEA,E18
 A0038000_0016	message	@f_F00	@VK_a0038150{line}@f_F00{line}　なんだって？とっくの昔に駅まで送{line}　ったあとだぞ・・・？！{wait}	What? I dropped her off at the station ages ago...!?	A0038000.SPC	E5C,E74,E86,EB4
@@ -1724,7 +1724,7 @@ A0038000_0046	message	@f_A00	@VK_a0038225{line}@f_A00{line}　ありがと、い
 A0038000_0047	message	@f_M00	@VB_a0038230{line}@f_M00{line}　委員長、僕・・・{page}	Class Rep, I...	A0038000.SPC	3051,3069,307B
 A0038000_0048	message	@f_A00	@VK_a0038235{line}@f_A00{line}　いやあね、告白するなら、名前で呼{line}　ばなきゃ。{page}	Oh, come on. If you're going to confess your love, you have to call me by my name.	A0038000.SPC	313E,3156,3168,3196
 A0038000_0049	message		彼女はいたずらっぽく笑った。{wait}	She gave me a mischievous smile.	A0038000.SPC	31C2
-A0038000_0050	message	@f_M00	@VB_a0038240{line}@f_M00{line}　それじゃ・・・彩・・・さん。{page}	Okay, then... Aya... -san.	A0038000.SPC	320A,3222,3234
+A0038000_0050	message	@f_M00	@VB_a0038240{line}@f_M00{line}　それじゃ・・・彩・・・さん。{page}	Okay, then... Aya...-san.	A0038000.SPC	320A,3222,3234
 A0038000_0051	message	@f_A00	@VK_a0038245{line}@f_A00{line}　はい。{page}	Yes?	A0038000.SPC	328E,32A6,32B8
 A0038000_0052	message	@f_M00	@VB_a0038250{line}@f_M00{line}　僕・・・{page}	I...	A0038000.SPC	32E0,32F8,330A
 A0038000_0053	message	@f_A00	@VK_a0038255{line}@f_A00{line}　はい。{wait}	Yes?	A0038000.SPC	3334,334C,335E
@@ -1831,7 +1831,7 @@ A0038000_0153	message	@f_M00	@VB_a0038625{line}@f_M00{line}　啓吾、オレ、
 A0038000_0154	message	@f_K00	@VK_a0038125{line}@f_K00{line}　おう、後はまかせて、行ってこい、{line}　青少年。{wait}	Yeah, leave the rest to me. Go get 'em, young man.	A0038000.SPC	79BD,79D5,79E7,7A15
 A0038000_0155	message	@f_F00	@VK_a0038635{line}@f_F00{line}　はい、高千穂ですが？{page}	Yes, Takachiho residence.	A0038000.SPC	7BD9,7BF1,7C03
 A0038000_0156	message		その声は、ボディガードだった。{page}	It was the bodyguard's voice.	A0038000.SPC	7C39
-A0038000_0157	message	@f_M00	@VB_a0038640{line}@f_M00{line}　・・・宮崎さんだろ、あんた。{page}	...That's you, isn't it, Miyazaki-san?	A0038000.SPC	7C77,7C8F,7CA1
+A0038000_0157	message	@f_M00	@VB_a0038640{line}@f_M00{line}　・・・宮崎さんだろ、あんた。{page}	...Hey, you. You're Miyazaki-san, right?	A0038000.SPC	7C77,7C8F,7CA1
 A0038000_0158	message	@f_F00	@VK_a0038140{line}@f_F00{line}　あんた呼ばわりされる覚えもないが{line}　な。おまえこそ、何の用だ。{wait}	I don't recall saying you could take that tone with me. What do YOU want?	A0038000.SPC	7CDF,7CF7,7D09,7D37
 A0038000_0159	message	@f_M00	@VB_a0038650{line}@f_M00{line}　委員長・・・彩さんがまだ、@D_FFFF修学旅{line}　行@D_FFFFの集合場所に来てないんだけどな。{page}	The class rep... Aya-san hasn't shown up at the meeting place for the</d> school trip</d> yet.	A0038000.SPC	7D7F,7D97,7DA9,7DDE
 A0038000_0160	message	@f_F00	@VK_a0038150{line}@f_F00{line}　なんだって？とっくの昔に駅まで送{line}　ったあとだぞ・・・？！{wait}	What? I dropped her off at the station ages ago...!?	A0038000.SPC	7E29,7E41,7E53,7E81
@@ -1867,7 +1867,7 @@ A0038000_0189	message		裕子先生が僕の髪を手でいじりながら、{li
 A0038000_0190	message	@f_T00	@VK_a0038725{line}@f_T00{line}　今だけ、直人になってあげて。{line}　彩のせいじゃない、もう、思い出に{line}　していいんだって言ってあげて、お{line}　願い・・・！！{page}	Just for now, be Naoto for her.{line}Tell her it's not her fault, that it's all right to let him be a memory now. Please...!!	A0038000.SPC	964F,9667,9679,96A3,96D1,96FF
 A0038000_0191	message	@f_M00	@f_M00{line}　・・・・・・{wait}	......	A0038000.SPC	972F,9741
 A0038000_0192	message		裕子先生の紅潮した頬に水滴が光った。{page}{line}それが雨粒なのか、涙なのか、僕には{line}分からなかった。{page}	Drops of water shone on Yuko-sensei's flushed cheeks.{page}Were they raindrops, or were they tears? I couldn't tell.	A0038000.SPC	977B,97AD,97DB
-A0038000_0193	message	@f_T00	@VK_a0038730{line}@f_T00{line}　辛いでしょうけど、今日だけ。{line}　あの子に直人のこと、乗り越えて欲{line}　しいと思う・・・なら。{wait}	I know it's hard on you, but just for today.{line}If you want her... to get over Naoto, that is.	A0038000.SPC	980B,9823,9835,985F,988D
+A0038000_0193	message	@f_T00	@VK_a0038730{line}@f_T00{line}　辛いでしょうけど、今日だけ。{line}　あの子に直人のこと、乗り越えて欲{line}　しいと思う・・・なら。{wait}	I know it's hard on you, but just for today.{line}If you want her... to make it through losing Naoto, that is.	A0038000.SPC	980B,9823,9835,985F,988D
 A0038000_0194	message	@f_M00	@f_M00{line}　・・・・・・{page}	......	A0038000.SPC	9921,9933
 A0038000_0195	message		僕は、雨を降らせている空に一瞬目を{line}やり、それから小さく、ゆっくりとう{line}なずいた。{wait}	I glanced up for a moment at the sky and its falling rain. Then I gave a small, slow nod.	A0038000.SPC	9961,998F,99BD
 A0038000_0196	message	@f_M00	@VB_a0038735{line}@f_M00{line}　え？{page}	Huh?	A0038000.SPC	99F8,9A10,9A22
@@ -1933,7 +1933,7 @@ A0038000_0255	message		そう言って、彼女は小さく笑った。{page}	Wi
 A0038000_0256	message	@f_A00	@VK_a0038900{line}@f_A00{line}　彩、って呼んで。委員長、は禁止。{wait}	Call me Aya. No more 'Class Rep.'	A0038000.SPC	C3A1,C3B9,C3CB
 A0038000_0257	message	@f_M00	@f_M00{line}　・・・・・・{page}	......	A0038000.SPC	C419,C42B
 A0038000_0258	message	@f_A00	@VK_a0038905{line}@f_A00{line}　あなたに彩、って呼んでもらえたら{line}　また、歌えそうな・・・前のあたし{line}　に戻れそうな気がするの。{line}　だから・・・ね、呼んでみて？{page}	If you'd call me Aya, I feel like I could sing again... like I could go back to the way I used to be.{line}So... go on. Try saying it?	A0038000.SPC	C459,C471,C483,C4B1,C4DF,C505
-A0038000_0259	message	@f_M00	@VB_a0038910{line}@f_M00{line}　・・・ぁ、ぁゃ。{page}	...a, aya.	A0038000.SPC	C543,C55B,C56D
+A0038000_0259	message	@f_M00	@VB_a0038910{line}@f_M00{line}　・・・ぁ、ぁゃ。{page}	...A-Aya.	A0038000.SPC	C543,C55B,C56D
 A0038000_0260	message	@f_A00	@VK_a0038915{line}@f_A00{line}　やだ、そんな小っちゃい声じゃ。{wait}	Oh, no. Not in that tiny little voice.	A0038000.SPC	C59F,C5B7,C5C9
 A0038000_0261	message	@f_M00	@VB_a0038920{line}@f_M00{line}　あ・・・や。{page}	A... ya.	A0038000.SPC	C615,C62D,C63F
 A0038000_0262	message	@f_A00	@VK_a0038925{line}@f_A00{line}　もう一回、ちゃんと。{page}	Once more. Properly.	A0038000.SPC	C66D,C685,C697
@@ -1944,7 +1944,7 @@ A0038000_0266	message	@f_M00	@VB_a0038940{line}@f_M00{line}　啓吾、オレ、
 A0038000_0267	message	@f_K00	@VK_a0038945{line}@f_K00{line}　おう、行ってこい、青少年。{page}	Yeah, go get 'em, young man.	A0038000.SPC	CB00,CB18,CB2A
 A0038000_0268	message	@f_F00	@VK_a0038950{line}@f_F00{line}　はい、高千穂ですが？{page}	Yes, Takachiho residence.	A0038000.SPC	CD00,CD18,CD2A
 A0038000_0269	message		その声は、ボディガードだった。{wait}	It was the bodyguard's voice.	A0038000.SPC	CD60
-A0038000_0270	message	@f_M00	@VB_a0038955{line}@f_M00{line}　・・・宮崎さんだろ、あんた。{page}	...That's you, isn't it, Miyazaki-san?	A0038000.SPC	CDAA,CDC2,CDD4
+A0038000_0270	message	@f_M00	@VB_a0038955{line}@f_M00{line}　・・・宮崎さんだろ、あんた。{page}	...Hey, you. You're Miyazaki-san, right?	A0038000.SPC	CDAA,CDC2,CDD4
 A0038000_0271	message	@f_F00	@VK_a0038960{line}@f_F00{line}　あんた呼ばわりされる覚えもないが{line}　な。おまえこそ、何の用だ。{page}	I don't recall saying you could take that tone with me. What do YOU want?	A0038000.SPC	CE12,CE2A,CE3C,CE6A
 A0038000_0272	message	@f_M00	@VB_a0038965{line}@f_M00{line}　委員長・・・彩さんがまだ、@D_0008修学旅{line}　行@D_FFFFの集合場所に来てないんだけどな。{wait}	The class rep... Aya-san hasn't shown up at the meeting place for the <d8>school trip</d> yet.	A0038000.SPC	CEA6,CEBE,CED0,CF05
 A0038000_0273	message	@f_F00	@VK_a0038970{line}@f_F00{line}　なんだって？とっくの昔に駅まで送{line}　ったあとだぞ・・・？！{wait}	What? I dropped her off at the station ages ago...!?	A0038000.SPC	CF5C,CF74,CF86,CFB4
@@ -2061,7 +2061,7 @@ A0039008_0090	message		彼女は、袋から出した@D_0057ピンキーリン�
 A0039008_0091	message		彼女は、袋から出した@D_0069ペンダント@D_FFFFを見{line}て歓声をあげた。{page}	She gave a cry of delight at the <d69>pendant</d> she took out of the bag.	A0039008.SPC	4037,4073
 A0039008_0092	message	@f_A00	@VK_a0039310{line}@f_A00{line}　いいの、もらっちゃって。{page}	Can I really have this?	A0039008.SPC	40A3,40BB,40CD
 A0039008_0093	message	@f_M00	@VB_a0039315{line}@f_M00{line}　もちろん。{page}	Of course.	A0039008.SPC	4107,411F,4131
-A0039008_0094	message		@VB_a0039320{line}　ただし、安物だよ。{page}	It's just a cheap one, though.	A0039008.SPC	415D,4175
+A0039008_0094	message		@VB_a0039320{line}　ただし、安物だよ。{page}	It's nothing expensive, though.	A0039008.SPC	415D,4175
 A0039008_0095	message	@f_A00	@VK_a0039325{line}@f_A00{line}　そんなの、関係ないわよ。{wait}	That doesn't matter at all.	A0039008.SPC	41A9,41C1,41D3
 A0039008_0096	message	@f_A00	@VK_a0039330{line}@f_A00{line}　アクセサリーが嫌いな女の子なんて{line}　いないわよ。{page}	There isn't a girl alive who doesn't like accessories.	A0039008.SPC	4219,4231,4243,4271
 A0039008_0097	message	@f_M00	@VB_a0039335{line}@f_M00{line}　そんなら、よかった。{page}	Well, then I'm glad.	A0039008.SPC	429F,42B7,42C9
@@ -5781,7 +5781,7 @@ E0012001_0036	message	@F_B00	@VK_E0012180{line}@F_B00{line}　このドアの向
 E0012001_0037	message		その部屋には、点滴やモニターをはじ{line}めとする、ありとあらゆる電子医療装{line}置が集められているようだった。{wait}	It looked as if every kind of electronic medical equipment there was had been gathered in that room, starting with IV drips and monitors.	E0012001.SPC	1A5D,1A8B,1AB9
 E0012001_0038	message		それらの出す音は・・・ひとつひとつ{line}は、ごくわずかの音でしかないのだが{line}・・・交響楽団がピアニッシモで演奏{line}する時のような、緊張に満ちたメロデ{line}ィを奏でていた。{wait}	The sounds they made... each one was only the tiniest of noises, but... together they played a melody full of tension, like a symphony orchestra playing pianissimo.	E0012001.SPC	1B03,1B31,1B5F,1B8D,1BBB
 E0012001_0039	message		そして、不吉なメロディの流れる、こ{line}の機械の王宮の奥で、えみりちゃんは{line}玉座ならぬベッドの上半身部分を起こ{line}して、こちらを向いていた。{wait}	And there, deep inside this royal palace of machines with its ominous melody, was Emiri-chan. She sat facing us, not on a throne, but on a bed with its upper half raised.	E0012001.SPC	1BF7,1C25,1C53,1C81
-E0012001_0040	message	@F_M00	@VB_E0012185{line}@F_M00{line}　えみり・・・ちゃん！{page}	Emiri... -chan!	E0012001.SPC	1CC7,1CDF,1CF1
+E0012001_0040	message	@F_M00	@VB_E0012185{line}@F_M00{line}　えみり・・・ちゃん！{page}	Emiri...-chan!	E0012001.SPC	1CC7,1CDF,1CF1
 E0012001_0041	message		えみりちゃんは、ほんの少しだけ首を{line}傾け、僕たちににっこりと微笑みかけ{line}た。{page}{line}それは、これまで僕が見たえみりちゃ{line}んのどんな表情よりも、豊かで、きれ{line}いなものだった。{wait}	Emiri-chan tilted her head just the tiniest bit and gave us a warm smile.{page}It was richer and more beautiful than any expression I'd ever seen on Emiri-chan's face.	E0012001.SPC	1D78,1DA6,1DD4,1DE6,1E14,1E42
 E0012001_0042	message		僕は、大股で二、三歩、彼女の方へと{line}近寄った。{page}	I took two or three long strides toward her.	E0012001.SPC	1EA0,1ECE
 E0012001_0043	message		すると・・・{page}	And then...	E0012001.SPC	1EF8
@@ -5798,7 +5798,7 @@ E0012001_0053	message	@F_M00	@VB_E0012210{line}@F_M00{line}　えみりちゃん
 E0012001_0054	message	@F_E00	@VK_E0012215{line}@F_E00{line}　・・・はい。{page}	...Yes?	E0012001.SPC	252F,2547,2559
 E0012001_0055	message		・・・？！！{page}{line}えみりちゃんの声が、だぶって聞こえ{line}てきた。{page}	...!?!{page}I was hearing Emiri-chan's voice double.	E0012001.SPC	2587,25A1,25CF
 E0012001_0056	message		それも、前からと、後ろから？{page}{line}おそるおそる振り向くと・・・{wait}	And from in front of me AND behind me?{page}I turned around, scared of what I'd see, and...	E0012001.SPC	25F7,2621
-E0012001_0057	message	@F_M00	@VB_E0012220{line}@F_M00{line}　えっ、えみり・・・ちゃん？！！{page}	E-Emiri... -chan!?!	E0012001.SPC	26AE,26C6,26D8
+E0012001_0057	message	@F_M00	@VB_E0012220{line}@F_M00{line}　えっ、えみり・・・ちゃん？！！{page}	E-Emiri...-chan!?!	E0012001.SPC	26AE,26C6,26D8
 E0012001_0058	message		そこには、えみりちゃんがもうひとり、{line}立っていた。{page}{line}説明を求めようにも、雄太はいつのま{line}にか姿を消していた。{page}	There stood another Emiri-chan.{page}I wanted somebody to explain, but at some point Yuta had disappeared.	E0012001.SPC	281D,284D,2867,2895
 E0012001_0059	message	@F_E00	@VK_E0012225{line}@F_E00{line}　雄太くん、気を利かしてくれたつも{line}　りみたいよ。{wait}	I think that was Yuta-kun's idea of being tactful.	E0012001.SPC	28C9,28E1,28F3,2921
 E0012001_0060	message		ビニールの向こうのえみりちゃんが、{line}笑いを含んだ声で言った。{page}	It was the Emiri-chan behind the plastic who'd spoken. I could hear the laughter in her voice.	E0012001.SPC	295B,2989
@@ -7134,7 +7134,7 @@ S_SHINBU_0000	message		サウンド担当の新保です。{page}{line}曲を全
 S_URA____x02AE	quiz		ＨＥＡＲＴＬＩＮＥ	HEARTLINE	S_URA___.SPC	2C4
 S_URA____x02D8	quiz		ＬＡＮＧＵＩＤ　Ａ　ＢＲＥＡＳＴ	LANGUID A BREAST	S_URA___.SPC	2EE
 S_URA____x0310	quiz		ＴＨＥ　ＲＵＢＢＩＳＨ	THE RUBBISH	S_URA___.SPC	326
-S_URA____x033E	quiz		ＪＯＹＮＵＳ	JOYNUS	S_URA___.SPC	354
+S_URA____x033E	quiz		ＪＯＹＮＵＳ	JOYOUS	S_URA___.SPC	354
 S_URA____x0362	quiz		ＢＥ　ＧＯＯＤ　ＡＭＯＲＯＵＳ	BE GOOD AMOROUS	S_URA___.SPC	378
 S_URA____x0398	quiz		ＴＨＥ　ＯＬＤ　ＨＡＮＤ	THE OLD HAND	S_URA___.SPC	3AE
 S_URA____x03C8	quiz		ＳＷＥＥＴ　ＡＮＧＥＲ	SWEET ANGER	S_URA___.SPC	3DE
@@ -7570,7 +7570,7 @@ T0007001_s104D	messselect		デートのきっかけの響史郎ネタ	Shiro Hibi
 T0007001_s1075	messselect		委員長のボディーガードのこと	The class rep's bodyguard	T0007001.SPC	108B
 T0007001_0022	message	@F_M00	@VB_T0007245{line}@F_M00{line}　ねえ、先生？{page}	Say, Sensei?	T0007001.SPC	1114,112C,113E
 T0007001_0023	message		僕は、コーヒーに手を伸ばしながら思{line}い切って聞いてみた。{wait}	Reaching for my coffee, I took the plunge and asked.	T0007001.SPC	116C,119A
-T0007001_0024	message	@F_M00	@VB_T0007250{line}@F_M00{line}　なんで、宮崎・・・さんと知り合い{line}　なんですか？{page}	How do you know Miyazaki... -san?	T0007001.SPC	11DA,11F2,1204,1232
+T0007001_0024	message	@F_M00	@VB_T0007250{line}@F_M00{line}　なんで、宮崎・・・さんと知り合い{line}　なんですか？{page}	How do you know Miyazaki...-san?	T0007001.SPC	11DA,11F2,1204,1232
 T0007001_0025	message		すると、先生はそんなことなんでもな{line}い、といった顔で言った。{wait}	Sensei answered with a look that said it was nothing special.	T0007001.SPC	1260,128E
 T0007001_0026	message	@F_T00	@VK_T0007255{line}@F_T00{line}　ああ、彼ね。{line}　昔ちょっと、学校やバイト先で、ね。{wait}	Oh, he and I?{line}We go back a ways... School, part-time jobs, that sort of thing.	T0007001.SPC	1317,132F,1341,135B
 T0007001_0027	message		だが、その後、コーヒーを一口すすっ{line}た先生は、窓の外に視線を漂わせ始め{line}た。{page}{line}・・・『彼』だって。{page}{line}なんだか、意味深だよなぁ。{wait}	But then she took a sip of coffee and let her gaze drift out the window.{page}...'He and I', huh?{page}That sounds awfully suggestive...	T0007001.SPC	13AB,13D9,1407,1419,143B
@@ -8237,7 +8237,7 @@ TT008002_0004	message		どうやら、今日は裕子先生ファンクラ{line}
 TT008002_0005	message	@F_400	@VK_TT008115{line}@F_400{line}　先生！高タンパク低カロリーのお弁{line}　当、作ってみたんですけど、試食し{line}　てもらえませんか？{wait}	Sensei! I made a high-protein, low-calorie lunch. Would you give it a try for me?	TT008002.SPC	53B,553,565,593,5C1
 TT008002_0006	message	@F_500	@VK_TT008120{line}@F_500{line}　裕子先生、僕のはＤＨＡと鉄分強化{line}　メニューっすよぉ！{page}	Yuko-sensei, mine's packed with DHA and iron!	TT008002.SPC	601,619,62B,659
 TT008002_0007	message	@F_600	@VK_TT008125{line}@F_600{line}　せんせー、アッサムの良いの持って{line}　きたから、ミルクティにしましょう？{page}	Senseiii, I brought some good Assam, so let's have milk tea!	TT008002.SPC	68D,6A5,6B7,6E5
-TT008002_0008	message		うむむむ、ほとんど『女王様とお呼び』{line}の世界である。{wait}	Hmmm, this was practically the world of 'Call me your queen.'	TT008002.SPC	729,759
+TT008002_0008	message		うむむむ、ほとんど『女王様とお呼び』{line}の世界である。{wait}	Hmmm... All I had to do now was say, 'Call me Your Majesty.'	TT008002.SPC	729,759
 TT008002_0009	message		しかも、合間には啓吾が・・・{wait}	And in between, there was Keigo...	TT008002.SPC	793
 TT008002_0010	message	@F_K00	@VK_TT008130{line}@F_K00{line}　あれ～～、先生、僕、なんだか熱っ{line}　ぽいんですけど。{page}	Ohhh, Sensei, I think I'm coming down with a fever.	TT008002.SPC	82F,847,859,887
 TT008002_0011	message	@F_400	@VK_TT008135{line}@F_400{line}　おまえのは、先生にお熱、ってやつ{line}　だろ！{wait}	You're just running hot for Sensei!	TT008002.SPC	8B9,8D1,8E3,911
@@ -8338,7 +8338,7 @@ TT009000_0018	message		@VK_TT009100{line}『先生・・・僕・・・』{page}
 TT009000_0019	message		おおお、この『政人』ってやつ、許し{line}難いヤローだな。世の中、こんなにう{line}まくいっていいのかよ。{page}{line}で、こいつは誰とつきあうつもりなん{line}だ？{page}{line}僕は、また一枚、ページをめくった。{wait}	Ooooh, this 'Masato' guy is unforgivable. Since when does life go this smoothly?{page}So who's he planning to go out with, anyway?{page}I turned one more page.	TT009000.SPC	147E,14AC,14DA,14FE,152C,153E
 TT009000_0020	message		　{line}　{line}　{line}　　　　と・こ・ろ・が・・・{wait}	But... then...	TT009000.SPC	158C,159A,15A8,15B6
 TT009000_0021	message	@F_T00	@VH_TT009105{line}@F_T00{line}　え～～、結末がないじゃんかぁ！！{page}	Whaaat!? There's no ending!!	TT009000.SPC	1669,1681,1693
-TT009000_0022	message		僕は、裕子先生に憑いていることも忘{line}れ、自分のしゃべり方で、しかも大声{line}で文句をたれた。{page}{line}う～～～～～、欲求不満になりそう！{page}{line}僕は裕子先生のカラダのまま、爪をか{line}んだ。{wait}	Forgetting that I was possessing Yuko-sensei, I complained in my own way of talking, and at the top of my voice, too.{page}Arrrgh, the suspense is going to kill me!{page}Still in Yuko-sensei's body, I bit my nails.	TT009000.SPC	16D5,1703,1731,174F,177F,17AD
+TT009000_0022	message		僕は、裕子先生に憑いていることも忘{line}れ、自分のしゃべり方で、しかも大声{line}で文句をたれた。{page}{line}う～～～～～、欲求不満になりそう！{page}{line}僕は裕子先生のカラダのまま、爪をか{line}んだ。{wait}	I'd forgotten all about possessing Yuko-sensei. There I was, complaining just like my usual self, and at the top of my voice, too.{page}Arrrgh, the suspense is going to kill me!{page}Still in Yuko-sensei's body, I bit my nails.	TT009000.SPC	16D5,1703,1731,174F,177F,17AD
 TT009000_0023	message		そうだ、僕が続きを描けばいいんだ！{page}{line}どうせ、裕子先生はきっと、この結末{line}を考えている最中だったんだろうし。{wait}	I know, I'll just draw the rest myself!{page}Yuko-sensei was probably in the middle of thinking up the ending anyway.	TT009000.SPC	17DF,180F,183D
 TT009000_0024	message		男の見方で『政人』にどの女の子を選{line}ばせるか決めれば、リアリティもでる{line}だろうし。{wait}	If a man decides, from a man's point of view, which girl 'Masato' should choose, it'll be more realistic, too.	TT009000.SPC	188B,18B9,18E7
 TT009000_0025	message		よおし！！{page}{line}でも、どのコを選ばせようかな～～？{wait}	All right!!{page}But which girl should I have him choose?	TT009000.SPC	191D,1935
@@ -8874,7 +8874,7 @@ Y0011008_0090	message	@F_Y00	@VK_Y0011360{line}@F_Y00{line}　それに？⑧{pa
 Y0011008_0091	message		勇花がにじりよってきた。{wait}	Yuuka edged up closer to me.	Y0011008.SPC	4594
 Y0011008_0092	message		上目使いに僕を見る表情が、見慣れて{line}るはずなのに、結構、カワイイ。{page}{line}・・・いかん、いかーーん、僕は、勇{line}花以外の女の子と恋をするんだ～～！！{page}{line}よし行け、わざとヘンなこと、言うん{line}だ！{wait}	I should have been used to that look by now, the one where she peers up at me, but it was actually pretty cute.{page}...No. Nooo! I'm going to fall in love with some girl who ISN'T Yuukaaa!{page}Okay, go for it! Say something weird on purpose!	Y0011008.SPC	45D8,4606,4632,4660,4692,46C0
 Y0011008_0093	message	@F_M00	@VB_Y0011365{line}@F_M00{line}　・・・いくら得意でも、@D_0110かかと落と{line}　し@D_FFFFは状況を考えて使った方がいいぞ。{page}	...You may be good at the <d110>axe kick</d>, but you oughta think about the situation before you use it.	Y0011008.SPC	46F0,4708,471A,474F
-Y0011008_0094	message	@F_Y00	@VK_Y0011370{line}@F_Y00{line}　？相手が私よりずっと背の高い奴だ{line}　ったら、技が効かないってこと？{page}	? You mean it won't work if the other guy's a lot taller than me?	Y0011008.SPC	479A,47B2,47C4,47F2
+Y0011008_0094	message	@F_Y00	@VK_Y0011370{line}@F_Y00{line}　？相手が私よりずっと背の高い奴だ{line}　ったら、技が効かないってこと？{page}	Huh? You mean it won't work if the other guy's a lot taller than me?	Y0011008.SPC	479A,47B2,47C4,47F2
 Y0011008_0095	message	@F_M00	@VB_Y0011375{line}@F_M00{line}　じゃなくて・・・{page}	No, I mean...	Y0011008.SPC	4832,484A,485C
 Y0011008_0096	message	@F_Y00	@VK_Y0011380{line}@F_Y00{line}　なによ？{wait}	What, then?	Y0011008.SPC	488E,48A6,48B8
 Y0011008_0097	message	@F_M00	@VB_Y0011385{line}@F_M00{line}　見えちゃうんだよ。{page}	It gives you away.	Y0011008.SPC	48EE,4906,4918
@@ -8925,7 +8925,7 @@ Y0011008_0141	message		やばいっ！これでまた、なつかれてし{line}
 Y0011008_0142	message		・・・いかん、いかーーん、僕は、勇{line}花以外の女の子と、燃えるような恋を{line}するんだ～～～！！{page}{line}幼稚園以来のクサレ縁のままなんて、{line}やだ、やだ、やだ～～～！！！{page}{line}・・・よし、なにかわざとヘンなこと、{line}言わなくては。{wait}	...No. Nooo! I'm going to have a burning romance with some girl who ISN'T Yuukaaa!{page}I don't wanna be stuck with the same old girl I've been stuck with since kindergarten! No, no, nooo!{page}...Okay, I had to say something weird on purpose.	Y0011008.SPC	68FB,6929,6957,6977,69A5,69CF,69FF
 Y0011008_0143	message		ええっと、ええと・・・そうだ☆{page}	Let's see, uh... Oh, I know! ☆	Y0011008.SPC	6A39
 Y0011008_0144	message	@F_M00	@VB_Y0011505{line}@F_M00{line}　そっ、そうだ、勇花。{line}　・・・いくら得意でも、@D_0110かかと落と{line}　し@D_FFFFは状況を考えて使った方がいいぞ。{wait}	O-Oh, yeah, Yuuka.{line}...You may be good at the <d110>axe kick</d>, but you oughta think about the situation before you use it.	Y0011008.SPC	6A77,6A8F,6AA1,6AC3,6AF8
-Y0011008_0145	message	@F_Y00	@VK_Y0011510{line}@F_Y00{line}　？相手が私よりずっと背の高い奴だ{line}　ったら、技が効かないってこと？{page}	? You mean it won't work if the other guy's a lot taller than me?	Y0011008.SPC	6C38,6C50,6C62,6C90
+Y0011008_0145	message	@F_Y00	@VK_Y0011510{line}@F_Y00{line}　？相手が私よりずっと背の高い奴だ{line}　ったら、技が効かないってこと？{page}	Huh? You mean it won't work if the other guy's a lot taller than me?	Y0011008.SPC	6C38,6C50,6C62,6C90
 Y0011008_0146	message	@F_M00	@VB_Y0011515{line}@F_M00{line}　じゃなくて・・・{page}	No, I mean...	Y0011008.SPC	6CD0,6CE8,6CFA
 Y0011008_0147	message	@F_Y00	@VK_Y0011520{line}@F_Y00{line}　なによ？{wait}	What, then?	Y0011008.SPC	6D2C,6D44,6D56
 Y0011008_0148	message	@F_M00	@VB_Y0011525{line}@F_M00{line}　見えちゃうんだよ。{page}	It gives you away.	Y0011008.SPC	6D8C,6DA4,6DB6
@@ -9205,7 +9205,7 @@ Y0017008_0061	message	@F_M00	@vB_Y0017285{line}@F_M00{line}　ゆっ、勇花、
 Y0017008_0062	message		勇花が僕の口をふさいだ。{page}	Yuuka clapped her hand over my mouth.	Y0017008.SPC	33EC
 Y0017008_0063	message	@F_Y00	@VK_Y0017290{line}@F_Y00{line}　うん、うるさいなぁ、ちょっと待っ{line}　てよ、この壁、調べ・・・あ！{page}	Mm, quiet, will you? Hold on a sec, I'm checking this wa... Ah!	Y0017008.SPC	3468,3480,3492,34C0
 Y0017008_0064	message		蹴飛ばした辺りを手で触って調べてい{line}た勇花が短い叫び声を上げ、懐中電灯{line}を壁の板の部分に向けた。{wait}	Yuuka, who'd been feeling around the spot she'd kicked, gave a short cry and pointed the flashlight at the boards of the wall.	Y0017008.SPC	34FE,352C,355A
-Y0017008_0065	message	@F_M00	@vB_Y0017295{line}@F_M00{line}　？何もないじゃん。{page}	? There's nothing there.	Y0017008.SPC	359E,35B6,35C8
+Y0017008_0065	message	@F_M00	@vB_Y0017295{line}@F_M00{line}　？何もないじゃん。{page}	Huh? There's nothing there.	Y0017008.SPC	359E,35B6,35C8
 Y0017008_0066	message	@F_Y00	@VK_Y0017300{line}@F_Y00{line}　よく見なさいよ、その板の節のとこ。{page}	Look closer! There, at the knot in that board.	Y0017008.SPC	3667,367F,3691
 Y0017008_0067	message	@F_M00	@vB_Y0017305{line}@F_M00{line}　え？・・・あ、ホントの節穴になっ{line}　てる？！{page}	Huh? ...Oh, it's an actual knothole!?	Y0017008.SPC	36D5,36ED,36FF,372D
 Y0017008_0068	message	@F_Y00	@VK_Y0017310{line}@F_Y00{line}　それで・・・と。ちょっと、どいて。{page}	Which means... Okay, move over a sec.	Y0017008.SPC	3757,376F,3781

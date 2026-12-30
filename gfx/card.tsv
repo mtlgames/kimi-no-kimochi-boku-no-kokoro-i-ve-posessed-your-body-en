@@ -16,13 +16,13 @@ SYS/A03.PAK/A03_00_S.TIM	0@33,16,30,16	32,16,16,16	card	/	月
 		64,224,24,16	card2	min	分
 		112,232,24,16	card2	hr	時間
 		136,232,64,16,l	card2	Dictionary	辞書
-		200,232,56,16,l	card2	Memories	思い出
+		200,232,48,16,l	card2	Memories	思い出
 	0@80,0,24,24	112,208,72,24	cardbig	Morning	朝
 	0@104,0,45,24	104,0,44,24	cardbig	Noon	お昼
 	0@80,24,72,24	80,24,72,24	cardbig	Lunch Break	昼休み
 	0@80,48,72,24	80,48,72,24	cardbig	After School	放課後
 	0@80,72,72,24	80,72,72,24	cardbig	Evening	夕方
-		184,208,72,24	cardbig	Night	夜
+		184,208,64,24	cardbig	Night	夜
 	0@231,32,25,12	232,32,22,10	card2	Back	戻る
 	0@112,160,40,18	112,160,40,17	cardtiny	Memory|Card 1	メモリーカード差込口1
 	0@112,184,40,18	112,184,40,17	cardtiny	Memory|Card 2	メモリーカード差込口2

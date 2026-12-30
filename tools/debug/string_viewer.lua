@@ -139,7 +139,7 @@ L.on_exec(0x8002DA18, function()
 end)
 
 L.on_frame(function(n)
-  if warped then w16(0x800DF106, 0) end
+  if warped then w16(0x800DDDC6, 0); w16(0x800DDDD2, 0) end  -- typing speed (@T) and its countdown
 
   if not warped then
     local t = find_task(FN_TITLE)

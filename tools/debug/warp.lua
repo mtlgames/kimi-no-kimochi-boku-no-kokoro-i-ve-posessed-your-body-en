@@ -152,8 +152,10 @@ local last_mark = nil
 -- PROJECT 4: opt-in cheats
 local function cheats()
   if FAST then
-    -- Zero message typing wait counter when dialogue task is active
-    w16(0x800DF106, 0)
+    -- Typing speed (@T) and its countdown: a character every frame. (0x800DF104 is the pointer to DUAL.DAT, the
+    -- rumble patterns: writing there hung the game at the first dualput.)
+    w16(0x800DDDC6, 0)
+    w16(0x800DDDD2, 0)
   end
 end
 

@@ -39,6 +39,19 @@ def unpack(force=False):
     extract(cue, DISC)
 
 
+def built(cue):
+    """The tree of a built disc, unpacked once per build into work/built/ (extraction takes a minute). For QA tools;
+    tools/verify.py unpacks afresh."""
+    image = Path(cue).with_suffix(".bin").stat()
+    disc, stamp = ROOT / "work/built", f"{Path(cue).resolve()} {image.st_size} {image.st_mtime_ns}"
+    note = disc / "stamp.txt"
+    if not note.exists() or note.read_text(encoding="utf-8") != stamp:
+        note.unlink(missing_ok=True)
+        extract(Path(cue), disc)
+        note.write_text(stamp, encoding="utf-8")
+    return disc / "tree"
+
+
 if __name__ == "__main__":
     unpack("--force" in sys.argv)
     print("unpacked:", TREE)

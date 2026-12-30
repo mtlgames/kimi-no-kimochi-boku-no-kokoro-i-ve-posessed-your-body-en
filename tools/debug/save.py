@@ -204,7 +204,7 @@ def main(argv=None):
     p_ed.add_argument("--slot", type=int, default=0, choices=[0, 1, 2], help="Save slot to edit (default 0)")
     p_ed.add_argument("--day", type=int, help="September day (1..30)")
     p_ed.add_argument("--wday", type=int, help="Weekday (0=Sun..6=Sat)")
-    p_ed.add_argument("--time", type=int, help="Time slot (1=Morning..5=Night)")
+    p_ed.add_argument("--time", type=int, help="Time slot (0=Night 1=Morning 2=Lunch Break 3=After School 4=Evening 5=Noon)")
     p_ed.add_argument("--scrname", help="Target script name (e.g. _MAP_SYS)")
     p_ed.add_argument("--family", help="Protagonist family name (Shift-JIS)")
     p_ed.add_argument("--first", help="Protagonist first name (Shift-JIS)")

@@ -307,7 +307,8 @@ def problems(entry, en, terms):
         out.append("a <dN>..</d> link must hug its word")
     if JAPANESE.search(plain):
         out.append("Japanese left in the English")
-    if bad := sorted({c for c in plain if not encodable(c) and c != "\n" and not JAPANESE.match(c)}):
+    # ＿: the underlines of the name entry, kept as they are
+    if bad := sorted({c for c in plain if not encodable(c) and c not in "\n＿" and not JAPANESE.match(c)}):
         out.append(f"unencodable characters {bad}")
     padded = [TOKEN.sub(lambda m: " " if m[0] in PADS else m[0], t) for t in (jp, en)]
     # PADS count only as leading: a centring pad code; trailing pads of a fixed-width field are the build's job

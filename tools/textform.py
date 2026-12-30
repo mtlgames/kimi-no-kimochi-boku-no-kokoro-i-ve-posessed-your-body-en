@@ -80,9 +80,10 @@ def split_message(jp):
     return lead, blank, args, close
 
 
-def centred(args):
+def centred(args, indent=2):
+    """Display lines are centred with blanks; a paragraph starts with none and speech behind an icon with one."""
     shown = [a for a in args if RAW.sub("", a).strip("　")]
-    return bool(shown) and all(a.startswith("　　　") for a in shown)
+    return bool(shown) and all(a.startswith("　" * indent) for a in shown)
 
 
 def view(box, jp):

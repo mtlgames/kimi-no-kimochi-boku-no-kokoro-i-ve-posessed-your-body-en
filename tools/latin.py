@@ -72,6 +72,10 @@ class Font:
         self.note = note
         self.codes = {"  ": SPACE}
         self.free = slots()
+        # A letter and a blank: the first 94 slots, which are all of lead byte 0x88 (patches.CHOICE tests for it).
+        for a in map(chr, range(33, 127)):
+            self.cell(a + " ")
+        assert [code[0] for code in list(self.codes.values())[1:]] == [0x88] * 94
         # Save-stable codes for the name keyboard, including the default names.
         for a in string.ascii_letters:
             for b in string.ascii_lowercase + " ":

@@ -26,3 +26,17 @@
 - platform-ps1.md §FMV subtitles: an STR player that decodes in 24-bit uploads 16 px strips from its slice callback; hook that LoadImage call and edit each strip in RAM. Latch the frame number at DecDCTin, the disc counter reads ahead. A boundary dump numbered from the live counter looks one frame off.
 - pipeline.md §Width gate: a digraph encoder pads an odd run before a full-width symbol, so counting characters passes rows that are a cell too wide. Measure with the encoder's pairing walk, and run boxes.py on rows decoded from the built disc.
 - pipeline.md §Width gate: a list slot's "more entries" arrow can sit over the end of a widened label; tour entries that have it, not one plain row.
+- emulator-qa.md §Text coverage: a script VM can be walked: skip every jump, play each text call through the game's own code, wipe the box where a branch ends. 256 scripts and 12,600 strings in 15 minutes, no story flags needed.
+- emulator-qa.md §Text coverage: such a walk makes its own defects (old text under new, two menus, wrong palette of an icon) because it plays branches in a row that never follow each other. Before fixing one, start the real script at that branch (set the VM's pc once, then leave it alone) on both discs.
+- emulator-qa.md §Hooks: a "typing speed" address found by trial can be a data pointer. Forcing it corrupted a table far away and looked like a build bug. Check what else reads the address.
+- emulator-qa.md: with many emulators at idle priority one of them can starve and look frozen. Repeat a "froze" alone before looking for a bug.
+- emulator-qa.md: on Windows the limit is commit memory, not CPU: 6 emulators and 3 codex jobs fit in about 10 GB.
+- emulator-qa.md §Hooks: PCSX-Redux Lua has no `GPR.n.fp`; use `s8`, or `sp`.
+- emulator-qa.md §Visual QA: `vqa.py` reviews every chunk file it is given. Delete the last round's chunks first, or two generations are reviewed.
+- emulator-qa.md §Visual QA: `sheet.py` needs seconds per sheet; for 1,000 sheets paste them in one Python process.
+- emulator-qa.md §Visual QA: tell the reviewer what the original does (logo behind the clock, see-through windows, blank rows above display lines). Most of the first round's 112 findings were these.
+- platform-ps1.md: a sprite with u + w = 256 wraps to 0 and draws noise. Keep one column free at the sheet's right edge.
+- pipeline.md §Width gate: text drawn over the cells of an input field (name entry) must be tested together with the field's own underline characters: translating the underline moved it into the letters.
+- pipeline.md §Marker: a paginator must count rows printed from string variables; ours counted none and one box ran to an eighth row. Only the walk with real calls showed it.
+- pipeline.md: with letter pairs in a shared font, any text edit can renumber the pairs and change every script file. Do all text edits before the long tour.
+- SKILL.md §Ground rules, TSV: Edit also drops a tab at the end of old_string, so the match succeeds and the next column doubles. Start and end both strings inside a column.

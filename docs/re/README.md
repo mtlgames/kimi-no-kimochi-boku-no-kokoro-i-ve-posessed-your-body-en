@@ -16,4 +16,5 @@ Addresses are for the dump in `rom.sha1` (`SLPS-02271`, Japan, Takara, 1999-09-1
 | [extraction.md](extraction.md) | script format, coverage, exclusions and insertion notes | byte-exact across 43,237 fields |
 | [markers.md](markers.md) | English glyph encoding, marker builds, keyboard, per-window limits and tour | cold boots plus full script relocation checks |
 | [text-and-fonts.md](text-and-fonts.md) | `FNT15X15.DAT`, `FNT11X11.DAT`, glyph renderers, all 11 `SYS.NFP` `.DAT` formats | verified from disassembly and full-file parse |
+| [runtime.md](runtime.md) | addresses and engine behaviour the emulator tour relies on: VM, choices, icons, tables | verified in the emulator |
 | [graphics.md](graphics.md) | complete graphics-text survey (1,192 TIMs across all NFPs/PAKs) and `VOICE/OP.STR` | verified by full decode and visual inspection |
