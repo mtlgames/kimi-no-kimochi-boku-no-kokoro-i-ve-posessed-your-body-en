@@ -1219,7 +1219,7 @@ A0025002_0142	message	@F_A00	@VK_a0025555{line}@F_A00{line}　あ～、分かっ
 A0025002_0143	message	@F_M00	@VB_a0025560{line}@F_M00{line}　ごめん、今度はぜひ。{page}	Sorry. Next time, for sure.	A0025002.SPC	7023,703B,704D
 A0025002_0144	message	@F_A00	@VK_a0025565{line}@F_A00{line}　ううん、私の方こそごめんね、買い{line}　物だけだって、ずいぶん付き合わせ{line}　たのに。{page}	No, I'm the one who should apologize. I've already kept you so long just with the shopping.	A0025002.SPC	7083,709B,70AD,70DB,7109
 A0025002_0145	message	@F_M00	@VB_a0025570{line}@F_M00{line}　そんなこと、ないんだけどさ。{wait}	Nah, you haven't at all.	A0025002.SPC	7133,714B,715D
-A0025002_0146	message	@F_A00	@VK_a0025575{line}@F_A00{line}　んっ、じゃあ、{line}　今日はどうもありがとう。{line}　今度またチャンスがあったら、ソフ{line}　トクリーム、つきあってね。{page}	Mm. Well, then,{line}thank you very much for today.{line}If we get another chance, come and have soft-serve with me again.	A0025002.SPC	71A7,71BF,71D1,71ED,7213,7241
+A0025002_0146	message	@F_A00	@VK_a0025575{line}@F_A00{line}　んっ、じゃあ、{line}　今日はどうもありがとう。{line}　今度またチャンスがあったら、ソフ{line}　トクリーム、つきあってね。{page}	Mm. Well, then,{line}thank you very much for today.{line}I was hoping we could see a movie. Let's have soft-serve together again sometime.	A0025002.SPC	71A7,71BF,71D1,71ED,7213,7241
 A0025002_0147	message		そう言い終わると、委員長は点滅し始{line}めた横断歩道を走って渡った。{wait}	With that, the class rep ran across the crosswalk, where the signal had started to blink.	A0025002.SPC	72D1,72FF
 A0025002_0148	message		数秒後、続いて宮崎がやはり横断歩道{line}を走って渡り、あっという間に二人の{line}姿は人ごみの中に飲み込まれていった。{page}	A few seconds later, Miyazaki ran across after her, and in no time the crowd had swallowed them both up.	A0025002.SPC	7347,7375,73A3
 A0026000_0000	message		はー、なんだかな～。{page}{line}僕はため息をついた。{page}{line}デパートの近くを通ると、委員長がす{line}ぐそばにいるような気がするのだ。{page}{line}外で食べるソフトクリームが初めてだ{line}と喜んでいた彼女。{page}{line}映画を観ようと誘ってくれた彼女。{wait}	Haah, I don't know...{page}I let out a sigh.{page}Whenever I walk by the department store, I feel as if the class rep were right there beside me.{page}The girl who was so happy about eating her first soft-serve outdoors.{page}The girl who asked me to see a movie with her.	A0026000.SPC	2E3,305,327,355,383,3B1,3D1
@@ -1286,9 +1286,9 @@ A0026000_0060	message	@F_B00	@VK_a0026275{line}@F_B00{line}　ひらがなと漢
 A0026000_0061	message	@F_M00	@VB_a0026280{line}@F_M00{line}　なに、それ。{wait}	What are you talking about?	A0026000.SPC	2E2F,2E47,2E59
 A0026000_0062	message	@F_B00	@VK_a0026285{line}@F_B00{line}　げげぇーっ。{line}　そんなことも分かってないのぉ？{line}　んもー、アンビリーバボー！！{line}　にーちゃん、生きた化石だよ、シー{line}　ラカンス並み！{wait}	Whoa, yuck!{line}You don't even know THAT? Jeez, un-be-LIEVABLE!!{line}Big bro, you're a living fossil. You're like a coelacanth!	A0026000.SPC	2E93,2EAB,2EBD,2ED7,2F03,2F2D,2F5B
 A0026000_0063	message	@F_M00	@VB_a0026290{line}@F_M00{line}　・・・だから、なんだって聞いてん{line}　だろ①{page}	...And that's why I'm asking you to tell me!①	A0026000.SPC	2F97,2FAF,2FC1,2FEF
-A0026000_0064	message	@F_B00	@VK_a0026295{line}@F_B00{line}　つまりぃ、検索する時にマシンは、{line}　こっちが指定した漢字混じりのひら{line}　がなとか、カタカナでしか調べてく{line}　れないの！{wait}	Look, the machine only searches for the exact spelling you give it, capital letters and all!	A0026000.SPC	3017,302F,3041,306F,309D,30CB
+A0026000_0064	message	@F_B00	@VK_a0026295{line}@F_B00{line}　つまりぃ、検索する時にマシンは、{line}　こっちが指定した漢字混じりのひら{line}　がなとか、カタカナでしか調べてく{line}　れないの！{wait}	Look, the machine ignores spaces and periods, but the capitals and hyphens have to match exactly!	A0026000.SPC	3017,302F,3041,306F,309D,30CB
 A0026000_0065	message	@F_B00	@VK_a0026300{line}@F_B00{line}　漢字混じりの『@D_0072忘れな草@D_FFFF』で検索か{line}　けたからって、カタカナの『ワスレ{line}　ナグサ』って語句が含まれてる記事{line}　は、めっかんないの！{line}　分かった？！{wait}	If you search for '<d72>forget-me-not</d>' with hyphens, it won't find any articles that spell it 'Forget Me Not' without them!{line}Get it!?	A0026000.SPC	3103,311B,312D,3169,3197,31C5,31E7
-A0026000_0066	message	@F_M00	@VB_a0026305{line}@F_M00{line}　分かった・・・（と思う）。{line}　ってことは、漢字混じりのひらがな{line}　と、カタカナと、両方とも調べてみ{line}　りゃぁいいんだろ？{wait}	Got it... (I think.){line}So all we have to do is try it both ways, with hyphens and without, right?	A0026000.SPC	3221,3239,324B,3273,32A1,32CF
+A0026000_0066	message	@F_M00	@VB_a0026305{line}@F_M00{line}　分かった・・・（と思う）。{line}　ってことは、漢字混じりのひらがな{line}　と、カタカナと、両方とも調べてみ{line}　りゃぁいいんだろ？{wait}	Got it... (I think.){line}So why don't we just try all the spellings, then?	A0026000.SPC	3221,3239,324B,3273,32A1,32CF
 A0026000_0067	message	@F_B00	@VK_a0026310{line}@F_B00{line}　・・・うっ、言えてる。{page}	...Urk. Good point.	A0026000.SPC	330F,3327,3339
 A0026000_0068	message		@VK_a0026311{line}　ちぇー、携帯電話で接続してるから、{line}　ちゃっちゃっと終わらせようと思っ{line}　たのに・・・{line}　しょうがねえなあ。{wait}	Aww, I'm connected by cell phone, so I wanted to get this over with quick...{line}Oh, fine.	A0026000.SPC	3371,3389,33B9,33E7,3401
 A0026000_0069	message		ぶつぶつ言いながらも、雄太は機械に{line}命令をかけ始めた。{page}{line}すると、こっちがコーヒーをひとくち{line}すすった頃、{wait}	Still grumbling, Yuta started giving the machine its orders.{page}I'd just taken a sip of my coffee when...	A0026000.SPC	3441,346F,348F,34BD
@@ -1307,7 +1307,7 @@ A0026000_0077	message		@VK_a0026335{line}　・・・うっぎゃあ！！{page}
 A0026000_0078	message		短い叫び声をあげたまま固まってる雄{line}太の席の方に回り込み、ランドセル型{line}モバイルの画面を見てみたところ、今{line}度は僕も、{wait}	Yuta gave a short scream and froze. I went around to his side of the table and looked at his backpack computer's screen, and now it was my turn.	A0026000.SPC	3A25,3A53,3A81,3AAF
 A0026000_0079	message	@F_M00	@VB_a0026330{line}@F_M00{line}　うげげげげ。{page}	Eeeeeew!	A0026000.SPC	3AE5,3AFD,3B0F
 A0026000_0080	message		画面に出ていたのは、筋骨隆々のマッ{line}チョマンだった。{line}しかも動画で表示されているから、時{line}々筋肉がピクピクと動いている。{page}{line}その下に・・・{wait}	On the screen was a macho man bulging with muscles.{line}It was a video, too, so every now and then the muscles twitched.{page}And underneath it said...	A0026000.SPC	3B3D,3B6B,3B87,3BB5,3BE1
-A0026000_0081	message		『クラッシャ・ワスレナグサー』{line}　所　属：東北プロレス{line}　得意技：岩石落とし{line}　趣　味：ガーデニング{wait}	'CRUSHER FORGET ME NOT'{line}Team: Tohoku Pro Wrestling{line}Best move: Boulder Drop{line}Hobby: Gardening	A0026000.SPC	3C1B,3C45,3C67,3C87
+A0026000_0081	message		『クラッシャ・ワスレナグサー』{line}　所　属：東北プロレス{line}　得意技：岩石落とし{line}　趣　味：ガーデニング{wait}	'Crusher Forget Me Not'{line}Team: Tohoku Pro Wrestling{line}Best move: Boulder Drop{line}Hobby: Gardening	A0026000.SPC	3C1B,3C45,3C67,3C87
 A0026000_0082	message		@VK_a0026350{line}　・・・なんだこりゃ？{wait}	...What the heck is this?	A0026000.SPC	3CCE,3CE6
 A0026000_0083	message		すっとんきょうな声をあげたまま固ま{line}ってる雄太の席の方に回り込み、ラン{line}ドセル型モバイルの画面を見てみた。{wait}	Yuta had let out a bizarre yelp and frozen. I went around to his side of the table and looked at his backpack computer's screen.	A0026000.SPC	3D28,3D56,3D84
 A0026000_0084	message		　{line}　{line}　{line}『Ｇ．ウレナさんは、アメリカで{line}　　　　　　　　　～をしました。』{wait}{line}　{line}　	'This page was made for Mr. G. Etmenot,{line}who lives in America.'{wait}	A0026000.SPC	3DD2,3DE0,3DEE,3DFC,3E26,3E56,3E64
@@ -2823,7 +2823,7 @@ C0004031_0017	message	@f_M00	@VB_c0004185{line}@f_M00{line}　・・・はいは
 C0004031_0018	message		もしかしたら☆なんて思いながら、@D_0316神{line}社@D_FFFFの近くを歩いていたら、{page}	I was walking near the <d316>shrine</d>, thinking, 'You never know, maybe☆' when	C0004031.SPC	10B4,10E9
 C0004031_0019	message		猛ダッシュして迫ってくる巨大ワンコ{line}がいる。{page}	a gigantic doggy came charging at me full tilt.	C0004031.SPC	1158,1186
 C0004031_0020	message		ばすっ！！とぶつかった後、ベロベロ、{line}ペロペロ。{wait}	*Wham!!* He plowed right into me, and then it was slobber, slobber, lick, lick.	C0004031.SPC	1290,12C0
-C0004031_0021	message	@f_M00	@VB_c0004195{line}@f_M00{line}　こらー、アルニコやめろ～。{line}　ワンコ（おまえ）と@D_0506ディープキス@D_FFFFす{line}　る気はないぞう！{page}	Heeey! Alnico, cut it out!{line}I have no intention of sharing a <d506>deep kiss</d> with a doggy (that's you)!	C0004031.SPC	12F6,130E,1320,1348,1384
+C0004031_0021	message	@f_M00	@VB_c0004195{line}@f_M00{line}　こらー、アルニコやめろ～。{line}　ワンコ（おまえ）と@D_0506ディープキス@D_FFFFす{line}　る気はないぞう！{page}	Heeey! Alnico, cut it out!{line}Save the <d506>deep kiss</d> for another doggy!	C0004031.SPC	12F6,130E,1320,1348,1384
 C0004031_0022	message		犬に組み敷かれたままわめくと、{page}	Still pinned under the dog, I was yelling my head off when I heard a girl shout...	C0004031.SPC	13B6
 C0004031_0023	message	@f_C00	@VK_c0004200{line}@f_C00{line}　アルニコ！！だめだったら！！{wait}	Alnico!! I said no!!	C0004031.SPC	13F4,140C,141E
 C0004031_0024	message		と女の子の声がする・・・{page}{line}この声は・・・あら！！やはり、千晶{line}ちゃんだった。{wait}	That voice...{page}Well, well!! It was Chiaki-chan, just as I thought.	C0004031.SPC	1704,172A,1758
@@ -2886,7 +2886,7 @@ C0007108_0028	message	@F_C00	@VK_c0007195{line}@F_C00{line}　・・・@D_0349�
 C0007108_0029	message	@F_G00	@VK_c0007200{line}@F_G00{line}　ふぉふぉ、おまえも、あの子も変わ{line}　らんのう。{page}	Fo fo! You and that girl are just the same, eh?	C0007108.SPC	1BE0,1BF8,1C0A,1C38
 C0007108_0030	message		@VK_c0007201{line}　わしみたいなジジィが触りたくなる{line}　くらいなんじゃから、私ってイイ女、{line}　ぐらいに思っとけばいいんじゃ。{wait}	If even an old codger like me can't keep his hands to himself, she ought to just think, 'My, I must be quite a woman!' and leave it at that.	C0007108.SPC	1C64,1C7C,1CAA,1CDA
 C0007108_0031	message	@F_G00	@VK_c0007202{line}@F_G00{line}　それが証拠にわしが触るコは、皆、{line}　レベルが高いじゃろ？{page}	And here's the proof: the nurses I go for are all top class, eh?	C0007108.SPC	1D26,1D3E,1D50,1D7E
-C0007108_0032	message	@F_C00	@VK_c0007205{line}@F_C00{line}　・・・そういう考え方自体がセクハ{line}　ラって・・・{wait}	...It's that very way of thinking that makes it harassment...	C0007108.SPC	1DB4,1DCC,1DDE,1E0C
+C0007108_0032	message	@F_C00	@VK_c0007205{line}@F_C00{line}　・・・そういう考え方自体がセクハ{line}　ラって・・・{wait}	...That very way of thinking is a symptom, Grandfather. It's harassment...	C0007108.SPC	1DB4,1DCC,1DDE,1E0C
 C0007108_0033	message	@F_G00	@VK_c0007210{line}@F_G00{line}　そうは思わんかの？そこのお若いの。{page}	Don't you agree with me? You there, young fella.	C0007108.SPC	1F5E,1F76,1F88
 C0007108_0034	message	@F_M00	@VB_c0007215{line}@F_M00{line}　え？僕？{page}	Huh? Me?	C0007108.SPC	1FCC,1FE4,1FF6
 C0007108_0035	message		千晶ちゃんの肩越しにいきなりふら{line}れて、もう、目が点だ。{wait}	He'd sprung that on me out of nowhere, over Chiaki-chan's shoulder. All I could do was goggle.	C0007108.SPC	2020,204C
@@ -2904,7 +2904,7 @@ C0007108_0046	message	@F_G00	@VK_c0007255{line}@F_G00{line}　お礼もするぞ
 C0007108_0047	message		と言うなり、お爺ちゃんは目にも止ま{line}らぬ早さで千晶ちゃんのスカートをめ{line}くった。{wait}	In the blink of an eye, the old man had grabbed Chiaki-chan's hand and put it in mine.	C0007108.SPC	2714,2742,2770
 C0007108_0048	message	@F_C00	@VK_c0007260{line}@F_C00{line}　おっ、お爺ちゃ～～～ん！！！{page}	G-Grandfatheeer!!!	C0007108.SPC	2915,292D,293F
 C0007108_0049	message		☆！☆{page}{line}薄いぐりぃん・・・真っ白な、ふとも{line}も。{page}	☆!☆{page}There we were, holding hands... My ears were burning.	C0007108.SPC	29F1,2A05,2A33
-C0007108_0050	message		しあわせすぎて目がつぶれそう。{wait}	I didn't do anything! Please don't let her hate me for this!	C0007108.SPC	2A57
+C0007108_0050	message		しあわせすぎて目がつぶれそう。{wait}	I was so happy I forgot how to breathe!	C0007108.SPC	2A57
 C0007108_0051	message		@D_0097病院@D_FFFFを出る時、千晶ちゃんが言った。{page}	As we were leaving the <d97>hospital</d>, Chiaki-chan spoke up.	C0007108.SPC	2BDA
 C0007108_0052	message	@F_C00	@VK_c0007265{line}@F_C00{line}　すっかり、遅くなっちゃった。{line}　ごめんね、引き留めて。{line}　それに、お爺ちゃんたら、ビデオま{line}　で頼んじゃって。{wait}	It's gotten so late.{line}I'm sorry for keeping you.{line}And then Grandfather had to go and ask you to tape videos for him...	C0007108.SPC	2C2A,2C42,2C54,2C7E,2CA2,2CD0
 C0007108_0053	message	@F_M00	@VB_c0007270{line}@F_M00{line}　そんな、ビデオ録りなんて、大して{line}　手間かかんないし。{line}　お爺ちゃん、楽しい人だし。{page}	Aw, taping a few videos is no trouble at all.{line}And your grandpa's a fun guy.	C0007108.SPC	2D0E,2D26,2D38,2D66,2D86
@@ -3036,7 +3036,7 @@ C0012068_0022	message		千晶ちゃんがうれしそうに微笑む。{page}	Ch
 C0012068_0023	message	@f_M00	@VB_c0012155{line}@f_M00{line}　うん。人間と犬っていうより、兄弟{line}　か、恋人っていうか・・・{wait}	Yeah. You're less like a girl and her dog and more like brother and sister, or a couple, or...	C0012068.SPC	1789,17A1,17B3,17E1
 C0012068_0024	message	@f_C00	@VK_c0012160{line}@f_C00{line}　だって、小さい時から一緒なんだも{line}　の。お風呂だって時々、一緒に入る{line}　し。{wait}	Well, we've been together ever since I was little. Why, I even give him a big hug every morning.	C0012068.SPC	1827,183F,1851,187F,18AD
 C0012068_0025	message	@f_M00	@VB_c0012165{line}@f_M00{line}　え～～。{page}	Whaaat?	C0012068.SPC	18DF,18F7,1909
-C0012068_0026	message		チクショー、なんてうらやましいやつ。{line}今度、憑いてやるっ！！{page}	Damn, that lucky mutt gets all her attention. Next time, I'm possessing you!!	C0012068.SPC	1933,1963
+C0012068_0026	message		チクショー、なんてうらやましいやつ。{line}今度、憑いてやるっ！！{page}	A hug from Chiaki-chan EVERY morning!? You lucky mutt! Next time, I'm possessing you!!	C0012068.SPC	1933,1963
 C0012068_0027	message	@f_D00	@VK_c0012170{line}@f_D00{line}　わん、わんっ！{page}	Arf, arf!	C0012068.SPC	19F9,1A11,1A23
 C0012068_0028	message		アルニコが戻ってきた。{wait}	Alnico was back.	C0012068.SPC	1A53
 C0012068_0029	message		どうだった？と千晶ちゃんが聞けば、{line}わぅっ、わううん、と首を振る。{page}	"How was it?" asked Chiaki-chan, and he went "Arf, arrroo," and shook his head.	C0012068.SPC	1BC3,1BF1
@@ -3154,7 +3154,7 @@ C0017081_0009	message	@F_C00	@VK_c0017105{line}@F_C00{line}　・・・大丈夫
 C0017081_0010	message		いつのまにか、千晶ちゃんに揺すぶら{line}れている。{page}	Before I knew it, Chiaki-chan was shaking me by the shoulders.	C0017081.SPC	D04,D32
 C0017081_0011	message	@F_M00	@VB_c0017110{line}@F_M00{line}　あれ？{page}	Huh?	C0017081.SPC	D68,D80,D92
 C0017081_0012	message	@F_C00	@VK_c0017115{line}@F_C00{line}　私の練習見てて、ちょっとだけ、催{line}　眠状態に入っちゃったのよ。{page}	You were watching me practice, and you slipped into a bit of a hypnotic trance.	C0017081.SPC	DBA,DD2,DE4,E12
-C0017081_0013	message	@F_M00	@VB_c0017120{line}@F_M00{line}　へ？{wait}	Come again?	C0017081.SPC	E4E,E66,E78
+C0017081_0013	message	@F_M00	@VB_c0017120{line}@F_M00{line}　へ？{wait}	Huh?	C0017081.SPC	E4E,E66,E78
 C0017081_0014	message	@F_C00	@VK_c0017125{line}@F_C00{line}　繰り返しの動作って、催眠状態を呼{line}　びやすいのよ。{page}	Repeated movements can easily bring on a trance, you see.	C0017081.SPC	EC6,EDE,EF0,F1E
 C0017081_0015	message		千晶ちゃんが僕のまぶたを広げて、瞳{line}の部分を覗き込んだ。{page}{line}でへ～。これなら、まだ催眠状態のふ{line}りをしてようかな。{wait}	Chiaki-chan held my eyelids open and peered into my pupils.{page}Heh heh heh. If this is what I get, maybe I'll pretend I'm still hypnotized.	C0017081.SPC	1065,1093,10B5,10E3
 C0017081_0016	message	@F_D00	@VK_c0017130{line}@F_D00{line}　わん、わわん、わん！{page}	Arf, arf-arf, arf!	C0017081.SPC	1121,1139,114B
@@ -3879,7 +3879,7 @@ C0032158_0043	message		お？☆{page}	Ooh?☆	C0032158.SPC	1D60
 C0032158_0044	message	@F_C00	@VK_c0032210{line}@F_C00{line}　今、はめていい？{page}	May I put it on now?	C0032158.SPC	1D86,1D9E,1DB0
 C0032158_0045	message	@F_M00	@VB_c0032215{line}@F_M00{line}　もちろん！！{page}	Of course!!	C0032158.SPC	1DE2,1DFA,1E0C
 C0032158_0046	message		と、そのとき。{wait}	And just then...	C0032158.SPC	1E3A
-C0032158_0047	message		千晶ちゃんが包みから@D_0055イヤリング@D_FFFFを取{line}り出した。{page}	Chiaki-chan took the <d55>rose quartz earrings</d> out of their wrapping.	C0032158.SPC	1EC3,1EFF
+C0032158_0047	message		千晶ちゃんが包みから@D_0055イヤリング@D_FFFFを取{line}り出した。{page}	Chiaki-chan unwrapped her gift, a pair of <d55>rose quartz earrings</d>.	C0032158.SPC	1EC3,1EFF
 C0032158_0048	message		千晶ちゃんが包みから@D_0057ピンキーリング@D_FFFF{line}を取り出した。{page}	Chiaki-chan took the <d57>pinky ring</d> out of its wrapping.	C0032158.SPC	1F53,1F8F
 C0032158_0049	message		千晶ちゃんが包みから@D_0069ペンダント@D_FFFFを取{line}り出した。{page}	Chiaki-chan took the <d69>pendant</d> out of its wrapping.	C0032158.SPC	1FE7,2023
 C0032158_0050	message	@F_C00	@VK_c0032230{line}@F_C00{line}　まあ・・・{wait}	Oh, my...	C0032158.SPC	204D,2065,2077
@@ -5070,7 +5070,7 @@ CD037002_0037	message	@F_D00	@VH_cd037130{line}@F_D00{line}　うーっ。{page}
 CD037002_0038	message		腹の底から怒りが湧いてくる。{wait}	Anger welled up from the pit of my stomach.	CD037002.SPC	2AA8
 CD037002_0039	message		唸り声を上げながら、@D_0331沙也加@D_FFFFを奉納殿{line}の隅に少しずつ、追いこんでいった。{page}{line}沙也加は少しだけだが、足を引きずっ{line}ている。{page}{line}さっき、噛んだのが、多少きいている{line}ようだ。{wait}	Growling, I drove <d331>Sayaka</d> little by little into a corner of the offering hall.{page}She was dragging one leg, if only slightly.{page}It seemed that bite of mine had done some good.	CD037002.SPC	2BAE,2BEA,2C1A,2C48,2C5E,2C8C
 CD037002_0040	message	@F_D00	@VH_cd037135{line}@F_D00{line}　がうう～。{page}	Grrraugh!	CD037002.SPC	2CC0,2CD8,2CEA
-CD037002_0041	message	@F_S00	@VK_cd037140{line}@F_S00{line}　アルニコ、邪魔すると、今日は容赦{line}　しないと言ったのに。{page}	Alnico, I told you that if you got in my way today, I would show you no mercy.	CD037002.SPC	2E30,2E48,2E5A,2E88
+CD037002_0041	message	@F_S00	@VK_cd037140{line}@F_S00{line}　アルニコ、邪魔すると、今日は容赦{line}　しないと言ったのに。{page}	Alnico, I warned you to stay out of my way. I'll show you no mercy this time.	CD037002.SPC	2E30,2E48,2E5A,2E88
 CD037002_0042	message		@D_0331沙也加@D_FFFFの冷たい声がした。{wait}	<d331>Sayaka</d>'s voice was cold.	CD037002.SPC	2EE6
 CD037002_0043	message	@F_S00	@VK_cd037145{line}@F_S00{line}　ふ。無理よね、おまえはいつだって、{line}　あの子の味方だったものね。{wait}	Hmph. I suppose it's no use. You always did take that girl's side.	CD037002.SPC	2F38,2F50,2F62,2F92
 CD037002_0044	message		沙也加の手の中で@D_0309ご神刀@D_FFFFがまた、きら{line}りと光った。{page}{line}斬るつもりだ！{wait}	In Sayaka's hands, the <d309>Sacred Blade</d> gleamed once more.{page}She's going to cut you down!	CD037002.SPC	30CD,3109,3123
@@ -5086,11 +5086,11 @@ CD037002_0053	message		音もなく、@D_0331沙也加@D_FFFFが跳び上がっ�
 CD037002_0054	message		目の前に、まるで大きな暗闇色の布が{line}広がったみたいだった。{page}	It was as if a huge cloth the color of darkness had been spread out before my eyes.	CD037002.SPC	3A5B,3A89
 CD037002_0055	message		そして、次の瞬間、暗闇色は外の光に{line}溶け込み、写真のネガのように反転し{line}て、真っ白になった。{wait}	And in the next instant, that darkness melted into the light from outside, reversed itself like a photo negative, and turned pure white.	CD037002.SPC	3AED,3B1B,3B49
 CD037002_0056	message		逆光。{page}	She had the light behind her.	CD037002.SPC	3BCE
-CD037002_0057	message	@F_D00	@VH_cd037170{line}@F_D00{line}　わうっ、わおーーーん。{page}	Woof, awooooooo!	CD037002.SPC	3C31,3C49,3C5B
+CD037002_0057	message	@F_D00	@VH_cd037170{line}@F_D00{line}　わうっ、わおーーーん。{page}	Wuff! Awoooooo!	CD037002.SPC	3C31,3C49,3C5B
 CD037002_0058	message		とうとう、@D_0331沙也加@D_FFFFを捕まえることはで{line}きなかった。{wait}	In the end, I couldn't catch <d331>Sayaka</d>.	CD037002.SPC	3C93,3CCF
 CD037002_0059	message		網膜に、@D_0331沙也加@D_FFFFの髪のまわりを取り巻{line}いていた、赤っぽい、強い光だけが残{line}った。{wait}	All that remained was the strong, reddish light that had ringed <d331>Sayaka</d>'s hair, burned into my eyes.	CD037002.SPC	3DB4,3DF0,3E1E
 CD037002_0060	message		千晶ちゃんが抱きかかえられて@D_0325奉納殿@D_FFFF{line}の奥の控室に連れていかれると、また、{line}笛や太鼓の音が聞こえ始めた。{page}{line}そして、人のざわめきも。{wait}	Once Chiaki-chan had been carried off to the waiting room at the back of the <d325>offering hall</d>, I began to hear the flutes and drums again.{page}And the murmur of the crowd.	CD037002.SPC	3F2B,3F67,3F97,3FC1
-CD037002_0061	message	@F_800	@VK_cd037175{line}@F_800{line}　凄かったね、あの@D_0320巫女@D_FFFFさんの舞。{page}	That was incredible, the way that <d320>shrine maiden</d> danced.	CD037002.SPC	4021,4039,404B
+CD037002_0061	message	@F_800	@VK_cd037175{line}@F_800{line}　凄かったね、あの@D_0320巫女@D_FFFFさんの舞。{page}	That <d320>shrine maiden</d>'s dance was amazing, huh?	CD037002.SPC	4021,4039,404B
 CD037002_0062	message	@F_900	@VK_cd037180{line}@F_900{line}　うん。いかにも、悪霊を封じるため{line}　の舞だよね。{line}　あの人なんでしょ、百年に一度の@D_0308依{line}　代@D_FFFFって言われてるの。{wait}	Yeah. You could really tell it's a dance for sealing away evil spirits. She's the one, isn't she? The one they call the once-in-a-century <d308>yorishiro</d>.	CD037002.SPC	4099,40B1,40C3,40F1,410B,4140
 CD037002_0063	message	@F_800	@VK_cd037185{line}@F_800{line}　だってね。{line}　でも、床に、あんなふうに倒れちゃ{line}　って、@D_0326神懸り@D_FFFFもたいへんだ。{wait}	So they say. But collapsing on the floor like that... <d326>Divine possession</d> sure looks rough.	CD037002.SPC	4189,41A1,41B3,41CB,41F9
 CD037002_0064	message		え？{page}{line}違う、千晶ちゃんは、@D_0331沙也加@D_FFFFに突き飛{line}ばされて倒れちゃったんじゃないか。{page}{line}だから、こうして今・・・{page}{line}それに、みんなの前で奉納殿で大暴れ{line}した僕のことを、どうして覚えてない{line}んだ？！{wait}	Huh?{page}No, that's wrong! Chiaki-chan collapsed because <d331>Sayaka</d> sent her flying!{page}That's why she's lying here now...{page}And I went on a rampage in the offering hall, right in front of everybody! How can they not remember me!?	CD037002.SPC	424F,4261,429D,42CD,42F3,4321,434F
@@ -5318,7 +5318,7 @@ E0004001_0028	message	@F_M00	@VB_E0004366{line}@F_M00{line}　・・・ありっ
 E0004001_0029	message	@F_M00	@VB_E0004110{line}@F_M00{line}　そうだ。{line}　まだ、間に合うかもしれない。{page}	I know!{line}We might still make it in time.	E0004001.SPC	1AE3,1AFB,1B0D,1B23
 E0004001_0030	message		『千晶ちゃんとこの相性占い』。{page}{line}そうだよ、そうだよ。{page}{line}我ながら、なんてグッドアイデア～～！{wait}	'Compatibility readings at Chiaki-chan's place.'{page}Yes, that's it, that's it!{page}What a great idea, if I do say so myself~!	E0004001.SPC	1B61,1B8D,1BAF
 E0004001_0031	message	@F_M00	@VB_E0004115{line}@F_M00{line}　ね、えみりちゃん。{page}	Hey, Emiri-chan.	E0004001.SPC	1BFF,1C17,1C29
-E0004001_0032	message	@F_E00	@VK_E0004120{line}@F_E00{line}　なんでしょう。{page}	What is it?	E0004001.SPC	1C5D,1C75,1C87
+E0004001_0032	message	@F_E00	@VK_E0004120{line}@F_E00{line}　なんでしょう。{page}	Yes? How may I help you?	E0004001.SPC	1C5D,1C75,1C87
 E0004001_0033	message		・・・う、調子の狂う受け応え⑩{page}	...Ugh, the way she answers really throws me off.⑩	E0004001.SPC	1CB7
 E0004001_0034	message	@F_M00	@VB_E0004125{line}@F_M00{line}　あ、あのさ、今朝、クラスの天霧さ{line}　んちの神社で@D_0095占い@D_FFFFをやるっていうん{line}　だけど、行ってみない？{wait}	U-Um, you know Amagiri-san from our class? They're doing <d95>fortune-telling</d> at her family's shrine this morning. Want to go?	E0004001.SPC	1D01,1D19,1D2B,1D59,1D95
 E0004001_0035	message	@F_E00	@VK_E0004130{line}@F_E00{line}　@D_0095占い@D_FFFF？{page}	<d95>Fortune-telling</d>?	E0004001.SPC	1DCD,1DE5,1DF7
@@ -6164,7 +6164,7 @@ E0016000_0041	message		場面が、ニューヨークかどこかの雑踏{line}
 E0016000_0042	message		接近したふたりの袖が、文字通り、擦{line}れ合う。{page}{line}振り返り始めたふたりの顔がスローモ{line}ーションで映る。{page}{line}ふたりの物語は再び始まるのか？{wait}	They pass so close that their sleeves literally brush against each other.{page}In slow motion, we see their faces as they both start to look back.{page}Will their story begin again?	E0016000.SPC	24D6,2504,251A,2548,2566
 E0016000_0043	message		だが、ふたりの目が合ったところで画{line}面はとまり、エンディングテーマとス{line}タッフロールが流れ始めた。{page}{line}う～～ん、まったく別の人間になって{line}も、相手が分かると思えるくらいに、{line}人は恋の力を信じられるものなんだろ{line}うか。{wait}	But the moment their eyes meet, the picture freezes, and the ending theme and the credits start to roll.{page}Hmmmm. Can people really believe in the power of love so much that they think they'd know each other even as completely different people?	E0016000.SPC	25B0,25DE,260C,2634,2662,2690,26BE
 E0016000_0044	message		僕だったら・・・僕だったら・・・？{page}{line}うう、分かんない！{page}{line}えみりちゃんは、どう思うんだろう？{wait}	If it were me... If it were me...?{page}Argh, I don't know!{page}I wonder what Emiri-chan thinks.	E0016000.SPC	26F0,2720,2740
-E0016000_0045	message		えみりちゃんは泣いていた。{page}{line}声も出さずに、大粒の涙が幾筋も、彫{line}像のようなきれいな白い頬をつたって{line}いくのを、そのままにしていた。{page}{line}えみりちゃん、無口でクールなタイプ{line}と思っていたけど・・・{wait}	Emiri-chan was crying.{page}Without making a sound, she let the big teardrops run down her lovely white cheeks, like a statue's, one after another.{page}I had Emiri-chan down as the quiet, cool type, but...	E0016000.SPC	28C1,28E9,2917,2945,2971,299F
+E0016000_0045	message		えみりちゃんは泣いていた。{page}{line}声も出さずに、大粒の涙が幾筋も、彫{line}像のようなきれいな白い頬をつたって{line}いくのを、そのままにしていた。{page}{line}えみりちゃん、無口でクールなタイプ{line}と思っていたけど・・・{wait}	Emiri-chan was crying.{page}She sat there without a sound, letting great tears stream down cheeks as pale and lovely as a statue's.{page}I had Emiri-chan down as the quiet, cool type, but...	E0016000.SPC	28C1,28E9,2917,2945,2971,299F
 E0016000_0046	message		なんて・・・せつない泣き方をするん{line}だろう。{page}	What a... heartbreaking way to cry.	E0016000.SPC	29E1,2A0F
 E0016000_0047	message	@f_M00	@VB_E0016165{line}@f_M00{line}　・・・・・・・{page}	......	E0016000.SPC	2A37,2A4F,2A61
 E0016000_0048	message		僕は、息をのんで見つめていた。{page}{line}なんだか、僕までせつなくなってきた。{page}{line}彼女の涙はなかなか止まらなかった。{wait}	I watched her with bated breath.{page}Somehow my own heart began to ache, too.{page}Her tears just wouldn't stop.	E0016000.SPC	2A91,2ABD,2AEF
@@ -6230,7 +6230,7 @@ EE003000_0016	message		接近したふたりの袖が、文字通り、擦{line}
 EE003000_0017	message		だが、ふたりの目が合ったところで画{line}面はとまり、エンディングテーマとス{line}タッフロールが流れ始めた。{page}	But the moment their eyes meet, the picture freezes, and the ending theme and the credits start to roll.	EE003000.SPC	EFB,F29,F57
 EE003000_0018	message		ああ、ハッピーエンドであってくれ！{wait}	Ohhh, please let it be a happy ending!	EE003000.SPC	F91
 EE003000_0019	message		いつのまにか、両手が口をおおってい{line}るのに、僕は気がついた。{page}{line}えみりちゃんの唇はわずかに震えてい{line}た。{wait}	I noticed that at some point both hands had come up to cover my mouth.{page}Emiri-chan's lips were trembling slightly.	EE003000.SPC	109E,10CC,10F2,1120
-EE003000_0020	message		僕自身も、いつにも増して、映画で感{line}動しているみたいだった。{page}{line}えみりちゃんが恋愛ものの映画が好き{line}なせいなのだろうか。{wait}	I seemed to be more moved by a movie than I'd ever been myself.{page}Was it because Emiri-chan likes love stories?	EE003000.SPC	1150,117E,11A4,11D2
+EE003000_0020	message		僕自身も、いつにも増して、映画で感{line}動しているみたいだった。{page}{line}えみりちゃんが恋愛ものの映画が好き{line}なせいなのだろうか。{wait}	Even I was getting more caught up in the movie than usual.{page}Was it because Emiri-chan likes love stories?	EE003000.SPC	1150,117E,11A4,11D2
 EE003000_0021	message		まったく別の人間になっても、相手が{line}分かると思えるくらいの運命の恋。{page}	A love so fated that you'd know each other even as completely different people.	EE003000.SPC	1212,1240
 EE003000_0022	message	@F_E00	@VH_ee003115{line}@F_E00{line}　あんなふうな、恋が・・・僕も・・・{line}　あたしも・・・{wait}	If a love like that... could happen to a guy like me... to a girl like me...	EE003000.SPC	1280,1298,12AA,12DA
 EE003000_0023	message		え？一人称を『あたし』で考えた？{page}{line}それだけ・・・えみりちゃんが、強い{line}気持ちでいる？{page}{line}これが、女の子の気持ちなのかな。{page}{line}えみりちゃん・・・クールそうに見え{line}たけど、ほんとはこんなに豊かな感情{line}の持ち主だったんだ。{wait}	Huh? Did I just think of myself as 'a girl'?{page}Are Emiri-chan's feelings... really that strong?{page}So is this how a girl feels?{page}Emiri-chan... She looked so cool, but she's really a person with such deep emotions.	EE003000.SPC	1353,1381,13AF,13CB,13F9,1427,1455
@@ -6333,7 +6333,7 @@ K0000000_0037	message		　{line}　{line}　{line}いつも、自分の事より
 K0000000_0038	message		　{line}　{line}　{line}千晶ちゃん・・・{line}たとえ、僕には高嶺の花でも、僕は君{line}の側にいたいんだ・・・{wait}	Chiaki-chan...{line}Even if you're out of my reach, I want to be at your side...	K0000000.SPC	1E15,1E23,1E31,1E3F,1E5B,1E89
 K0000000_0039	message		僕のまぶたの裏側には、いろんな場面{line}での千晶ちゃんが次々に浮かんでは消{line}えていった。{page}{line}どれもみな、僕の方を見て笑っている{line}彼女だった。{wait}	Behind my closed eyelids, Chiaki-chan appeared and faded away, over and over, in all sorts of scenes.{page}In every one of them, she was looking at me and smiling.	K0000000.SPC	1ECB,1EF9,1F27,1F41,1F6F
 K0000000_0040	message	@f_M00	@vB_K0000165{line}@f_M00{line}　千晶ちゃんの隣の席にしよう・・・{line}　と思ってるんだ。{page}	I'm thinking... I'll ask for the seat next to Chiaki-chan.	K0000000.SPC	2072,208A,209C,20CA
-K0000000_0041	message	@f_K00	@VK_K0000170{line}@f_K00{line}　勇花のことは、いいのか？{page}	And you're okay with that? What about Yuuka?	K0000000.SPC	20FC,2114,2126
+K0000000_0041	message	@f_K00	@VK_K0000170{line}@f_K00{line}　勇花のことは、いいのか？{page}	You're okay with that? Even if it means giving up on Yuuka?	K0000000.SPC	20FC,2114,2126
 K0000000_0042	message	@f_M00	@vB_K0000175{line}@f_M00{line}　ああ。{page}	Yeah.	K0000000.SPC	2160,2178,218A
 K0000000_0043	message		もう、この想いは断ち切れない。{page}{line}僕はそう思った。{wait}	I can't just stop loving Chiaki-chan now.{page}That was what I thought.	K0000000.SPC	21B2,21DE
 K0000000_0044	message	@f_K00	@VK_K0000180{line}@f_K00{line}　わかった。{page}	Got it.	K0000000.SPC	22DB,22F3,2305
@@ -6346,7 +6346,7 @@ K0000000_0050	message		　{line}　{line}　{line}・・・時折みせる、さ
 K0000000_0051	message		　{line}　{line}委員長・・・僕とはつりあいがとれな{line}いかもしれない・・・けど、僕は委員{line}長の側にいたいんだ・・・{wait}	Class Rep... Maybe I'm not good enough for you... but I want to be at your side...	K0000000.SPC	287B,2889,2897,28C5,28F3
 K0000000_0052	message		僕のまぶたの裏側には、いろんな場面{line}での委員長が次々に浮かんでは消えて{line}いった。{page}{line}どれもみな、僕の方を見て笑っている{line}彼女だった。{page}	Behind my closed eyelids, the class rep appeared and faded away, over and over, in all sorts of scenes.{page}In every one of them, she was looking at me and smiling.	K0000000.SPC	2937,2965,2993,29A9,29D7
 K0000000_0053	message	@f_M00	@vB_K0000190{line}@f_M00{line}　委員長の隣の席にしよう・・・と思{line}　ってるんだ。{wait}	I'm thinking... I'll ask for the seat next to the class rep.	K0000000.SPC	2ADA,2AF2,2B04,2B32
-K0000000_0054	message	@f_K00	@VK_K0000195{line}@f_K00{line}　勇花のことは、いいのか？{page}	And you're okay with that? What about Yuuka?	K0000000.SPC	2B60,2B78,2B8A
+K0000000_0054	message	@f_K00	@VK_K0000195{line}@f_K00{line}　勇花のことは、いいのか？{page}	You're okay with that? Even if it means giving up on Yuuka?	K0000000.SPC	2B60,2B78,2B8A
 K0000000_0055	message	@f_M00	@vB_K0000200{line}@f_M00{line}　ああ。{page}	Yeah.	K0000000.SPC	2BC4,2BDC,2BEE
 K0000000_0056	message		もう、この想いは断ち切れない。{page}{line}僕はそう思った。{wait}	I can't just stop loving the class rep now.{page}That was what I thought.	K0000000.SPC	2C16,2C42
 K0000000_0057	message	@f_K00	@VK_K0000205{line}@f_K00{line}　わかった。{page}	Got it.	K0000000.SPC	2D3F,2D57,2D69
@@ -6397,7 +6397,7 @@ K0000000_0101	message		この公園にいるせいなんだろうか、僕{line}
 K0000000_0102	message	@f_M00	@vB_K0000215{line}@f_M00{line}　・・・やっぱり、勇花の隣の席にし{line}　ようと思ってるんだ。{page}	...I'm thinking I'll ask for the seat next to Yuuka, after all.	K0000000.SPC	56FE,5716,5728,5756
 K0000000_0103	message	@f_K00	@VK_K0000220{line}@f_K00{line}　でも、勇花はおいらを誘ったんだぜ。{page}{line}@VK_K0000221{line}　おいらのこと、選ぶに決まってるん{line}　だぞ。{page}	But Yuuka asked ME, you know.{page}{voice}She's gonna pick me, no question.	K0000000.SPC	578C,57A4,57B6,57E8,5800,582E
 K0000000_0104	message	@f_M00	@vB_K0000225{line}@f_M00{line}　わかってるよ。{line}　でも・・・{wait}	I know that.{line}But...	K0000000.SPC	5856,586E,5880,589C
-K0000000_0105	message		この想いは、譲れないんだ。{page}{line}僕は、心の中でつぶやいた。{page}	I can't back down. Not when I feel this strongly about her.{page}I said it to myself.	K0000000.SPC	58D4,58FC
+K0000000_0105	message		この想いは、譲れないんだ。{page}{line}僕は、心の中でつぶやいた。{page}	I can't give up these feelings.{page}I said it to myself.	K0000000.SPC	58D4,58FC
 K0000000_0106	message	@f_K00	@VK_K0000230{line}@f_K00{line}　わかった。{page}	Got it.	K0000000.SPC	59F7,5A0F,5A21
 K0000000_0107	message		啓吾は落ちていた空缶をポーンと蹴り{line}あげて、僕の肩を軽く叩いた。{wait}	Keigo sent an empty can flying with a kick and gave me a light slap on the shoulder.	K0000000.SPC	5A4D,5A7B
 K0000000_0108	message	@f_K00	@VK_K0000235{line}@f_K00{line}　それじゃ、おやすみ！！{page}	Well, good night!!	K0000000.SPC	5AC3,5ADB,5AED
@@ -6498,7 +6498,7 @@ K0003004_0065	message	@F_K00	@VK_K0003285{line}@F_K00{line}　いやさ、ぼん
 K0003004_0066	message	@F_M00	@F_M00{line}　・・・・・・{page}	......	K0003004.SPC	31CA,31DC
 K0003004_0067	message	@F_K00	@VK_K0003295{line}@F_K00{line}　あのさあ。{page}	Hey, y'know...	K0003004.SPC	3245,325D,326F
 K0003004_0068	message	@F_M00	@VB_K0003300{line}@F_M00{line}　ん？{page}	Hm?	K0003004.SPC	329B,32B3,32C5
-K0003004_0069	message	@F_K00	@VK_K0003305{line}@F_K00{line}　さっき校庭で、なにか探してるみた{line}　いだったけど。なにか知ってるか？{page}	Looked like she was searching for something on the school grounds just now. Know anything about it?	K0003004.SPC	32EB,3303,3315,3343
+K0003004_0069	message	@F_K00	@VK_K0003305{line}@F_K00{line}　さっき校庭で、なにか探してるみた{line}　いだったけど。なにか知ってるか？{page}	Looked like she was searching for something on the school grounds earlier. Know anything about it?	K0003004.SPC	32EB,3303,3315,3343
 K0003004_0070	message	@F_M00	@VB_K0003310{line}@F_M00{line}　落とし物？{page}	Did she lose something?	K0003004.SPC	3385,339D,33AF
 K0003004_0071	message	@F_K00	@VK_K0003315{line}@F_K00{line}　意外とコンタクトかもしれないな。{page}	Could be a contact lens, for all we know.	K0003004.SPC	33DB,33F3,3405
 K0003004_0072	message	@F_M00	@F_M00{line}　・・・・・・{page}	......	K0003004.SPC	3447,3459
@@ -6622,7 +6622,7 @@ KK005000_0007	message	@f_Y00	@VK_KK005120{line}@f_Y00{line}　なんで、こん
 KK005000_0008	message		そういって、勇花は僕（啓吾）の手を{line}取った。{wait}	With that, Yuuka took my (Keigo's) hand.	KK005000.SPC	59A,5C8
 KK005000_0009	message	@f_Y00	@VK_KK005125{line}@f_Y00{line}　んじゃ、競走だね☆{page}	Okay, let's race☆	KK005000.SPC	5FC,614,626
 KK005000_0010	message		幼稚園の頃から何度も触った事のある{line}勇花の手。{page}{line}だけど、今日はいつもと違って感じた。{page}{line}胸の鼓動が更に高まった。{wait}	I'd held Yuuka's hand so many times, ever since kindergarten.{page}But today it felt different.{page}My heart began to pound even harder.	KK005000.SPC	6A1,6CF,6E7,719
-KK005000_0011	message		僕は啓吾の触れてはいけない部分を見{line}てしまいそうな気がして、憑依を解く{line}事にした。{wait}	I had the feeling I was about to see a part of Keigo I had no business touching, so I decided to end the possession.	KK005000.SPC	8E7,915,943
+KK005000_0011	message		僕は啓吾の触れてはいけない部分を見{line}てしまいそうな気がして、憑依を解く{line}事にした。{wait}	I felt like I was about to see something Keigo kept buried deep in his heart, something I had no business knowing. So I ended the possession.	KK005000.SPC	8E7,915,943
 KK007004_0000	message		啓吾に憑依したらそこは屋上だった。{page}{line}ん！？あれ、こいつ手紙読んでいたの{line}か、え～と何々・・・{wait}	When I possessed Keigo, I found myself on the roof.{page}Hm!? Oh, so he was reading a letter. Let's see, what does it say...?	KK007004.SPC	16E,19E,1CC
 KK007004_0002	message		@VK_KK003100{line}　『夏休みに行った海の写真が出来ま{line}　　した。今度あげるね☆』{page}	"The photos from our trip to the beach this summer are ready. I'll give you some next time☆"	KK007004.SPC	2C8,2E0,30E
 KK007004_0003	message		啓吾って、もてるんだよな～。{page}	Keigo really is popular, huh~?	KK007004.SPC	3A3
@@ -7092,7 +7092,7 @@ S_KATO___0048	message		皆さんのお便りにより、商品化が決定{line}
 S_KATO___0049	message		　　　　　スタッフ紹介　　　　　　{line}　　　　　　　　　　　　　　　　　{line}制　作：加藤　政夫　　　　　　　　{line}演　出：加藤　政夫　　　　　　　　{line}出　演：君僕オールスターズの皆さん{line}　　　　　　　　　　　　　　　　　{page}	Staff{line}Production: Masao Kato{line}Direction: Masao Kato{line}Starring: The KimiBoku All-Stars	S_KATO__.SPC	419C,41CA,41F8,4226,4254,4282
 S_KATO___s42BF	fukidashi		またね～！	SEE YA!	S_KATO__.SPC	42D5
 S_KATO___0050	message		それでは引き続き、本編をお楽しみ下{line}さい。{page}	And now, please go on enjoying the main story.	S_KATO__.SPC	42FD,432B
-S_KUWA___0000	message	@F_B00	@F_B00{line}　よく、この裏技（隠しコマンド）に{line}　気が付きましたね。{page}{line}　それともディレクターさんと同姓同{line}　名の方でしょうか？{page}	Well spotted! You found this cheat (a secret command).{page}Or could it be that you simply have the very same name as the director?	S_KUWA__.SPC	132,144,172,194,1C2
+S_KUWA___0000	message	@F_B00	@F_B00{line}　よく、この裏技（隠しコマンド）に{line}　気が付きましたね。{page}{line}　それともディレクターさんと同姓同{line}　名の方でしょうか？{page}	Well spotted! You found this cheat (a secret command).{page}Or do you and the director just happen to shorten your names the same way?	S_KUWA__.SPC	132,144,172,194,1C2
 S_KUWA___0001	message	@F_700	@F_700{line}　あ～、疲れた。も～限界！！{page}{line}　隠しコマンドは他の人にまかせるよ。{line}　それじゃ・・・{page}	Aaah, I'm beat. I've hit my limit!!{page}I'm leaving the secret commands to somebody else. So long...	S_KUWA__.SPC	1F6,208,232,262
 S_KUWA___0002	message	@F_B00	@F_B00{line}　そ、そんな事言わないで・・・{page}	D-Don't say that...	S_KUWA__.SPC	29E,2B0
 S_KUWA___0003	message	@F_700	@F_700{line}　だってさ～。このソフト発売されな{line}　いかもしれないんだぞ。{page}	I mean, c'mon. This game might never even go on sale.	S_KUWA__.SPC	2EE,300,32E
@@ -7104,7 +7104,7 @@ S_KUWA___0008	message	@F_B00	@F_B00{line}　それでは、実況中継を終わ
 S_KUWA___0009	message	@F_700	@F_700{line}　それじゃ、『君僕２』でお会いし{line}　ましょう！！{page}	Until we meet again in 'KimiBoku 2'!!	S_KUWA__.SPC	5E2,5F4,620
 S_KUWA___0010	message	@F_B00	@F_B00{line}　出るの？{page}	There's gonna be one?	S_KUWA__.SPC	65A,66C
 S_KUWA___0011	message	@F_700	@F_700{line}　・・・・・・・・・・{page}	......	S_KUWA__.SPC	696,6A8
-S_MAKINO_0000	message		どうも、僕と同性同名な人。{page}	Hello there, person with the same name as me.	S_MAKINO.SPC	158
+S_MAKINO_0000	message		どうも、僕と同性同名な人。{page}	Well, hello there! Your name comes out 'Maki Shu' too, huh?	S_MAKINO.SPC	158
 S_MAKINO_0001	message		ゲーム楽しんでもらえてますでしょう{line}か？{page}	Are you enjoying the game?	S_MAKINO.SPC	192,1C0
 S_MAKINO_0002	message		アンケートはがきにしっかり感想を書{line}いて下さい。{page}	Please be sure to write down your impressions on the survey postcard.	S_MAKINO.SPC	1E4,212
 S_MAKINO_0003	message		あなたの感想をお待ちしてます。{page}	I look forward to hearing what you thought.	S_MAKINO.SPC	23E
@@ -7151,14 +7151,14 @@ S_URA____x05B4	quiz		ＯＣＣＵＲ　ＴＯ　ＭＩＮＤ	OCCUR TO MIND	S_URA
 S_URA____0000	message		よく見つけたな・・・{page}	So, you've found it...	S_URA___.SPC	6FE
 S_URA____0001	message		この裏技は入れるかどうか迷ったのだ{line}が、お遊び的な要素として一応入れた{line}ものだ。{page}	I was torn over whether to put this cheat in, but in it went, as a little bit of fun.	S_URA___.SPC	732,760,78E
 S_URA____0002	message		どうしても完全クリアできない人は、{line}一度利用してみるといい。{page}	If you simply cannot complete the game 100%, give it a try.	S_URA___.SPC	7B6,7E4
-S_URA____0003	message		ただし！この裏技を使ってからセーブ{line}をすると、それまでの思い出の記録が、{line}実際のプレイを反映したものではなく{line}なるので注意が必要だ。{page}	However! If you save after using this cheat, your record of memories will no longer reflect how you actually played, so be careful.	S_URA___.SPC	828,856,886,8B4
+S_URA____0003	message		ただし！この裏技を使ってからセーブ{line}をすると、それまでの思い出の記録が、{line}実際のプレイを反映したものではなく{line}なるので注意が必要だ。{page}	However! If you save after using this cheat, the records in Memories mode will no longer reflect how you actually played, so be careful.	S_URA___.SPC	828,856,886,8B4
 S_URA____s08E0	messselect2		それでも実行するか？	Do you still want to go ahead?	S_URA___.SPC	8F6
 S_URA____s0900	messselect2		する	Yes	S_URA___.SPC	916
 S_URA____s0910	messselect2		しない	No	S_URA___.SPC	926
 S_URA____0004	message		ただし！！簡単には利用させない。{page}	However!! I won't let you use it that easily.	S_URA___.SPC	9B2
 S_URA____0005	message		どうせなのでクイズ形式にしてみた。{page}	While I was at it, I turned it into a quiz.	S_URA___.SPC	9F2
 S_URA____0006	message		まず第一問はイントロクイズだ。{page}	First, question one is 'Name That Tune'.	S_URA___.SPC	A5C
-S_URA____0007	message		設定で「ＭＵＳＩＣ　ＶＯＬ」の値を{line}大きくしておかないと、問題にならな{line}いので、音量を絞っている人は注意す{line}るように。{page}	If 'MUSIC VOL' isn't turned up in the settings, there won't be much of a question, so take care if you've been keeping the volume low.	S_URA___.SPC	A9A,AC8,AF6,B24
+S_URA____0007	message		設定で「ＭＵＳＩＣ　ＶＯＬ」の値を{line}大きくしておかないと、問題にならな{line}いので、音量を絞っている人は注意す{line}るように。{page}	If 'MUSIC VOL' isn't turned up in 'Settings', there won't be much of a question, so take care if you've been keeping the volume low.	S_URA___.SPC	A9A,AC8,AF6,B24
 S_URA____0008	message		実は、最初６択だったのだが、開発者{line}ですら答えられなかったので、３択に{line}なった経緯がある。関係ないがな。{page}	There were actually six choices at first, but not even the developers could get it right, so it was cut down to three. Not that it matters.	S_URA___.SPC	B5A,B88,BB6
 S_URA____0009	message		では用意はいいか？{page}	Now, are you ready?	S_URA___.SPC	BF6
 S_URA____0010	message		メッセージを送るとスタートだ。{page}	It starts when you advance this message.	S_URA___.SPC	C8D
@@ -7254,7 +7254,7 @@ S_URA____0048	message		全員出会ったことにしてあげよう。{page}	I'
 S_URA____0049	message		思い出モードで、全員のデータが見ら{line}れるようになる。{page}	You'll be able to see everyone's data in Memories mode.	S_URA___.SPC	35B2,35E0
 S_URA____0050	message		「えみり」も登場するから、いきなり{line}２周目の状態で遊べるぞ。{page}	'Emiri' will appear as well, so you can jump straight into the game as if it were your second time through.	S_URA___.SPC	3610,363E
 S_URA____0051	message		エンディングも全部見たことにしてあ{line}げよう。{page}	I'll make it so that you've seen all the endings, too.	S_URA___.SPC	36BE,36EC
-S_URA____0052	message		サウンドテストで全部の曲が聞けるよ{line}うになるぞ。{page}	You'll be able to listen to every tune in the Sound Test.	S_URA___.SPC	3714,3742
+S_URA____0052	message		サウンドテストで全部の曲が聞けるよ{line}うになるぞ。{page}	You'll be able to listen to every tune in Sound Mode.	S_URA___.SPC	3714,3742
 S_URA____0053	message		辞書も全部見る事ができる。{page}	You can also view the whole dictionary.	S_URA___.SPC	37B6
 S_URA____0054	message		手に入りにくいレアな情報をゲットだ。{page}	That's rare, hard-to-find information, all yours.	S_URA___.SPC	37F0
 S_URA____0055	message		思い出の画像も全部見られる！{page}{line}　　「君の気持ち、僕のこころ」　　{line}の世界を堪能せよ。{page}	You can view all the pictures in Memories mode, too!{page}Enjoy the world of 'Kimi no Kimochi, Boku no Kokoro' to the full.	S_URA___.SPC	387C,38A6,38D4
@@ -7268,7 +7268,7 @@ S_URA____0062	message		他にＥＮＤ・ｅｎｄ・エンド・えんど{line}
 S_URA____0063	message		名前に{line}０３・０４・０７・０８・０９・１５{line}１６・１７・１９・２０・２２・２３{line}２４・２５・２６・２７{page}	and one of these as the given name:{line}03, 04, 07, 08, 09, 15, 16, 17, 19, 20, 22, 23, 24, 25, 26, 27	S_URA___.SPC	3C92,3CA4,3CD2,3D00
 S_URA____0064	message		を登録すると、各エンディングとスタ{line}ッフロールを見ることができる。{page}	That will let you see each of the endings and the staff roll.	S_URA___.SPC	3D36,3D64
 S_URA____0065	message		このモードには他の入り方もある。{page}	There's another way into this mode, too.	S_URA___.SPC	3DAE
-S_URA____0066	message		「響　史郎」の他、{page}{line}「セカンド　エイジ」でも入ることが	Besides 'Hibi Siro',{page}you can also use 'Sec Age'	S_URA___.SPC	3DEE,3E0E
+S_URA____0066	message		「響　史郎」の他、{page}{line}「セカンド　エイジ」でも入ることが	Besides Shiro Hibiki's 'Hibi Siro',{page}you can also use Second Age's 'Sec Age'	S_URA___.SPC	3DEE,3E0E
 S_URA____0067	message		できる。{page}	to get in.	S_URA___.SPC	3E4E
 S_URA____0068	message		実は他にも裏技はあるのだが、それら{line}は内緒にしておく。{page}	There are actually still more cheats, but I'll keep those to myself.	S_URA___.SPC	3E82,3EB0
 S_URA____0069	message		これからも「響　史郎」と、{line}「セカンド・エイジ」{page}{line}そして、「ＴＡＫＡＲＡ」の作品を{line}よろしくな。{page}	Please keep supporting 'Shiro Hibiki'{line}and 'Second Age',{page}and all the games from 'TAKARA'.	S_URA___.SPC	3EEE,3F14,3F36,3F62
@@ -8027,7 +8027,7 @@ T0016008_0004	message		僕は、どうして良いかわからなくって、{li
 T0016008_0005	message		委員長と@D_0201交差点@D_FFFFで会ってから、先生は{line}ずっとこうだった。{page}{line}一言ぽつりとしゃべっては、黙り込ん{line}でしまう。{wait}	Sensei had been like this ever since we'd run into the class rep at the <d201>crossing</d>.{page}She'd murmur a word or two, then fall silent.	T0016008.SPC	55C,598,5B8,5E6
 T0016008_0006	message		委員長は、裕子先生にいったい、何を{line}言ったのだろうか？{page}{line}僕にはぜんぜん、聞こえなかったけれ{line}ど・・・{wait}	What on earth had the class rep said to Yuko-sensei?{page}I hadn't been able to hear a thing...	T0016008.SPC	61C,64A,66A,698
 T0016008_0007	message		先生は小石をひとつ拾い上げると、ポ{line}ーンと海に投げ込んだ。{page}{line}そして、くるりと僕の方を向いた。{wait}	Sensei picked up a pebble and tossed it into the sea. Plop.{page}Then she spun around to face me.	T0016008.SPC	6CC,6FA,71E
-T0016008_0008	message	@f_T00	@VK_T0016105{line}@f_T00{line}　ね、この前の続き、聞かせてくれる？{line}　あたしがダメ、って言っちゃったあ{line}　との分・・・{wait}	Say, will you let me hear the rest of what you were telling me the other day? The part that comes after I went and said no...	T0016008.SPC	8A5,8BD,8CF,8FF,92D
+T0016008_0008	message	@f_T00	@VK_T0016105{line}@f_T00{line}　ね、この前の続き、聞かせてくれる？{line}　あたしがダメ、って言っちゃったあ{line}　との分・・・{wait}	Say, will you tell me the rest of what you were going to say the other day? The part I wouldn't let you finish...	T0016008.SPC	8A5,8BD,8CF,8FF,92D
 T0016008_0009	message		心配そうに僕の顔を覗き込む裕子先生{line}に、僕は少しだけいじわるを言ってみ{line}た。{wait}	Yuko-sensei peered anxiously into my face, and I decided to tease her just a little.	T0016008.SPC	967,995,9C3
 T0016008_0010	message	@f_M00	@VB_T0016110{line}@f_M00{line}　だったら、前回の最後のシーンから{line}　やらないとね・・・{wait}	In that case, we'd have to pick it up from the last scene of the previous episode...	T0016008.SPC	9F3,A0B,A1D,A4B
 T0016008_0011	message		もう、委員長が何を言ったかなんて、{line}関係ないよな。{page}{line}だって、僕の心はひとつなんだから。{page}	It didn't matter anymore what the class rep had said.{page}After all, my heart was set on just one thing.	T0016008.SPC	A8B,AB9,AD5
@@ -8077,7 +8077,7 @@ T0017000_0039	message	@f_M00	@VB_T0017200{line}@f_M00{line}　ふ、ふあ～～
 T0017000_0040	message		また、ばかアクビをこいてしまった。{wait}	There I went again with another big, dumb yawn.	T0017000.SPC	2276
 T0017000_0041	message		まったく、この@D_0507コミック＝トレジャー@D_FFFF{line}の会場に来てから何回、アクビをした{line}んだろう？{wait}	Sheesh, how many times had I yawned since we got here to <d507>Comic Treasure</d>?	T0017000.SPC	22C4,2300,232E
 T0017000_0042	message		とにかく、眠い。{page}{line}眠くて死んじゃう。{page}{line}だって・・・裕子先生が所属している{line}漫画同人誌のアシスタントとして、ベ{line}タ、スクリーントーン貼り、ホワイト{line}がけ、メシづくり、パシリの１週間を{line}・・・僕は過ごしてしまったのだ。{wait}	Anyway, I was sleepy.{page}So sleepy I could die.{page}I mean... I'd been the assistant for the doujinshi circle Yuko-sensei belongs to, and I'd spent a week filling in blacks, pasting down screentone, touching up with white, cooking the meals and running the errands.	T0017000.SPC	2364,2382,23A2,23D0,23FE,242C,245A
-T0017000_0043	message		しかも、それだけじゃない。{page}{line}昨日の夕方は、コミットの準備の合間{line}を縫って、僕たちはあの、運命の@D_0201交差{line}点@D_FFFFでライブをやらかしてきたのだ。{page}{line}『Ｆｏｒｇｅｔ－ｍｅ－ｎｏｔ』とし{line}て、最初で最後の・・・{page}{line}久我直人３回忌ライブを。{wait}	And that wasn't all.{page}Yesterday evening, we'd squeezed in some time between our Comic Treasure preparations and gone and played live at that fateful <d201>crossing</d>.{page}As 'Forget-Me-Not,' for the first and last time...{page}in a memorial concert for the second anniversary of Naoto Kuga's death.	T0017000.SPC	25B6,25DE,260C,2641,2676,26A4,26C8
+T0017000_0043	message		しかも、それだけじゃない。{page}{line}昨日の夕方は、コミットの準備の合間{line}を縫って、僕たちはあの、運命の@D_0201交差{line}点@D_FFFFでライブをやらかしてきたのだ。{page}{line}『Ｆｏｒｇｅｔ－ｍｅ－ｎｏｔ』とし{line}て、最初で最後の・・・{page}{line}久我直人３回忌ライブを。{wait}	And that wasn't all.{page}Yesterday evening, we'd squeezed in some time between our Comi-T preparations and gone and played live at that fateful <d201>crossing</d>.{page}As 'Forget-Me-Not,' for the first and last time...{page}in a memorial concert for the second anniversary of Naoto Kuga's death.	T0017000.SPC	25B6,25DE,260C,2641,2676,26A4,26C8
 T0017000_0044	message		・・・僕が、裕子先生たってのお願い{line}でギター。{page}{line}おかげで、強行軍の練習を強要された。{wait}	...I was on guitar, at Yuko-sensei's special request.{page}Which meant I got put through a brutal crash course.	T0017000.SPC	270C,273A,2752
 T0017000_0045	message		ベースは啓吾、裕子先生がキーボード{line}とシンセを利用したパーカッションを{line}担当した。{wait}	Keigo played bass, while Yuko-sensei handled the keyboard, plus the percussion on a synthesizer.	T0017000.SPC	27A2,27D0,27FE
 T0017000_0046	message		そして・・・委員長がボーカルに復帰。{page}{line}委員長の声だけ聞いて、何も知らない{line}ままバンドをやろうと誘い続けていた{line}啓吾がベース、というのは大当りだっ{line}た。{wait}	And... the class rep came back as our vocalist.{page}Putting Keigo on bass turned out to be a stroke of genius. He'd been begging her to start a band with him on the strength of her voice alone, without knowing a thing about her past.	T0017000.SPC	2834,2866,2894,28C2,28F0
@@ -8500,7 +8500,7 @@ Y0001002_0005	message	@F_M00	@VB_Y0001115{line}@F_M00{line}　へー、銭湯の
 Y0001002_s0677	messselect		じゃあ・・・	So, then...	Y0001002.SPC	68D
 Y0001002_s068F	messselect		ありがとう！	Thank you!	Y0001002.SPC	6A5
 Y0001002_s06A7	messselect		もしかして、勇花が？	Will you be in the booth, Yuuka?	Y0001002.SPC	6BD
-Y0001002_s06C7	messselect		僕だけに？	Am I the only regular you know?	Y0001002.SPC	6DD
+Y0001002_s06C7	messselect		僕だけに？	Am I the only one who gets these?	Y0001002.SPC	6DD
 Y0001002_0006	message	@F_M00	@VB_Y0001120{line}@F_M00{line}　んじゃ、ありがたく頂戴しとくっす。{line}　必ず行くからってばあちゃんに言っ{line}　といて？{page}	Well then, I gratefully accept. Tell your grandma I'll definitely come, okay?	Y0001002.SPC	787,79F,7B1,7E1,80F
 Y0001002_0007	message	@F_Y00	@VK_Y0001125{line}@F_Y00{line}　ウン！お婆ちゃん、喜ぶよ。{wait}	Yup! Grandma'll be so happy!	Y0001002.SPC	8FA,912,924
 Y0001002_0008	message		そこへ、クラスの他の女の子から声が{line}かかった。{page}	Just then, another girl from our class called out.	Y0001002.SPC	96C,99A
@@ -8513,7 +8513,7 @@ Y0001002_0014	message		まさか、憑依できるから、番台にいて{line}
 Y0001002_0015	message	@F_Y00	@VK_Y0001150{line}@F_Y00{line}　あ、そうか。{line}　えーとね、あたしがいるのは休みの{line}　日の夕方だけなんだ。{line}　覚えといてねー。{page}	Oh, I get it!{line}Ummm, I'm only there on days off, in the evening.{line}Remember that, okaaay?	Y0001002.SPC	F6E,F86,F98,FB2,FE0,1002
 Y0001002_0016	message	@F_M00	@VB_Y0001155{line}@F_M00{line}　へへーいへい。{page}	Yeah, yeah, yeah.	Y0001002.SPC	10DC,10F4,1106
 Y0001002_0017	message		覚えておきますぜ、休みの日の夕方に{line}勇花に憑依すること、ってね。{page}	Oh, I'll remember, all right. Note to self: evenings on days off are the time to possess Yuuka.	Y0001002.SPC	1136,1164
-Y0001002_0018	message	@F_Y00	@VK_Y0001160{line}@F_Y00{line}　うん、いっぱいいるよぉ。{page}	Nope, we get tons of people!	Y0001002.SPC	12A5,12BD,12CF
+Y0001002_0018	message	@F_Y00	@VK_Y0001160{line}@F_Y00{line}　うん、いっぱいいるよぉ。{page}	Nope! Lots of people do!	Y0001002.SPC	12A5,12BD,12CF
 Y0001002_0019	message		そんなの当り前じゃ～ん、と言わんば{line}かりに勇花は銭湯に通っている連中の{line}名前を挙げ始めた。{wait}	In a voice that all but said "Well, duuuh!", Yuuka started listing off the names of the regulars at the bathhouse.	Y0001002.SPC	1309,1337,1365
 Y0001002_0020	message	@F_Y00	@VK_Y0001165{line}@F_Y00{line}　っと、まず、啓吾でしょ。{page}	Let's see, first there's Keigo.	Y0001002.SPC	13A3,13BB,13CD
 Y0001002_0021	message	@F_M00	@VB_Y0001170{line}@F_M00{line}　うん。{page}	Yeah.	Y0001002.SPC	1407,141F,1431
@@ -8548,7 +8548,7 @@ Y0003008_0018	message	@F_M00	@VB_Y0003150{line}@F_M00{line}　はいーーっ？
 Y0003008_0019	message		勇花が黄色い水着で男湯に入って来た。{page}	Yuuka had come marching right into the men's bath, dressed for the pool.	Y0003008.SPC	FA1
 Y0003008_0020	message	@F_M00	@VB_Y0003155{line}@F_M00{line}　おっ、おまえ・・・{page}	Y-You...	Y0003008.SPC	FE5,FFD,100F
 Y0003008_0021	message	@F_Y00	@VK_Y0003160{line}@F_Y00{line}　特別大サービス！背中、流したげる。{wait}	It's a super special service! I'll scrub your back for you!	Y0003008.SPC	1043,105B,106D
-Y0003008_0022	message	@F_M00	@VB_Y0003165{line}@F_M00{line}　・・・{page}	...	Y0003008.SPC	10BD,10D5,10E7
+Y0003008_0022	message	@F_M00	@VB_Y0003165{line}@F_M00{line}　・・・{page}	......	Y0003008.SPC	10BD,10D5,10E7
 Y0003008_0023	message	@F_Y00	@VK_Y0003166{line}@F_Y00{line}　♪ふ、ふん、ふ～ん♪{page}	♪ Hm, hmm, hm-hmmm! ♪	Y0003008.SPC	110F,1127,1139
 Y0003008_0024	message		こっちが言葉も出ないとゆーのに、勇{line}花は鼻歌混じりで僕の背中を流してい{line}る。{wait}	Here I was, lost for words, and Yuuka was humming away as she scrubbed my back.	Y0003008.SPC	116F,119D,11CB
 Y0003008_0025	message		気持ち・・・いいし、嬉しくな・・・{line}くはないけど。{page}{line}このまま、僕の人生、決まっちゃうん{line}だろうか。{page}{line}フ・ク・ザ・ツ。{page}	It did feel... nice, and it's not like I was... unhappy about it, but still.{page}Was this it? Was the rest of my life already decided?{page}It's. Com. Pli. Ca. Ted.	Y0003008.SPC	11FB,1229,1245,1273,128B
@@ -8612,7 +8612,7 @@ Y0003008_0079	message	@F_Y00	@VK_Y0003340{line}@F_Y00{line}　そーだ！明日
 Y0003008_0080	message	@F_K00	@VK_Y0003345{line}@F_K00{line}　おまえ、明日、ヒマか？{page}	Hey, are ya free tomorrow?	Y0003008.SPC	3EAA,3EC2,3ED4
 Y0003008_0081	message	@F_M00	@VB_Y0003350{line}@F_M00{line}　あるとしたら@D_0091グラマー@D_FFFFの宿題だけだ{line}　けど？{page}	If I've got anything, it's just the <d91>Grammar</d> homework. Why?	Y0003008.SPC	3F0C,3F24,3F36,3F72
 Y0003008_0082	message	@F_K00	@VK_Y0003355{line}@F_K00{line}　ふ～ん。じゃ、宿題、見せてやった{line}　ら、明日、サイクリング、行くか？{page}	Hmmm. So if I let ya see my homework, will ya come cycling tomorrow?	Y0003008.SPC	3F9A,3FB2,3FC4,3FF2
-Y0003008_0083	message	@F_M00	@VB_Y0003360{line}@F_M00{line}　啓吾と三人で？{wait}	What, the three of us? You too, Keigo?	Y0003008.SPC	4034,404C,405E
+Y0003008_0083	message	@F_M00	@VB_Y0003360{line}@F_M00{line}　啓吾と三人で？{wait}	What, just the three of us, Keigo?	Y0003008.SPC	4034,404C,405E
 Y0003008_0084	message	@F_K00	@VK_Y0003365{line}@F_K00{line}　んなわけねーじゃん。デートだよ、{line}　デート。@D_0077ダブルデート@D_FFFF。{page}	As if! It's a date, man, a date. A <d77>double date</d>.	Y0003008.SPC	424A,4262,4274,42A2
 Y0003008_0085	message		@VK_Y0003366{line}　オイラとおまえ、それに、勇花と千{line}　晶ちゃんで行くんだよ。どうだ、行{line}　くか？{wait}	It'll be you and me, plus Yuuka and Chiaki-chan. So, ya comin'?	Y0003008.SPC	42E8,4300,432E,435C
 Y0003008_0086	message	@F_M00	@VB_Y0003370{line}@F_M00{line}　行く、行く！！・・・でも、宿題、{line}　早く見せて。{page}	I'm in, I'm in!! ...But let me see that homework, quick.	Y0003008.SPC	4390,43A8,43BA,43E8
@@ -8626,12 +8626,12 @@ Y0003008_0093	message		僕は、このまま黙っているのに耐えら{line}
 Y0003008_0094	message	@F_Y00	@VK_Y0003400{line}@F_Y00{line}　あら、プレゼントだったら、気にし{line}　なくって、いいのよン。{page}	Oh, if it's about the present, don't you worry your little head about it.	Y0003008.SPC	47D3,47EB,47FD,482B
 Y0003008_0095	message		勇花がすました顔をして遮った。{wait}	Yuuka cut me off, looking all prim and proper.	Y0003008.SPC	4863
 Y0003008_0096	message	@F_Y00	@VK_Y0003405{line}@F_Y00{line}　だって、誕生日自体、忘れてたんだ{line}　もん、ね・・・{page}	I mean, you forgot it was my birthday in the first place, didn't you...?	Y0003008.SPC	48AD,48C5,48D7,4905
-Y0003008_0097	message	@F_M00	@VB_Y0003410{line}@F_M00{line}　・・・{page}	...	Y0003008.SPC	4935,494D,495F
+Y0003008_0097	message	@F_M00	@VB_Y0003410{line}@F_M00{line}　・・・{page}	......	Y0003008.SPC	4935,494D,495F
 Y0003008_0098	message		（でも、啓吾はばっちり覚えてたんだ{line}よな・・・）{wait}	(But Keigo remembered it perfectly, huh...?)	Y0003008.SPC	4987,49B5
 Y0003008_0099	message	@F_Y00	@VK_Y0003415{line}@F_Y00{line}　もし、気になってしかたない、って{line}　言うんなら、明日は空けといてくだ{line}　さる？{page}	But if it bothers you so much that you can't stand it, would you kindly keep tomorrow open for me?	Y0003008.SPC	49ED,4A05,4A17,4A45,4A73
 Y0003008_0100	message	@F_M00	@VB_Y0003420{line}@F_M00{line}　明日？{page}	Tomorrow?	Y0003008.SPC	4A9B,4AB3,4AC5
 Y0003008_0101	message	@F_Y00	@VK_Y0003425{line}@F_Y00{line}　そ、明日、啓吾とね、サイクリング{line}　に行こうかって計画してたんだ。{page}	Yep! Keigo and I were planning to go cycling tomorrow.	Y0003008.SPC	4AED,4B05,4B17,4B45
-Y0003008_0102	message	@F_M00	@VB_Y0003430{line}@F_M00{line}　啓吾と三人で？{wait}	What, the three of us? You too, Keigo?	Y0003008.SPC	4B85,4B9D,4BAF
+Y0003008_0102	message	@F_M00	@VB_Y0003430{line}@F_M00{line}　啓吾と三人で？{wait}	What, just you, me and Keigo?	Y0003008.SPC	4B85,4B9D,4BAF
 Y0003008_0103	message	@F_Y00	@VK_Y0003435{line}@F_Y00{line}　ううん。千晶ちゃんも一緒だよ。{page}	Nuh-uh. Chiaki-chan's coming, too.	Y0003008.SPC	4D08,4D20,4D32
 Y0003008_0104	message	@F_Y00	@VK_Y0003440{line}@F_Y00{line}　ううん。委員長も一緒だよ。{page}	Nuh-uh. The class rep's coming, too.	Y0003008.SPC	4D93,4DAB,4DBD
 Y0003008_0105	message	@F_M00	@VB_Y0003445{line}@F_M00{line}　行く！！{page}	I'm in!!	Y0003008.SPC	4E16,4E2E,4E40
@@ -8742,10 +8742,10 @@ Y0007008_0001	message	@F_Y00	@VK_Y0007105{line}@F_Y00{line}　見い～～つけ
 Y0007008_0002	message		の声とともに、僕めがけて跳んできた{line}勇花に抱きつかれていた。{page}	With that cry, Yuuka came flying at me, and the next thing I knew, she had me in a hug.	Y0007008.SPC	3E8,416
 Y0007008_0003	message	@F_M00	@VB_Y0007110{line}@F_M00{line}　！！！！！！！{page}	!!!	Y0007008.SPC	47B,493,4A5
 Y0007008_0004	message		ユーカリの木にしがみついているコア{line}ラ状態の勇花は、ピンクの道着を着て{line}いた。お、意外とかわいいやんけ。{wait}	Clinging to me like a koala to a eucalyptus tree, Yuuka was wearing a pink karate uniform. Huh, it actually looks kinda cute on her.	Y0007008.SPC	4F1,51F,54D
-Y0007008_0005	message		それも、ちょうどほっぺたの辺りに胸{line}が・・・当って・・・{wait}	And she was squeezing so hard... I couldn't... breathe...	Y0007008.SPC	599,5C7
+Y0007008_0005	message		それも、ちょうどほっぺたの辺りに胸{line}が・・・当って・・・{wait}	And for a second there... I kinda liked being a eucalyptus tree...	Y0007008.SPC	599,5C7
 Y0007008_0006	message		・・・じゃなくて、こらっ！やめろよ{line}恥ずかしいだろうが・・・{page}	...Wait, no! Hey! Cut it out, this is embarrassing...!	Y0007008.SPC	607,635
 Y0007008_0007	message	@F_900	@VK_Y0007115{line}@F_900{line}　こら、生駒ーーー！！{line}　なに、オトコにじゃれついてんのっ！{wait}	Hey, Ikomaaa!{line}What do you think you're doing, hanging all over a boy!?	Y0007008.SPC	66D,685,697,6B9
-Y0007008_0008	message	@F_Y00	@VK_Y0007120{line}@F_Y00{line}　あっ、はーーい！！{page}	Oh! Y-Yes, ma'aaam!	Y0007008.SPC	786,79E,7B0
+Y0007008_0008	message	@F_Y00	@VK_Y0007120{line}@F_Y00{line}　あっ、はーーい！！{page}	Oh! Yes, ma'aaam!	Y0007008.SPC	786,79E,7B0
 Y0007008_0009	message		僕より先に、空手部の先輩が怒ってく{line}れて、勇花はあわててランニングの列{line}に戻って行った。{page}	An older girl from the karate club got mad before I could, and Yuuka hurried back to her place in the line of runners.	Y0007008.SPC	84F,87D,8AB
 Y0007008_0010	message	@F_900	@VK_Y0007125{line}@F_900{line}　生駒、だめでしょーー！！{page}	Ikoma, that is not okaaay!	Y0007008.SPC	8E7,8FF,911
 Y0007008_0011	message	@F_Y00	@VK_Y0007130{line}@F_Y00{line}　すいませーーん！{page}	I'm sorryyy!	Y0007008.SPC	94B,963,975
@@ -8953,7 +8953,7 @@ Y0012008_0013	message	@F_A00	@VK_Y0012145{line}@F_A00{line}　・・・こんに
 Y0012008_0014	message		・・・し、信じたくない、こんなこと。{wait}	...I-I didn't want to believe this was happening.	Y0012008.SPC	B09
 Y0012008_0015	message		玄関に立っていたのは、なんと、啓吾{line}と委員長だった。{page}{line}仲良くふたりでお見舞に来たというわ{line}けで、啓吾がケーキらしき箱、委員長{line}がお花をもっている。{wait}	There at the front door, of all people, stood Keigo and the class rep.{page}They'd come to visit the patient, the two of them, all nice and friendly. Keigo had what looked like a cake box, and the class rep was holding flowers.	Y0012008.SPC	B59,B87,BA5,BD3,C01
 Y0012008_0016	message	@F_A00	@VK_Y0012150{line}@F_A00{line}　サイクリング、行かれなくなった代{line}　わりにお見舞に行こうって、さっき{line}　電話したんだけど・・・いないわけ{line}　よね、お世話しちゃってたんだ。{line}　もしかして、お邪魔だったかしら。{page}	Since we couldn't go cycling, we decided to pay a visit instead. I phoned you earlier to ask you along... but of course you weren't home. You were here, taking care of her. I do hope we're not interrupting something?	Y0012008.SPC	C41,C59,C6B,C99,CC7,CF5,D21
-Y0012008_0017	message		委員長が勇花のエプロンをつけた僕を{line}見て言った。{wait}	The class rep said that as she looked me up and down, standing there in Yuuka's apron.	Y0012008.SPC	D63,D91
+Y0012008_0017	message		委員長が勇花のエプロンをつけた僕を{line}見て言った。{wait}	I stood there in Yuuka's apron as the class rep looked me up and down and said that.	Y0012008.SPC	D63,D91
 Y0012008_0018	message		僕はぶんぶん！と横に首を振ったが、{line}啓吾のやつがそれに追い打ちをかける{line}ように、{page}	I shook my head so hard it practically whooshed, but then Keigo had to go and rub it in.	Y0012008.SPC	DC9,DF7,E25
 Y0012008_0019	message	@F_K00	@VK_Y0012155{line}@F_K00{line}　妬けるね、このこの～～！！{wait}	Ooh, I'm jealous! You sly dog, you!	Y0012008.SPC	E4D,E65,E77
 Y0012008_0020	message		そっ、そんなあ。あんまりだ！{page}{line}勇花のエプロンをつけた姿を公開して{line}しまったのだけでも、情けないのに、{line}その上、委員長に誤解されてしまうな{line}んて。あ～～～～～～～ん⑩{wait}	N-No waaay. This was too cruel!{page}Being seen by everybody in Yuuka's apron was pathetic enough, and now the class rep had the wrong idea about us, too! Waaaaaah!⑩	Y0012008.SPC	EBF,EE9,F17,F45,F73
@@ -10228,7 +10228,7 @@ Y0041008_0012	message	@f_Y00	@VK_Y0041135{line}@f_Y00{line}　はいっ！{page}
 Y0041008_0013	message	@f_900	@VK_Y0041140{line}@f_900{line}　あー、甘い、甘い！{line}　ほら、下段蹴り、はじかれた！{line}　そら、脇が空いているぞっ！{wait}	Oh, weak, weak!{line}Look, I just knocked away your low kick!{line}There, you've left your side wide open!	Y0041008.SPC	884,89C,8AE,8CE,8F8
 Y0041008_0014	message		勇花の下段蹴りを軽くはじいた主将の{line}中段蹴りが決まって、軽量級の勇花は{line}あっけなく壁際まで飛ばされた。{page}{line}だが、勇花は・・・{page}	The captain had brushed off Yuuka's low kick with ease. Then her own middle kick connected, and Yuuka, a lightweight, went flying all the way to the wall, just like that.{page}But Yuuka...	Y0041008.SPC	9FE,A2C,A5A,A86
 Y0041008_0015	message	@f_Y00	@VK_Y0041145{line}@f_Y00{line}　まだまだっ！！{page}	I'm not done yet!!	Y0041008.SPC	AB8,AD0,AE2
-Y0041008_0016	message		と、また身構え直した。{wait}	...she said, and took up her stance again.	Y0041008.SPC	B12
+Y0041008_0016	message		と、また身構え直した。{wait}	...was already back in her stance.	Y0041008.SPC	B12
 Y0041008_0017	message		ひえぇ～～～、なんちゅう根性。{page}{line}・・・カッコよさの陰には、やはり、{line}それなりの努力ってもんがあったのね。{wait}	Yeeeesh! Now that's what I call guts.{page}...So behind all that coolness, there's a whole lot of hard work after all.	Y0041008.SPC	B54,B80,BAE
 Y0044000_0000	message		あれっ？勇花だ・・・{page}	Huh? It's Yuuka...	Y0044000.SPC	184
 Y0044000_0001	message	@f_Y00	@VK_Y0044100{line}@f_Y00{line}　フムフムフム。なるほど、なるほど。{line}　アレを落とす前に、これが入れば良{line}　い訳ね。{wait}	Hm, hm, hm. I see, I see. So I just gotta get this one in before I drop that one.	Y0044000.SPC	1B8,1D0,1E2,212,240
@@ -10280,7 +10280,7 @@ Y0046082_0011	message	@F_Y00	@VK_Y0046140{line}@F_Y00{line}　でも・・・{pa
 Y0046082_0012	message	@F_C00	@VK_Y0046145{line}@F_C00{line}　わたしが二人の相性保証しちゃうか{line}　ら☆{page}	I'll guarantee it myself: you're a perfect match! ☆	Y0046082.SPC	CEA,D02,D14,D42
 Y0046082_0013	message	@F_Y00	@VK_Y0046150{line}@F_Y00{line}　え～！ほんとに～。{page}	Whaaat! Reeeally?	Y0046082.SPC	DEF,E07,E19
 Y0046082_0014	message	@F_C00	@VK_Y0046155{line}@F_C00{line}　うん。とってもお似合い！{wait}	Mm-hm. You suit each other so well!	Y0046082.SPC	EF0,F08,F1A
-Y0046082_0015	message		そ、そんな・・・④{page}{line}僕は思った。きっと、朝@D_0316神社@D_FFFFでおみく{line}じを引いても、今日の運勢は凶だった{line}にちがいないと・・・{wait}	B-But...④{page}Even if I'd drawn a fortune slip at the <d316>shrine</d> this morning, I thought, I just knew I'd have gotten a Curse...	Y0046082.SPC	10BD,10DD,1119,1147
+Y0046082_0015	message		そ、そんな・・・④{page}{line}僕は思った。きっと、朝@D_0316神社@D_FFFFでおみく{line}じを引いても、今日の運勢は凶だった{line}にちがいないと・・・{wait}	B-But...④{page}If I'd drawn a fortune slip at the <d316>shrine</d> this morning, I bet I know what it would've said... Great Curse.	Y0046082.SPC	10BD,10DD,1119,1147
 Y0046082_0016	message		あらら？千晶ちゃんどうしたんだろう。{page}{line}こっちをじぃーっと見つめちゃったり{line}して。なんか、僕の顔についてるのか{line}なぁ。でも、かわいいんだよな。千晶{line}ちゃん。そんなに見つめちゃイヤーン。{wait}	Huh? What's up with Chiaki-chan?{page}She's staaaring right at me. Have I got something on my face? She sure is cute, though, that Chiaki-chan. Oooh, don't gaze at me like that, you'll make me blush.	Y0046082.SPC	1216,1248,1276,12A4,12D2
 Y0046082_0017	message		少し哀しげな黒い瞳。{page}{line}何かもの言いたげなそのくちびる。{page}{line}千晶ちゃーん。今、君の所に行くよぉ。{wait}	Those dark eyes, just a little sad.{page}Those lips that seem to have something to tell me.{page}Chiaki-chaaan! I'm coming to you right nooow!	Y0046082.SPC	1322,1344,1372
 Y0046082_0018	message		えっ？えっ？えっ？{page}{line}そばに行こうとした時、千晶ちゃんの{line}表情は焦りに変わった。{page}{line}そして、廊下から勇花の声が近づいて{line}きた。{wait}	Huh? Huh? Huh?{page}Just as I was about to go over to her, Chiaki-chan's expression turned to panic.{page}And then I heard Yuuka's voice, coming closer down the hall.	Y0046082.SPC	13C2,13E2,1410,1434,1462
@@ -11013,7 +11013,7 @@ Z0000000_0025	message		でも、そう言えば、そんなことを言っ{line}
 Z0000000_0026	message	@F_M00	@VB_Z0000150{line}@F_M00{line}　・・・てことは、おまえ！？{page}	...Then that means you're here to...!?	Z0000000.SPC	1C2E,1C46,1C58
 Z0000000_0027	message	@F_Y00	@VK_Z0000155{line}@F_Y00{line}　あったりー。みんなでお仕事だから{line}　って、ご飯、頼まれちゃった。{line}　もしかしたら晩御飯もよろしくって、{line}　材料費もたっぷりもらっちゃった。{line}　ふふっ。{wait}	Bingo! The whole family's off on a job, so they asked me to feed you.{line}They said I might have to do dinner, too, and gave me plenty of grocery money. Hee hee!	Z0000000.SPC	1C94,1CAC,1CBE,1CEC,1D16,1D46,1D74
 Z0000000_0028	message	@F_Y00	@VK_Z0000160{line}@F_Y00{line}　材料、ケチれば映画くらい行かれる{line}　かもー⑧{page}	If I skimp on the groceries, I might even get a movie out of it⑧	Z0000000.SPC	1DAA,1DC2,1DD4,1E02
-Z0000000_0029	message		ひっでー。また、おいていかれてしま{line}った。いつも、こうなんだから。{page}{line}どうせ、僕なんて・・・{wait}	How mean! They'd gone and left me behind again. It's always like this.{page}Oh, what am I, anyway...?	Z0000000.SPC	1E2C,1E5A,1E86
+Z0000000_0029	message		ひっでー。また、おいていかれてしま{line}った。いつも、こうなんだから。{page}{line}どうせ、僕なんて・・・{wait}	How mean! They'd gone and left me behind again. It's always like this.{page}What good am I, anyway...?	Z0000000.SPC	1E2C,1E5A,1E86
 Z0000000_0030	message		勉強もスポーツも人並みがやっとだし、{page}{line}他の家族は皆、とんでもないほどの超{line}能力の持ち主なのに、僕ときたひにゃ、{line}ごく最近、『しょーもない能力』に目{line}覚めたばっかりでしかない。{page}{line}なもんだから、超能力が必要なシゴト{line}の時はいつだって、オミソだ。{wait}	I'm barely average at schoolwork and sports.{page}Everybody else in my family has ridiculously powerful supernatural abilities. And me? I only just discovered my one 'good-for-nothing power.'{page}So whenever a job calls for supernatural powers, I'm always the one left out.	Z0000000.SPC	1EC8,1EFA,1F28,1F58,1F86,1FAE,1FDC
 Z0000000_0031	message		そのうえ、食事の世話を隣に住む幼な{line}じみの勇花に頼んでいってしまう。{page}{line}これじゃ、ペットだよ。{wait}	On top of that, they leave my meals to Yuuka, my childhood friend from next door.{page}What am I, a pet?	Z0000000.SPC	2024,2052,2080
 Z0000000_0032	message		大体、いくら幼なじみだからって年頃{line}の男の部屋に勝手に入ってくるなよ！{page}{line}まったく家の親も親だよな①{page}{line}なんて、決して声にだせない不満を心{line}のなかでぶちまけた。{wait}	And childhood friend or not, you don't just barge into a teenage guy's room!{page}What are my parents thinking, honestly①{page}I let it all out, but only in my heart. I'd never dare say it out loud.	Z0000000.SPC	20C2,20F0,2120,2148,2176
@@ -11021,14 +11021,14 @@ Z0000000_0033	message		まあ、勇花もねー、結構カワイかった{line}
 Z0000000_0034	message	@F_Y00	@VK_Z0000165{line}@F_Y00{line}　おーい、黙りこくっちゃって、何か{line}　ご不満でも？{page}	Helloooo? You've gone awfully quiet. Got some kind of problem?	Z0000000.SPC	2333,234B,235D,238B
 Z0000000_0035	message		勇花がにっこり笑う。{wait}	Yuuka gave me a big smile.	Z0000000.SPC	23B9
 Z0000000_0036	message		その瞬間、鋭い突きがみぞおちぎりぎ{line}りのところに決まった。{page}	In that same instant, a sharp punch stopped a hair short of the pit of my stomach.	Z0000000.SPC	2489,24B7
-Z0000000_0037	message	@F_M00	@VB_Z0000170{line}@F_M00{line}　いや、な、なにも。{page}	N-No, n-none at all.	Z0000000.SPC	24ED,2505,2517
+Z0000000_0037	message	@F_M00	@VB_Z0000170{line}@F_M00{line}　いや、な、なにも。{page}	No, n-none at all.	Z0000000.SPC	24ED,2505,2517
 Z0000000_0038	message		そう、勇花は空手の達人なのだ。{page}{line}拳をゆっくり引っ込めながら勇花が言{line}う。{wait}	That's right: Yuuka is a karate master.{page}Slowly drawing back her fist, she spoke.	Z0000000.SPC	254B,2577,25A5
 Z0000000_0039	message	@F_Y00	@VK_Z0000175{line}@F_Y00{line}　そうよねー。さてと、朝ご飯は、油{line}　揚げとねぎの味噌汁に、シャケに、{line}　ユズ入りの浅漬けなんだけど、冷め{line}　ないうちに・・・{page}	I didn't think so! Now then, for breakfast we've got miso soup with fried tofu and green onions, salmon, and lightly pickled veggies with yuzu, so before it gets cold...	Z0000000.SPC	25D5,25ED,25FF,262D,265B,2689
 Z0000000_0040	message	@F_M00	@VB_Z0000180{line}@F_M00{line}　はい～～～っ！{wait}	Yes, ma'aaam!	Z0000000.SPC	26BB,26D3,26E5
 Z0000000_0041	message		しまった。好きなメニューをあげられ{line}て、思わず、いい返事をしてしまった。{page}{line}これではまた、僕のことを勝手にフィ{line}アンセと思い込んでいる勇花の思うつ{line}ぼだ。{page}{line}しかし、なぜこんなのに、僕は気に入{line}られてしまったんだろう？{wait}	Darn it. She'd listed all my favorites, and I'd answered like a good little boy before I could stop myself.{page}Now I was playing right into her hands again. Yuuka's decided all on her own that I'm her fiance.{page}Why did a girl like this have to take a liking to me, anyway?	Z0000000.SPC	2721,274F,2781,27AF,27DD,27F1,281F
 Z0000000_0042	message		くるっと振り向いて勇花が言った。{page}	Yuuka spun around.	Z0000000.SPC	2908
 Z0000000_0043	message	@F_Y00	@VK_Z0000185{line}@F_Y00{line}　あら？なんだかまだ、不満そうね？{page}	Oh? You still don't look very happy.	Z0000000.SPC	2948,2960,2972
-Z0000000_0044	message	@F_M00	@VB_Z0000190{line}@F_M00{line}　いやっ、そ、そ、そ、そんなぁ。{page}	N-No! I w-w-w-would never!	Z0000000.SPC	29B4,29CC,29DE
+Z0000000_0044	message	@F_M00	@VB_Z0000190{line}@F_M00{line}　いやっ、そ、そ、そ、そんなぁ。{page}	No! I w-w-w-would never!	Z0000000.SPC	29B4,29CC,29DE
 Z0000000_0045	message		トホホ。なんだか勇花のほうが、僕よ{line}りよっぽど@D_0076テレパシー@D_FFFFが使えそうだ。{wait}	Sob. If you ask me, Yuuka would be a lot better at <d76>telepathy</d> than I am.	Z0000000.SPC	2A1E,2A4C
 Z0000000_0046	message		僕は勇花の追求を逃れる為、並木道ま{line}で遠回りした。{wait}	To escape Yuuka's interrogation, I took the long way around, by the tree-lined avenue.	Z0000000.SPC	2CB2,2CE0
 Z0000000_0047	message		・・・あ！！{page}{line}前方１０メートル！あれに見えるは、{line}成績優秀、容姿端麗、しかもお嬢様と{line}三拍子そろった。われらが@D_0200委員長@D_FFFFでは{line}ないか、相変わらず今日も美しい・・・{wait}	...Ah!!{page}Ten meters dead ahead! Top grades, gorgeous looks, and a rich family to boot: she's got all three. If it isn't our very own <d200>class rep</d>! As beautiful as ever today...	Z0000000.SPC	2D1A,2D34,2D62,2D90,2DCC
@@ -11175,9 +11175,9 @@ Z0004000_s0639	messselect		どうしよっかな？	What should I do?	Z0004000.S
 Z0004000_s0655	messselect		憑依しよう！	Possess somebody!	Z0004000.SPC	66B
 Z0004000_s066D	messselect		どっちに行こうかな？	Which one should I go to?	Z0004000.SPC	683
 Z0004000_s06CB	messselect		誰に憑依しようかな？	Who should I possess?	Z0004000.SPC	6E1
-Z0004000_s06EB	messselect		勇花に憑依してインターハイだ！	Inter-High: possess Yuuka!	Z0004000.SPC	701
-Z0004000_s0715	messselect		千晶ちゃんに憑依して大祭だ！	Festival: possess Chiaki-chan!	Z0004000.SPC	72B
-Z0004000_s073D	messselect		アルニコに憑依して大祭だ！	Festival: possess Alnico!	Z0004000.SPC	753
+Z0004000_s06EB	messselect		勇花に憑依してインターハイだ！	Possess Yuuka/Inter-High	Z0004000.SPC	701
+Z0004000_s0715	messselect		千晶ちゃんに憑依して大祭だ！	Possess Chiaki-chan/Grand Festival	Z0004000.SPC	72B
+Z0004000_s073D	messselect		アルニコに憑依して大祭だ！	Possess Alnico/Grand Festival	Z0004000.SPC	753
 Z0004000_0007	message		よし、勇花のかわりに@D_0053インターハイ@D_FFFFに{line}出よう！{page}	All right, I'll compete in the <d53>Inter-High</d> in Yuuka's place!	Z0004000.SPC	7B7,7F3
 Z0004000_0008	message		よし、千晶ちゃんのかわりに大祭に出{line}よう！{page}	All right, I'll take part in the Grand Festival in Chiaki-chan's place!	Z0004000.SPC	86F,89D
 Z0004000_0009	message		よし、アルニコに憑依して千晶ちゃん{line}を守ってあげよう。{page}	All right, I'll possess Alnico and protect Chiaki-chan.	Z0004000.SPC	917,945
@@ -11451,7 +11451,7 @@ Z0006000_0020	message		僕は？僕の気持ちは・・・{page}{line}突然大
 Z0006000_0021	message		いつしか僕の心は、勇花の事でいっぱ{line}いになっていた。{page}{line}そして、この胸を締め付ける感じ・・・{line}僕は勇花の事が、好きなのだろうか？{page}{line}だけど・・・{wait}	Before I knew it, my heart was full of Yuuka.{page}And this tightness in my chest... Am I in love with Yuuka?{page}But...	Z0006000.SPC	11B6,11E4,1202,1232,1262
 Z0006000_0022	message		千晶ちゃんから学校に連絡が入ったと{line}いう話を、さっき先生から聞いた。{page}{line}大祭の疲れからか、少し休みをとると{line}いう事らしい。{wait}	Our teacher had just told me that Chiaki-chan had called the school.{page}She was taking a little time off, it seemed, maybe because she was worn out from the Grand Festival.	Z0006000.SPC	13C9,13F7,1425,1453
 Z0006000_0023	message		大祭を邪魔した、沙也加・・・{page}{line}なぜ、大祭を邪魔する必要があったん{line}だ・・・{wait}	Sayaka, who had disrupted the Grand Festival...{page}Why had she needed to disrupt it...?	Z0006000.SPC	148D,14B7,14E5
-Z0006000_0024	message		僕は、嫌な予感を振り払おうとしたが、{line}無駄だった。{page}{line}声が聞きたい。{wait}	I tried to shake off my bad feeling, but it was no use.{page}I want to hear her voice.	Z0006000.SPC	1519,1549,1563
+Z0006000_0024	message		僕は、嫌な予感を振り払おうとしたが、{line}無駄だった。{page}{line}声が聞きたい。{wait}	I tried to shake off my bad feeling, but it was no use.{page}I want to hear Chiaki-chan's voice.	Z0006000.SPC	1519,1549,1563
 Z0006000_0025	message		千晶ちゃんの側にいきたい。{page}{line}やっぱり、僕は・・・千晶ちゃんの事{line}が・・・{wait}	I want to be by Chiaki-chan's side.{page}So what I feel for Chiaki-chan really is...	Z0006000.SPC	159D,15C5,15F3
 Z0006000_0026	message		千晶ちゃんから学校に連絡が入ったと{line}いう話を、さっき先生から聞いた。{page}{line}大祭の疲れからか、少し休みをとると{line}いう事らしい。{wait}	Our teacher had just told me that Chiaki-chan had called the school.{page}She was taking a little time off, it seemed, maybe because she was worn out from the Grand Festival.	Z0006000.SPC	1651,167F,16AD,16DB
 Z0006000_0027	message		千晶ちゃんに一体、何がおこっている{line}のだろうか・・・・！？{page}{line}僕は、嫌な予感を振り払おうとしたが、{line}無駄だった。{wait}	What on earth was happening to Chiaki-chan...!?{page}I tried to shake off my bad feeling, but it was no use.	Z0006000.SPC	1715,1743,1767,1797

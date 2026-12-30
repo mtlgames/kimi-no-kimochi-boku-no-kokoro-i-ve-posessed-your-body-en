@@ -8,7 +8,10 @@ can't see. Read-only: no edits, no git, no subagents. Return the report as your 
   long, until its last line, `## END - N entries`; state N.
 - `docs/synopsis.md` (plot, people, reveals), `docs/style-reference.md` (voices), `glossary.md` (rulings at the top).
 
-Files hold many branches: neighbouring lines can be alternatives, so a jump or a repeated setup is not by itself a break. An empty
+Files hold many branches: neighbouring lines can be alternatives, so a jump or a repeated setup is not by itself a break. Lines
+starting `~~` are labels read from the game's code, not script: FORK (only one of the named rows is seen next), BRANCH (the row
+does not follow the one above it, but the ones named), JOIN (paths meet: the row must fit after each of them), PICTURE (artwork
+with our English lettering comes up: it must fit every path below it). Rows without a label follow the row above. An empty
 speaker is the hero's narration; `(cont.)` speakers may be wrong.
 Ruling D14: the cast are minors, so lines that sexualised them are deliberately rewritten as non-sexual comedy. Never suggest
 restoring them; report any that were missed.

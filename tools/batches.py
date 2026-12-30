@@ -56,6 +56,7 @@ HONORIFICS = {"さん": "-san", "ちゃん": "-chan", "くん": "-kun", "クン"
 NEWLINE = "{line}"  # how the script writes a line break inside en, e.g. "[nl]"
 PADS = set()  # codes that draw a blank cell (e.g. "[F4]"): placed freely, and count as blanks in the leading-blank check
 WIDTH_UNIT = "chars"  # "bytes" when a limit is a byte budget (one-byte English in an SJIS/UTF-8 slot)
+SHORT = {"schedule": {"大祭": ["Festival"]}}  # box group: shorter spellings of a glossary term allowed only there
 LISTS = set()  # box groups whose line breaks separate records (place lists, "NAME LVn" rows): EN keeps JP's line count
 # script/*.csv and *.tsv: this game's header name for each field; a file without the id and jp columns
 # (a name map, a lookup table) is not script and is skipped.
@@ -333,7 +334,8 @@ def problems(entry, en, terms):
     pronoun = entry.get("box") in ("message", "diary") and not entry.get("speaker") and re.search(r"\b(she|her|hers|he|him|his)\b", en_terms)
     for jps, ens, avoid in terms:
         hit = any(has_term(jp_plain, j) for j in jps)
-        if hit and not any(" ".join(e.split()).lower() in en_terms for e in ens) and not (pronoun and jps[0] in people()):
+        allowed = ens + (SHORT.get(entry.get("box"), {}).get(jps[0], []) if jps else [])
+        if hit and not any(" ".join(e.split()).lower() in en_terms for e in allowed) and not (pronoun and jps[0] in people()):
             out.append(f"glossary: {jps[0]} -> {ens[0]}")
         # only where the JP names the term: "Gang" the English word is no misspelt Gangr (gloria-union-en)
         if not jps:  # a Phrasing rule from play: any case, phrases that start or end in punctuation too
@@ -601,13 +603,22 @@ def pairs(names, out, lang2=None):
 
 
 def chapters(synopsis, out):
-    """One file per chapter for the story pass, `>> id | speaker | JP` / EN in story order (story() maps them)."""
+    """One file per chapter for the story pass, `>> id | speaker | JP` / EN in story order (story() maps them), with
+    `~~` lines from branches.py where rows are alternatives or a picture with lettering comes up."""
+    import branches  # needs the unpacked disc; the other subcommands don't
     out.mkdir(parents=True, exist_ok=True)
     placed, written = set(), set()
     for n, (name, entries) in enumerate(story(synopsis), 1):
         slug = re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_") or "chapter"
         path = out / f"{n:02d}_{slug}.txt"
-        rows = [f">> {entry_key(e)} | {e.get('speaker', '') or e['box']} | {e['jp']}\n   {e.get('en', '')}\n" for e in entries if e.get("jp")]
+        by, notes = {}, {}
+        for e in entries:
+            by.setdefault(e["source"], []).append(e["_row"])
+        for source, script in by.items():
+            notes.update(branches.labels(source, script))
+        rows = ["".join(f"{note}\n" for note in notes.get(e["id"], ()))
+                + f">> {entry_key(e)} | {e.get('speaker', '') or e['box']} | {e['jp']}\n   {e.get('en', '')}\n"
+                for e in entries if e.get("jp")]
         path.write_text("".join(rows) + f"## END - {len(rows)} entries\n", encoding="utf-8", newline="\n")
         placed |= {entry_key(e) for e in entries}
         written.add(path.name)

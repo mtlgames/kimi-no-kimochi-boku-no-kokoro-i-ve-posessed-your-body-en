@@ -13,7 +13,8 @@ image was decoded and visually inspected.
 the redraws). The build does not import them yet: phase 7 calls `gfx.redrawn()` + `gfx.replace()`, and
 `patches.sprites()` for the menu labels that moved on their sheet (`gfx/cells.txt`).
 Illegible in the original, so the English is our own: the `EF026`/`DIC_0005` headline, the `EF025`/`DIC_0147` small
-print and the `EF063` love letter (built from the lines the hero reads in KK007004).
+print and the `EF063` love letter. That letter and the `EF036` diary are on screen before the script picks a branch, so
+their English fits every branch and names nobody; the branch's own rows say the rest.
 
 Per decision **D3** (English credits) and **D5** (translate all UI/titles/menus/banners/cards; keep JP title logo only
 where no official English logo exists):
@@ -73,20 +74,57 @@ where no official English logo exists):
 | `BGT.NFP` / `HAMIDASI.TIM`, `KAZUSA.TIM` | 2 × 320×240 | Secret/omake comic inserts referenced in `SCR` (`物語は続くと言うのか…`, `我が野望、突き進むのみ！ 上総介信長`) | done |
 | `BGT.NFP` / `AHHHHH.TIM` | 320×240 | Omake sketch (`あ～っ！何でこの俺様を…`) referenced in `SYS` | done |
 
+### 4. Signs, props and dictionary pictures (65 TIMs)
+
+Added after the phase-6 review: lettering inside the scenery, first left out as "minor signage". D5 keeps only the logo.
+`gfx/signs.tsv`; pictures that show the same art take the English over from one another (`view`, `gfx/sources.tsv`).
+
+| Archive / File | Size / bpp | Japanese text / contents | Status |
+|---|---|---|---|
+| `BGT.NFP` / `BG0503.TIM` | 320×240 | Hospital counters `受付`, `会計`, `お薬窓口`; health notice | done |
+| `BGT.NFP` / `BG0800.TIM`, `BG0801.TIM` | 2 × 320×240 | Hospital front `城島総合病院` (day, evening) | done |
+| `BGT.NFP` / `BG1200.TIM`, `BG1201.TIM`, `BG1202.TIM` | 3 × 320×240 | Bathhouse curtain `ゆ` (day, evening, night) | done |
+| `BGT.NFP` / `BG1403.TIM`, `Y_06.TIM` | 2 × 320×240 | Bathhouse door `女` | done |
+| `BGT.NFP` / `BG1903A.TIM`, `BG1903B.TIM` | 2 × 320×240 | Shrine name slips `八百久`, `紅蓮` and cut-off ones | done |
+| `BGT.NFP` / `BG2600.TIM`, `BG2601.TIM`, `BG2602.TIM` | 3 × 320×240 | Shop signs `サンテ`, `麻雀` and unreadable neighbours | done |
+| `BGT.NFP` / `BG3203.TIM` | 320×240 | Bookshop `新書・文庫`, `新刊 文庫本フェア` | done |
+| `BGT.NFP` / `BG4003.TIM` | 320×240 | Hobby shop `レーア`, its posters and window cards | done |
+| `BGT.NFP` / `BG6700.TIM`, `BG6701.TIM` | 2 × 320×240 | Sweet shop `元祖` | done |
+| `BGT.NFP` / `BG7103.TIM` | 320×240 | Gravestones `先祖代々之墓` | done |
+| `BGT.NFP` / `BG7300.TIM` | 320×240 | Haunted house `屋敷` | done |
+| `BGT.NFP` / `BG7503.TIM` | 320×240 | `更衣室` | done |
+| `BGT.NFP` / `BG7800A.TIM` | 320×240 | Train `指定席` | done |
+| `BGT.NFP` / `BG8501.TIM`, `E_07.TIM` | 2 × 320×240 | Airport board `南ウイング到着` | done |
+| `BGT.NFP` / `BGA803.TIM`, `T_19.TIM`, `T_19B.TIM`, `T_19C.TIM` | 4 × 320×240 | Comi-T hall: banners, card, book covers | done |
+| `BGT.NFP` / `BGD003.TIM`, `Y_19.TIM` | 2 × 320×240 | Arena banners `闘魂`, `ガンバレ！` | done |
+| `BGT.NFP` / `BGD600.TIM` | 320×240 | `たばこ` | done |
+| `BGT.NFP` / `T_02A.TIM`, `T_02B.TIM`, `A_05A.TIM`, `A_05B.TIM` | 4 × 320×240 | Street signs `中西屋`, `ミラ` | done |
+| `BGT.NFP` / `E_06.TIM` | 320×240 | Child's sign `あまぐり たべたい` | done |
+| `BGT.NFP` / `E_09A.TIM`, `E_09B.TIM` | 2 × 320×240 | Cinema lamps `非常口`, `出口` | done |
+| `BGT.NFP` / `C_24.TIM`, `NAME_G.TIM` | 2 × 320×240 | Photo book `早瀬由美 写真集 ～夏の想い～` | done |
+| `BGT.NFP` / `T_04.TIM` | 320×240 | Magazine: `アイテム１０`, `正義 響史郎` | done |
+| `BGT.NFP` / `T_17A.TIM`, `T_17B.TIM` | 2 × 320×240 | Infirmary log `保健室日誌`; comic sound effects `ドカ`, `ビカッ` | done |
+| `BGT.NFP` / `EF030.TIM` | 320×240 | English notebook: Japanese glosses | done |
+| `BGT.NFP` / `EF060A.TIM`, `EF060B.TIM` | 2 × 320×240 | Phone keys `転送`, `ファックス`, `メモリー`, `留守`, `保留` | done |
+| `BGT.NFP` / `EF061.TIM` | 320×240 | Charm `天霧神社` | done |
+| `SYS.NFP` / `DIC_0105.TIM`, `DIC_0116.TIM`, `DIC_0118.TIM`, `DIC_0133.TIM`, `DIC_0134.TIM`, `DIC_0136.TIM`, `DIC_0143.TIM`, `DIC_0165.TIM` | 8 × 240×160 8bpp | Dictionary cuts of the pictures above | done |
+| `SYS.NFP` / `DIC_0036.TIM`, `DIC_0037.TIM` | 2 × 240×160 8bpp | Charts of the ten stems and twelve branches | done |
+| `SYS.NFP` / `DIC_0049.TIM`, `DIC_0050.TIM`, `DIC_0053.TIM`, `DIC_0063.TIM`, `DIC_0064.TIM`, `DIC_0065.TIM`, `DIC_0070.TIM`, `DIC_0071.TIM` | 8 × 240×160 8bpp | `小さな巨人 ミクロマン` logos, `スパイマジシャンシリーズ`, `ミクロマンコマンド` | done |
+| `SYS.NFP` / `DIC_0168.TIM` | 240×160 8bpp | Wrapper `鳥越神社 大祓形代` | done |
+
 ## Kept Japanese or unused (verified, out of redraw scope)
 
 - **Official Japanese title logo (D5 — no official English logo exists; already contains English subtitle *"I've possessed your body!"*):**
   - 13 title-screen variants in `BGT.NFP`: `BG1600AZ`, `BG6200Z`, `BG6201Z`, `BG6202Z`, `BG6300AZ`, `BG6300BZ`,
     `BG6301AZ`, `BG6301BZ`, `BGD203Z`, `BGD303Z`, `BGD403Z`, `BGD500Z`, `BGE300AZ`.
   - `SYS.NFP/DIC_0000.TIM`, `SYS.NFP/SOUND.PAK/A07_01.TIM` (faint logo watermark), `BGT.NFP/TAITL3.TIM` (`Side story...` + small logo).
-- **Educational kanji & Takara Microman toy brand photos in `DIC_*.TIM`:**
-  - `DIC_0036.TIM` (Ten Heavenly Stems kanji chart), `DIC_0037.TIM` (Twelve Earthly Branches kanji chart) — literally
-    illustrate the kanji explained by their dictionary entries.
-  - `DIC_0049`, `0050`, `0053`, `0063`, `0064`, `0065`, `0070`, `0071` — official Takara *Microman* toy product
-    photography/logos.
-  - `DIC_0168.TIM` — photo of Shinto paper talismans.
-- **Minor background scenery signage:** bathhouse curtain (`ゆ`), infirmary door sign (`保健室`), distant shop/gym
-  banners in `BG*`, tiny illegible manga speech bubbles in `T_17A`/`T_17B`.
+- **Illegible in the original (every image looked at, 2x to 6x zoom, plus an OCR pass):** marks that never form
+  characters, so there is nothing to translate and nothing a player could read as Japanese text. Everything that forms a
+  readable character is in section 4 instead.
+  - `BGT.NFP`: menu boards `BGA300`, `A_03`; cinema posters `BG3400` to `BG3402`; posters `BGE400`, `BGE401`; magazines
+    `BG1800`, `BG1801` and the left page of `T_04`; labels `BG4703`, `BG4800` to `BG4802`; signs about 5 px high
+    `BG2903`; brush marks on the grave tablets of `BG7103`; the purple banner of `BGA803`; speech bubbles of `T_17B`.
+  - `SYS.NFP`: `DIC_0028`, `DIC_0030`, `DIC_0045`, `DIC_0108`, `DIC_0112`, `DIC_0131`, `DIC_0144`.
 - **Unreferenced/unused dev files (0 refs in EXE/SCR/SYS):** `BGT.NFP/TAITL2.TIM`, `OP_TEST.TIM`, `TIME0000.TIM`,
   `OMAKE.TIM`; dev placeholder cards `SYS.NFP/MVB210.TIM`, `MVB211.TIM` (referenced in table? verify in Phase 2).
 

@@ -18,9 +18,18 @@ gfx/<group>.tsv columns:
             dark90+2 inpaint the pixels darker than 90, grown by 2 px; also light200+2, red60+2, blue60+2 (redder or
                      bluer than the other channels by that much)
             closeN   remove dark strokes up to N px wide (morphological closing: keeps soft shading)
+            rowsN+G  the same for a face shaded from top to bottom: each row's own middle colour
+            flatN+G  a sign's plain face: fit a smooth colour gradient to the rect and put it wherever the picture is
+                     more than N levels away from it, grown by G px (RGB images; the face must fill over half the rect)
+            view     take over what the English version of another picture changed in this rect: thumbnails and other
+                     cuts of the same art (gfx/sources.tsv has the picture and its place). Whatever stands in front
+                     of it here stays; viewN = how far the two originals may differ (default 60)
+            keep     put the original back after the texts are drawn (something in front of the sign)
             art      ending cards: put the artwork under the caption back (gfx/sources.tsv); one rect per line of
                      the caption, all in one cell; artN counts strokes darker than N (default 24; 256 = all)
-  box     x,y,w,h[,l|c|r[,t|m|b]] where the text goes (default c,m)
+          A rect may also be a polygon, `x1,y1,x2,y2,x3,y3,..`: only the pixels inside it change.
+  box     x,y,w,h[,l|c|r[,t|m|b]] where the text goes (default c,m), or the four corners of a sign seen at an angle,
+          `x1,y1,x2,y2,x3,y3,x4,y4[,l|c|r[,t|m|b]]` from the text's top left clockwise
   style   a key of gfx/styles.json; `name:SIZE` overrides its size, `name^ANGLE` turns the text (degrees, positive =
           counter-clockwise; at 90 and -90 the box is the turned box, else the text must fit before it is turned)
   text    English; `|` breaks a line; empty = only erase
@@ -97,6 +106,10 @@ class Source:
 
     @functools.cached_property
     def archives(self):
+        return {}
+
+    @functools.cached_property
+    def english(self):
         return {}
 
     def archive(self, name):
@@ -221,8 +234,33 @@ def text_mask(row, st, size, box):
 
 
 def parse_box(text):
+    """([x, y, w, h, halign, valign], None) or, for four corners, (their bounding box.., the 4x2 corners)."""
     parts = text.split(",")
-    return [int(v) for v in parts[:4]] + [(parts[4:] + ["c"])[0] or "c", (parts[5:] + ["m"])[0]]
+    n = 8 if len(parts) >= 8 else 4
+    nums = [int(v) for v in parts[:n]]
+    align = [(parts[n:] + ["c"])[0] or "c", (parts[n + 1:] + ["m"])[0]]
+    if n == 4:
+        return nums + align, None
+    quad = np.array(nums).reshape(4, 2)
+    (x0, y0), (x1, y1) = quad.min(0), quad.max(0)
+    return [int(x0), int(y0), int(x1 - x0) + 1, int(y1 - y0) + 1, *align], quad
+
+
+def quad_mask(row, st, size, box, quad):
+    """Coverage of the bounding box of `quad` for a text laid out flat and then seen as that sign."""
+    side = np.linalg.norm(quad - np.roll(quad, -1, 0), axis=1)
+    w, h = round((side[0] + side[2]) / 2), round((side[1] + side[3]) / 2)
+    big = {**st, "lead": SS * st.get("lead", round(size * 1.1)), "rings": list(st.get("rings", ())) * SS,
+           "embolden": SS * st.get("embolden", 0)}
+    if "glow" in st:
+        big["glow"] = [st["glow"][0], st["glow"][1] * SS]
+    flat = text_mask(row, big, size * SS, [0, 0, w * SS, h * SS, *box[4:]])
+    if isinstance(flat, str):
+        return f"{flat} (pixels / {SS})"
+    corners = np.float32([[0, 0], [w, 0], [w, h], [0, h]]) * SS
+    m = cv2.getPerspectiveTransform(corners, np.float32(quad - np.array(box[:2])) * SS)
+    big = cv2.warpPerspective(flat, m, (box[2] * SS, box[3] * SS), flags=cv2.INTER_LINEAR)
+    return cv2.resize(big, (box[2], box[3]), interpolation=cv2.INTER_AREA).clip(0, 1)
 
 
 KERNEL = np.array([[0, 1, 0], [1, 1, 1], [0, 1, 0]], np.uint8)
@@ -358,6 +396,63 @@ def restore_art(rgb, image, source, lines):
     return (target * (1 - soft) + art * soft).round().clip(0, 255).astype(np.uint8)
 
 
+def flat_face(rgb, inside, level, grow):
+    """The face of a sign without its lettering: a colour gradient fitted to `inside`, its outliers left out."""
+    yy, xx = np.nonzero(inside)
+    x, y = (xx - xx.mean()) / 50, (yy - yy.mean()) / 50
+    terms = np.stack([np.ones_like(x), x, y], 1)
+    colours = rgb[yy, xx].astype(np.float64)
+    off = np.abs(colours - np.median(colours, 0)).max(1)
+    for _ in range(12):
+        good = off <= max(np.quantile(off, .5), 4)
+        fit = terms @ np.linalg.lstsq(terms[good], colours[good], rcond=None)[0]
+        off = np.abs(colours - fit).max(1)
+    mask = np.zeros(inside.shape, np.uint8)
+    mask[yy, xx] = off > level
+    mask = cv2.dilate(mask, FULL, iterations=grow)[yy, xx] > 0
+    rgb[yy[mask], xx[mask]] = fit[mask].round().clip(0, 255)
+
+
+def row_face(rgb, inside, level, grow):
+    """The same for a face shaded from top to bottom: each row's own middle colour, smoothed over its neighbours."""
+    ys = np.flatnonzero(inside.any(1))
+    fit = np.array([np.median(rgb[y][inside[y] > 0], 0) for y in ys])
+    fit = np.array([np.median(fit[max(i - 4, 0):i + 5], 0) for i in range(len(ys))])
+    whole = np.zeros(rgb.shape, np.float64)
+    whole[ys] = fit[:, None]
+    mask = ((np.abs(rgb - whole).max(2) > level) & (inside > 0)).astype(np.uint8)
+    mask = (cv2.dilate(mask, FULL, iterations=grow) > 0) & (inside > 0)
+    rgb[mask] = whole[mask].round().clip(0, 255)
+
+
+def view(rgb, image, source, area, limit):
+    """Carry the changes of another picture's English version over to this cut of the same art."""
+    for name, matrix in art_sources()[image]:
+        size = (rgb.shape[1], rgb.shape[0])
+        flags = cv2.INTER_AREA if matrix[0, 0] == 1 else cv2.INTER_CUBIC
+
+        def cut(a):
+            a = a.astype(np.float32)
+            if matrix[0, 0] < 1:
+                a = cv2.GaussianBlur(a, (0, 0), .4 / matrix[0, 0])
+            return cv2.warpAffine(a, matrix, size, flags=flags)
+
+        old, new = cut(source.tim(name).rgb()), cut(english(name, source))
+        changed = cv2.dilate((np.abs(new - old).max(2) > 6).astype(np.uint8), FULL)
+        off = cv2.blur(np.abs(old - rgb).max(2), (3, 3))
+        use = np.zeros(changed.shape, bool)
+        use[area] = (changed[area] > 0) & (off[area] < limit)
+        rgb[use] = new[use].round().clip(0, 255)
+
+
+def english(image, source):
+    """The redrawn picture `image`, in RGB."""
+    if image not in source.english:
+        todo = [row for group in groups() for row in rows(group) if row["image"] == image]
+        source.english[image] = tim.Tim(redraw(image, todo, source, [])).rgb()
+    return source.english[image]
+
+
 def nearest(palette, colours):
     """Palette index closest to each colour, skipping transparent black."""
     pal = tim.to_rgb(palette).astype(np.int32)
@@ -370,10 +465,27 @@ def erase(state, spec, image, source):
     art = []
     for part in filter(None, spec.split(";")):
         mode, rect = part.split("@")
-        x, y, w, h = (int(v) for v in rect.split(","))
+        nums = [int(v) for v in rect.split(",")]
         px = state["px"]
+        inside = np.zeros(px.shape[:2], np.uint8)
+        if len(nums) == 4:
+            x, y, w, h = nums
+            inside[y:y + h, x:x + w] = 1
+        else:
+            corners = np.array(nums, np.int32).reshape(-1, 2)
+            x, y, w, h = cv2.boundingRect(corners)
+            cv2.fillPoly(inside, [corners], 1)
         area = np.s_[y:y + h, x:x + w]
-        if re.fullmatch(r"\d+", mode):
+        whole = px.copy()
+        if mode == "keep":
+            state["keep"] |= inside
+        elif re.fullmatch(r"flat\d+\+\d", mode):
+            flat_face(px, inside, *(int(v) for v in mode[4:].split("+")))
+        elif re.fullmatch(r"rows\d+\+\d", mode):
+            row_face(px, inside, *(int(v) for v in mode[4:].split("+")))
+        elif mode.startswith("view"):
+            view(px, image, source, area, int(mode[4:] or 60))
+        elif re.fullmatch(r"\d+", mode):
             px[area] = int(mode)
         elif mode[0] == "k":
             keep, paper = mode[1:].split(">")
@@ -410,6 +522,8 @@ def erase(state, spec, image, source):
             art.append(((x, y, w, h), int(mode[3:] or 24)))
         else:
             raise ValueError(f"unknown erase mode {mode!r}")
+        if len(nums) != 4:
+            px[inside == 0] = whole[inside == 0]
     if art:
         state["px"][:] = restore_art(state["px"].copy(), image, source, art)
 
@@ -421,20 +535,23 @@ def redraw(image, todo, source, problems):
     colour = t.depth != 4 and not any(isinstance(s["fill"], int) for s, _ in text_styles)
     state = {"rgb": colour, "px": t.rgb().copy() if colour else t.pixels}
     before = state["px"].copy()
+    state["keep"] = np.zeros(before.shape[:2], np.uint8)
     for row in todo:
         erase(state, row["erase"], image, source)
     for row in todo:
         if not row["text"]:
             continue
         st, size = resolve(row["style"])
-        box = parse_box(row["box"])
+        box, quad = parse_box(row["box"])
         x, y, w, h = box[:4]
         inside = min(x, y) >= 0 and y + h <= before.shape[0] and x + w <= before.shape[1]
-        cover = text_mask(row, st, size, box) if inside else "the box leaves the image"
+        cover = "the box leaves the image" if not inside else text_mask(row, st, size, box) if quad is None \
+            else quad_mask(row, st, size, box, quad)
         if isinstance(cover, str):
             problems.append(f"{row['group']}.tsv:{row['line']} {image}: {cover}")
             continue
         (draw_rgb if colour else draw_indexed)(state["px"], cover, st, box)
+    state["px"][state["keep"] > 0] = before[state["keep"] > 0]
     if colour:
         changed = (state["px"] != before).any(-1)
         new = state["px"][changed]

@@ -13,3 +13,9 @@
 - graphics.md: replaced labels are often wider than the Japanese; the menu sprite tables in the executable (u, v, w, h, offset) can move them, so list the needed records while drawing, not at insertion.
 - graphics.md: pictures can contradict the text translation (a "motorcycle" that is a car on its magazine page). Check every picture against the lines that mention it.
 - translation.md: several codex reviews at once can crash with "memory allocation failed" on 16 GB; rerun that report alone, the report file stays empty.
+- graphics.md §Survey: include lettering inside backgrounds, event pictures and dictionary thumbnails. "Minor scenery signage" was waived by the agent and a reviewer failed the phase on it. OCR at 3x finds most, eyes find the rest.
+- graphics.md: signs are flat faces in perspective: fit a colour gradient to the face and replace what differs, then lay the English out flat and warp it to the sign's four corners. Better than inpainting at 5 to 20 px. Shaded curved metal: morphological closing.
+- graphics.md: the same art appears in several pictures (day and night, thumbnail, close-up with a character in front). Fit the matrix once and carry the finished English over where the two originals agree, so occluders stay.
+- translation.md §Story pass: label alternatives in the chapter export from the bytecode (fork, join, picture shown). Without labels the reviewer reads two branches as one scene. Attribute a picture by the flow, not by file order: scripts load it in one test of a flag and show it in another.
+- translation.md §Story pass: `qa_gate.py` accepts a verdict given before the text was edited. Store the reviewed file's sha1 in the verdict and compare it with a chapter made fresh from the script.
+- translation.md §Story pass: run `qa_gate.py init` after making the chapters and before the reviews. Run after them, it stamps the changed chapters newer than their verdicts and the check says NO VERDICT for all of them.

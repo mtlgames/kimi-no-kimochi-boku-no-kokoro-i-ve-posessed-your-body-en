@@ -30,15 +30,20 @@ Updated at the end of every session. Keep it to what the next session needs; his
   Both boxes.py checks reported zero problems. 31/31 cold-boot scenes, 3/3 saves, extra routes including
   quiz and scrolling diary, BIOS card title, ASCII and seven-row stress probes passed. 15 tests green.
   See [markers](re/markers.md) and [widths](boxes.tsv). Current build is a marker disc. Plain build is identity.
-- **Phase 6 done:** `python -X utf8 tools/phase6.py` passed (lint, story-pass verdicts, graphics).
-  - Text: all 12,633 rows of `script/scenario.tsv` and `script/system.tsv` are English. Every batch (b001-b087) and all
-    37 story chapters were reviewed independently by codex. All Critical and Important story findings are applied (`DIC_0203` shortened to fit)
-    and nearly all Minor ones; skipped were a few that broke a box width or glossary rule. The 18 chapters marked
-    `fixed` were not reviewed a second time. `tools/review.py` runs the reviews,
-    `tools/findings.py` turns a report into a fix file, `tools/batches.py fix` checks and applies it.
-  - Graphics: all 108 surveyed images have an English version, specified in `gfx/*.tsv` + `gfx/styles.json` and drawn by
-    `tools/gfx.py` (previews in `work/gfx/out/`). Ending cards get their artwork back from the game's own backgrounds and
-    sprites (`gfx/sources.tsv`). Checked only as preview images so far, not in the game.
+- **Phase 6 done:** `python -X utf8 tools/phase6.py` passed (lint, story-pass verdicts, graphics). Its first review failed;
+  all its findings are fixed.
+  - Text: all 12,633 rows of `script/scenario.tsv` and `script/system.tsv` are English. codex reviewed every batch
+    (b001-b087) and all 37 story chapters, and reviewed each chapter again after every edit until it said `ok` on the
+    present text. The verdict holds the hash of the reviewed chapter; `tools/phase6.py` makes the chapters afresh and
+    compares (D18). **Any later edit to a script row makes its chapter stale:** `python -X utf8 tools/batches.py chapters`,
+    then `python -X utf8 tools/review.py --story` (updates the manifest and reviews only the stale ones). Ten verdicts carry
+    the note "filed again": the manifest was updated after those reviews, and the hashes prove the text is the same.
+  - The chapter export labels alternatives and pictures from the bytecode (`tools/branches.py`).
+  - Open Minor findings: `docs/polish.md`, for phase 7.
+  - Graphics: all 173 surveyed images have an English version, specified in `gfx/*.tsv` + `gfx/styles.json` and drawn by
+    `tools/gfx.py` (previews in `work/gfx/out/`). 65 of them are signs, props and dictionary pictures added after the
+    review (`gfx/signs.tsv`, D15). Ending cards get their artwork back from the game's own backgrounds and sprites
+    (`gfx/sources.tsv`). Checked only as preview images so far, not in the game.
 - **Next:** phase 7, put it all in the build. The plain build is still the Japanese identity build.
   1. `tools/english.py` inserts dialogue so far; extend it to system rows (dictionary with `patches.DICTIONARY`, profiles,
      diary, schedule with `patches.SCHEDULE`, not tested yet, EXE messages, sound test).
@@ -52,7 +57,8 @@ Updated at the end of every session. Keep it to what the next session needs; his
   5. Name entry (family name first in Japanese), and the secret staff keys: `SECRET` in `tools/insert.py` must match what
      the English S_URA rows tell the player to type.
   6. `DIC_0000` has a blank first row in the original.
-  7. Make the English build the default, keep the identity build as a test, then `romdiff`, fit and one-command check.
+  7. Go through `docs/polish.md`, then re-review the chapters it touched.
+  8. Make the English build the default, keep the identity build as a test, then `romdiff`, fit and one-command check.
 - **Open bugs:** none.
 - **Not checked:** keyboard input in the emulator's own window (needs a person at the machine).
 - **Waiting on the user:** nothing blocking. Worth a look when convenient:
@@ -62,6 +68,7 @@ Updated at the end of every session. Keep it to what the next session needs; his
     in the credits, and the place label for 霊安室 ("Mortuary").
   - Parts of three pictures are illegible in the original, so their English is ours: the newspaper headline (`EF026`), the
     brochure small print (`EF025`) and the love letter (`EF063`).
+  - Signs in the scenery are redrawn too (D15, D16); lettering that never formed a character is left as it was.
   - `VOICE/OP.STR` is a 141.8 s vocal Japanese opening song (*Melody*)
     with Japanese lyrics baked into the video frames and no spoken dialogue; re-encoding it would carry ~49 MB of original
     footage in the patch (above `patchaudit.py`'s 16 MB limit). Default plan unless told otherwise: leave `OP.STR`

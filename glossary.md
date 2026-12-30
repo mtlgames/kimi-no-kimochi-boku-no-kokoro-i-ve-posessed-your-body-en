@@ -88,7 +88,7 @@ Titles of the in-game dictionary entries (the highlighted words in dialogue) are
 |---|---|---|---|---|
 | 憑依 | possess / possession / possessed / possessing | — | The hero's power | |
 | 御神刀 / ご神刀 | Sacred Blade | — | | |
-| 大祭 | Grand Festival / Festival | — | shrine festival on the 19th; the full name except in the schedule label | |
+| 大祭 | Grand Festival | — | shrine festival on the 19th; the 20-character schedule label alone may say "Festival" (`SHORT` in `tools/batches.py`) | |
 | お神酒 | sacred sake | — | | |
 | 式神 | shikigami | — | | |
 | 依代 | yorishiro | — | the vessel an evil spirit is sealed in | |

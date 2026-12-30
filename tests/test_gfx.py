@@ -4,6 +4,8 @@ import sys
 import unittest
 from pathlib import Path
 
+import numpy as np
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
@@ -13,6 +15,26 @@ import patches  # noqa: E402
 import tim  # noqa: E402
 
 TREE = ROOT / "work" / "disc" / "tree"
+
+
+class SignFaces(unittest.TestCase):
+    """The erase modes for signs: the lettering goes, the shading stays, nothing outside the outline changes."""
+
+    def sign(self, across):
+        y, x = np.mgrid[:30, :60]
+        face = np.stack([120 + (x if across else 3 * y)] * 3, 2).astype(np.uint8)
+        painted = face.copy()
+        painted[10:20:3, 15:45] = 20
+        inside = np.zeros(face.shape[:2], np.uint8)
+        inside[4:26, 5:55] = 1
+        return face, painted, inside
+
+    def test_flat_and_rows(self):
+        for across, erase in ((True, gfx.flat_face), (False, gfx.row_face)):
+            face, painted, inside = self.sign(across)
+            erase(painted, inside, 25, 1)
+            self.assertLessEqual(np.abs(painted.astype(int) - face).max(), 12, erase.__name__)
+            self.assertTrue((painted[inside == 0] == face[inside == 0]).all())
 
 
 @unittest.skipUnless(TREE.exists(), "run tools/unpack.py first")
