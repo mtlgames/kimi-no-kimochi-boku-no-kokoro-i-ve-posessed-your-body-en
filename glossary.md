@@ -58,7 +58,7 @@ Titles of the in-game dictionary entries (the highlighted words in dialogue) are
 | 直人 | Naoto | — | male (voiced) | |
 | 葉月 | Hazuki | — | Ghost girl | |
 | まさよ | Masayo | — | Aya's housekeeper, female | |
-| 響史郎 / 響 史郎 | Shiro Hibiki | — | Tokusatsu hero (voiced) | |
+| 響史郎 / 響 史郎 | Shiro Hibiki / Absolute Justice | — | Tokusatsu hero (voiced); the show's title alone only in the two choices of T0003000 | |
 | ダーリン | Darling | — | What Yuuka calls the hero | |
 | 早瀬由美 | Yumi Hayase | — | Photo-book idol | |
 | すけこ魔神 | Demon Lord Skirt-Chaser | — | Keigo's title | |
@@ -146,6 +146,13 @@ Titles of the in-game dictionary entries (the highlighted words in dialogue) are
 | 四尺玉 | four-foot shell | — | the giant firework | |
 | 仕込み杖 | sword cane | — | | |
 | 東京トレジャーアイランド | Tokyo Treasure Island | — | | |
+| 君僕外伝 | KimiBoku: The Side Story | — | | |
+| Ｔ市広報局 | T City Public Relations Office | — | | |
+| 路地裏戦士 | Back-Alley Warriors | — | arcade game | |
+| アスリート通信 | Athlete News | — | magazine; Ａ通 is "A-News" | |
+| タウン・ランカー | Town Ranker | — | | |
+| 裕子大明神 | Great Goddess Yuko | — | | |
+| 思い出モード | Memories mode | — | | |
 | 美奈ちゃん | Mina-chan | — | classmate | |
 
 ## Decisions from earlier batches
