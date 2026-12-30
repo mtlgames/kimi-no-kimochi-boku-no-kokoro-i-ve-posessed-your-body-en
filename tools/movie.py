@@ -2,8 +2,9 @@
 
     python -X utf8 tools/movie.py --check       every movie surveyed in docs/re/graphics.md has its lines here, in order,
                                                 inside the movie, on screen long enough to read, and each fits its box
-    python -X utf8 tools/movie.py               the same, and previews: work/gfx/movie/<movie>.png shows the first,
-                                                middle and last frame of each line, before and after (needs ffmpeg)
+    python -X utf8 tools/movie.py               the same, and previews: work/gfx/movie/<movie>.png shows, per line, the
+                                                frame before it, its first, middle and last frame and the frame after,
+                                                before and after (needs ffmpeg)
 
 gfx/movies.tsv columns:
   movie        path on the disc; empty = the movie of the row above
@@ -127,9 +128,13 @@ def preview(todo):
         film, sheet = decode(TREE / movie), []
         for row in (r for r in todo if r["movie"] == movie):
             strip = []
-            for n in (row["first"], (row["first"] + row["last"]) // 2, row["last"]):
+            first, last = row["first"], row["last"]
+            for n in (first - 1, first, (first + last) // 2, last, last + 1):
                 now = film[n].copy()
-                draw(now, row)
+                if first <= n <= last:  # the outer two stay as filmed: no Japanese may be left on them
+                    draw(now, row)
+                elif any(r["first"] <= n <= r["last"] for r in todo if r["movie"] == movie):
+                    draw(now, next(r for r in todo if r["movie"] == movie and r["first"] <= n <= r["last"]))
                 strip.append(np.concatenate([film[n][140:], now[140:]]))
             sheet.append(np.concatenate(strip, 1))
         path = OUT / f"{Path(movie).stem}.png"
