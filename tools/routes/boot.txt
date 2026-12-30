@@ -1,0 +1,6 @@
+# Cold boot to the name entry: loading, title, then circle twice.
+1500 -
+6 circle
+200 -
+6 circle
+500 -
