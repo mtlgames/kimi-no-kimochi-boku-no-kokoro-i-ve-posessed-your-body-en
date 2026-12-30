@@ -7,8 +7,6 @@ Extracts the requested message blocks from work/disc/tree/SCR.NFP (stripping @V 
 runs never stall on XA audio), writes list.tsv, invokes emu.py --debugger with string_viewer.lua,
 and optionally builds a contact sheet of the captured pages."""
 import argparse
-import re
-import struct
 import subprocess
 import sys
 from pathlib import Path
@@ -16,21 +14,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 import nfp  # noqa: E402
+import spc  # noqa: E402
 from skill import SKILL  # noqa: E402
-
-VOICE_RE = re.compile(rb"@[Vv][^_]{1}_[A-Za-z0-9_]{8}")
-
-OP_SZ = {
-    0x11: 4, 0x12: 5, 0x13: 4, 0x14: 0,
-    0x20: 2, 0x21: 5, 0x22: 5, 0x28: 1, 0x29: 4, 0x2A: 1,
-    0x30: 2, 0x31: 5, 0x32: 2, 0x33: 5, 0x34: 2, 0x35: 5, 0x36: 2, 0x37: 5, 0x38: 2, 0x39: 5,
-    0x3A: 1, 0x3B: 1, 0x3C: 1,
-    0x40: 2, 0x41: 5, 0x42: 2, 0x43: 5, 0x44: 2, 0x45: 5, 0x46: 1,
-    0x50: 2, 0x51: 5, 0x52: 2, 0x53: 5, 0x54: 1,
-    0x58: 1, 0x59: 1, 0x5A: 1, 0x5B: 1, 0x5C: 1, 0x5D: 1,
-    0x60: 5, 0x61: 1, 0x62: 0, 0x63: 0, 0x64: 0,
-    0x70: 3, 0x71: 3, 0x72: 2, 0x73: 2, 0x78: 2, 0x79: 1, 0x80: 4, 0x8F: 0,
-}
 
 
 def extract_spc_messages(spc_name: str, scr_path: Path) -> list[tuple[str, bytes]]:
@@ -43,74 +28,9 @@ def extract_spc_messages(spc_name: str, scr_path: Path) -> list[tuple[str, bytes
         raise KeyError(f"{spc_name} not found in {scr_path}")
     st, sz = scr_map[spc_name]
     raw = scr_data[st * 2048 : (st + sz) * 2048]
-    total = struct.unpack_from("<I", raw, 4)[0]
-    pos = 8
-    code = b""
-    funcs = {}
-    while pos < total + 4:
-        tag = raw[pos : pos + 4].decode("ascii")
-        if tag == "TERM":
-            break
-        clen = struct.unpack_from("<I", raw, pos + 4)[0]
-        if tag == "CODE":
-            code = raw[pos + 14 : pos + 8 + clen]
-            pos += 8 + clen
-        else:
-            p = pos + 8
-            while raw[p]:
-                e = raw.find(b"\x00", p)
-                nm = raw[p:e].decode("ascii")
-                p = e + 1
-                while True:
-                    o = struct.unpack_from("<I", raw, p)[0]
-                    p += 4
-                    if o == 0:
-                        break
-                    if tag == "FUNC":
-                        funcs[o] = nm
-            pos = p + 1
-
-    # Walk code collecting inline strings and message call groups
-    pc = 0
-    strs = {}
-    pending_args = []
-    messages = []
     base = spc_name[:-4]
-    while pc < len(code):
-        op = code[pc]
-        pc += 1
-        if op == 0x10:
-            slen = struct.unpack_from("<H", code, pc)[0]
-            pc += 2
-            strs[pc] = code[pc : pc + slen].rstrip(b"\x00")
-            pc += slen
-        elif op == 0x15:
-            cnt = code[pc + 1]
-            pc += 2 + cnt * 8
-        elif op == 0x22:
-            off = struct.unpack_from("<I", code, pc + 1)[0]
-            if off in strs:
-                pending_args.append(strs[off])
-            pc += 5
-        elif op == 0x80:
-            fn = funcs.get(pc, "")
-            if fn == "message" and pending_args:
-                # Filter out standalone @V voice tags; join lines with \n (0x0A)
-                lines = []
-                for s in pending_args:
-                    s2 = VOICE_RE.sub(b"", s)
-                    if s2:
-                        lines.append(s2)
-                if lines:
-                    msg_id = f"{base}_{len(messages):04d}"
-                    messages.append((msg_id, b"\x0a".join(lines)))
-            pending_args = []
-            pc += 4
-        elif op == 0x8F:
-            break
-        else:
-            pc += OP_SZ[op]
-    return messages
+    return [(f"{base}_{call.viewer_id:04d}", call.preview())
+            for call in spc.calls(raw) if call.viewer_id is not None]
 
 
 def default_disc() -> Path:

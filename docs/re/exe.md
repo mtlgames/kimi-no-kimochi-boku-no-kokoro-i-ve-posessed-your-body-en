@@ -48,7 +48,8 @@ All Japanese strings live in `.rodata` (`0x80011814..0x800125BC`, file `0x002014
    - `0x80011844` (40 B): `記号英数ひらがなカタカナ漢字１　漢字２　`
    - `0x80011870` (20 B): `名字を入力して下さい`
    - `0x80011888` (20 B): `名前を入力して下さい`
-2. **Save slot prompt (`0x80011B10..0x80011BC0`, 5 × 32-byte fixed slots, stride `0x24`):**
+2. **Save slot prompt (`0x80011AEC..0x80011BC0`, 6 × 32-byte fixed slots, stride `0x24`):**
+   - The first slot contains the right-aligned `は　い・いいえ` prompt (pointer at file `0xA356C`).
    - `セーブしなくてもよろしいですか？`, `メモリーカードスロットを選んで！`, `ここまでの内容をセーブします　　`, `選んで下さい　　　　　　　　　　`, `メモリーカードスロットを　　　　`.
 3. **Memory card save header (`0x80012094`, 38 B):**
    - `「君の気持ち、僕のこころ」セーブデータ` (written into PS1 memory card block title; Shift-JIS required by PS1 BIOS card manager).

@@ -16,8 +16,8 @@ verified with 0 unknown opcodes, 0 bad jump/call targets, 0 bad string `LEA` tar
      - All VM offsets (`pc`, jumps, `LEA`, relocations) are 0-based relative to byte `+0x06` (`code_buf`).
   2. `NVAR` (6 files), `SVAR` (5 files), `FUNC` (256 files): relocation tables.
      - **Important quirk verified in `0x800367C8`/`0x80036930`/`0x80036A98`:** the loader ignores `chunk_len` for these
-       three tags and reads entries until an empty name (`0x00`)! (In the original files, `NVAR`/`SVAR`'s `chunk_len`
-       includes the 8-byte header, whereas `CODE`/`FUNC` exclude it.)
+       three tags and reads entries until an empty name (`0x00`)! In the original files only `NVAR`'s `chunk_len`
+       includes the 8-byte header. `SVAR`, `CODE` and `FUNC` exclude it.
      - Each entry: `char sym_name[]\0`, followed by `u32le code_offset` values terminated by `0x00000000`. Terminated by
        a final `0x00` byte.
      - At load time: `NVAR`/`SVAR` patch a 2-byte variable ID (`u16le`) at `code_buf[offset..offset+1]` (operand of
@@ -67,13 +67,15 @@ within the custom heap budget).
 
 - **42,059** total `0x10` inline string literals: **27,977** contain Shift-JIS (`>= 0x80`), **14,082** are ASCII.
 - **Consumer breakdown (Japanese strings):**
-  - `message`: ~27,449 lines (main dialogue & narration)
+  - `message`: 27,409 directly pushed non-ASCII literals, including waits and blank lines
   - `messselect` (`0x800309A4`): 380 choice options
   - `messselect2` (`0x80030A18`): 52 choice options (2nd choice layout)
   - `fukidashi` (`0x800339D0`): 9 speech-bubble lines
-  - `scrgrb` (`S_000001.SPC`): 2 default protagonist name strings (`天童`, `憑太`)
+  - Expressions and assignments contain 83 non-ASCII literals. These include 4 default protagonist names
+    (`天童`, `憑太` in both `S_000001.SPC` and `S_000003.SPC`), 70 quiz fragments, 6 counter digits and 3 waits.
   - `strcmp` (`S_000003.SPC`): 44 secret name-entry cheat strings (staff names, `セカンド エイジ`, `ＥＮＤ ０３..２０`)
-- **ASCII `message` strings (10,500):** standalone `@F_M00`/`@f_Y00` speaker-tag calls (never translate!).
+- **ASCII `message` arguments (10,498):** 5,299 voice cues, 5,165 face tags and 34 dictionary unlock pairs.
+- See [extraction.md](extraction.md) for the complete walk, including code after HALT.
 - **Control bytes `< 0x20`:** 0 occurrences inside `.SPC` strings.
 
 ## Dialogue control codes (verified from `0x8002E500..0x8002EB20`)

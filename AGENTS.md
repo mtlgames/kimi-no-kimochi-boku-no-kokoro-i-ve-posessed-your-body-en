@@ -5,6 +5,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 ## Commands (run from repo root)
 - Build:    `python -X utf8 build.py`          -> build/kimi_en.cue + kimi_en.bin (data) + kimi_en_track2.bin (audio). Checks `rom.sha1` first.
 - Check:    `python -X utf8 tools/check.py`    (tests + lint; the pre-commit hook runs this)
+- Extract:  `python -X utf8 tools/extract.py --out work/new-dump` (fresh directory only; format in `docs/re/extraction.md`)
 - Smoke:    `python -X utf8 tools/smoke.py`    (cold boot to the name entry; uses the original disc until a build exists)
 - Debug:    `python -X utf8 tools/debug/regen.py` (regenerates all 31 scene states + boot-checks `work/saves/*.mcd`); `tools/debug/view_strings.py` (string viewer); `tools/debug/save.py` (save editor)
 - Unpack:   `python -X utf8 tools/unpack.py`   -> work/disc/ (disc tree + layout.xml) for analysis. The build and identity test unpack afresh.

@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 4. Extract, not started (phase 3 identity build passed 2026-12-30).
+- **Phase:** 5. Engine spike and marker build, not started (phase 4 passed 2026-12-30).
 - **Done:** phase 0 setup; phase 1 research and recon (`docs/re/`); phase 2 debug tool complete:
   - Cold-boot warp (`tools/debug/warp.lua`, zero `--debugger` overhead, supports 31 named scenes + dynamic `spc:<NAME>`
     for any of the 256 `.SPC` scripts and `ending:<N>` for all 28 endings + `FAST`/`UNLOCK` options).
@@ -22,8 +22,13 @@ Updated at the end of every session. Keep it to what the next session needs; his
 - **Phase 3 done:** `build.py` verifies both source hashes, extracts a fresh tree, repacks with mkpsxiso 2.30 and
   restores the two-track layout (`docs/re/disc.md`). `tests/test_identity.py` passed for both raw tracks and the cue.
   The unedited Japanese build (`build/kimi_en.cue`) cold-booted to name entry (`work/qa/smoke/final.png`).
-- **Next:** phase 4 — extract the text ranges identified in `docs/re/` into `script/`. Test full coverage and
-  byte-exact decode/encode roundtrips. Keep the unedited disc test green when adding insertion later.
+- **Phase 4 done:** `python -X utf8 -m unittest tests.test_extract` passed all 5 tests against a fresh unpack.
+  All 43,237 fields round-trip (1,010,450 bytes). `script/scenario.tsv` and `script/system.tsv` have 12,633
+  translatable rows. `script/data.tsv` holds 3,777 protected rows. The viewer now reaches 100 more message
+  blocks after HALT. See `docs/re/extraction.md` for IDs, controls, coverage and exclusions.
+- **Next:** phase 5 — implement English rendering and insertion, build markers, measure each box group in
+  cold-boot shots and pass `boxes.py`. Preserve the identity test. Include both default-name assignments,
+  keyboard grids and secret inputs, dynamic quizzes, card title and all six save-slot prompts.
 - **Open bugs:** none.
 - **Not checked:** keyboard input in the emulator's own window (needs a person at the machine).
 - **Waiting on the user:** non-blocking note on `VOICE/OP.STR`: it is a 141.8 s vocal Japanese opening song (*Melody*)

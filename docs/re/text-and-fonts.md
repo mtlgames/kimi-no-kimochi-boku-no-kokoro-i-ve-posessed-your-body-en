@@ -33,11 +33,11 @@ Total size: 211,204 bytes (104 sectors). 1bpp MSB-first bitmaps:
 | File | Size | Entries | Format & notes |
 |---|---|---|---|
 | `DIC.DAT` | 26 sec (52,708 B) | 366 | Fixed `0x90`-byte (144 B) records, terminated by `i32 -1` at `0xCDE0`: `i32 id`, `char img[9]` (e.g. `dic_0152\0`), `char text[131]` (NUL-terminated Shift-JIS, `　`-padded). Check `0x80053EC0` reader before resizing! |
-| `DIARY.DAT` | 27 sec (54,624 B) | 450 | `u32le total_size` (`0xD546`), 450 × `u32le` offsets (`0x70C..`), then NUL-terminated Shift-JIS strings (`　`-padded). Pointer-based (resizable!). |
-| `PROF.DAT` | 9 sec (16,896 B) | 66 | 66 × `u32le` offsets (`0x108..`), then NUL-terminated Shift-JIS strings (11 characters × 6 tabs: 出会い/性格/趣味/特技/好きな場所/秘密; 252 B each currently, `　`-padded; uses ① `0x8740`). Pointer-based (resizable!). |
+| `DIARY.DAT` | 27 sec (54,624 B) | 450 | 450 × `u32le` pointers starting at +4. Text starts at `0x70C`. Entries 0–448 have 26-byte rows and two zero bytes at the end. Pointer 449 equals the header word `0xD546` and addresses a final blank 26-byte row. |
+| `PROF.DAT` | 9 sec (16,896 B) | 66 | 66 × `u32le` offsets (`0x108..`), then 252-byte Shift-JIS fields with fullwidth spaces and **no NUL** (11 characters × 6 tabs 出会い/性格/趣味/特技/好きな場所/秘密, uses ① `0x8740`). |
 | `SCHEDULE.DAT` | 1 sec (1,164 B) | 36 | Header `u32 data_off=8`, `u32 end_off=0x488`; 36 × 32-byte records: `u32 id`, `u8 day`, `u8 slot`, `char hero`, `u8 flag`, `char label[24]` (NUL-terminated Shift-JIS; currently 16 B + 8 zero bytes). |
 | `STEST.DAT` | 3 sec (4,845 B) | 110 | `u32le count=110`; 110 × 44-byte records: `char id[9]`, `char title[29]` (NUL + space-padded; **60 Japanese**, 50 English), `6 B` flags/metadata. |
-| `KANJI.DAT` | 8 sec (16,132 B) | 6 pages | Name-entry keyboard character tables (header of page descriptors + Shift-JIS grids starting at `0x248`). Needs English keyboard layout (uppercase + lowercase + digits + symbols; note D4/SKILL.md: never waive lowercase!). |
+| `KANJI.DAT` | 8 sec (16,132 B) | 6 pages | Six 16-byte descriptors point to 60 pairs of u32 offset and row count, followed by two -1 words. Grids start at `0x248`, 13 double-byte characters per row. Needs English keyboard layout (uppercase + lowercase + digits + symbols). |
 | `STAFF1.DAT` | 2 sec (3,100 B) | 29 routes | Ending-specific credits image sequence table (offsets -> lists of `ENDnnn` / `NAME_*` TIM names + timing). No Japanese text. |
 | `STAFF2.DAT` | 1 sec (1,603 B) | ~88 entries | Scroll-rect layout table slicing `STAFF_01.TIM..STAFF_05.TIM` (in `STAFF.PAK`) into credit lines. No Japanese text; adjust if English credit line heights/widths change. |
 | `MEMORY.DAT` | 1 sec (1,860 B) | 12 groups | Gallery CG/ending TIM filename lists (`A_02`, `END005`, ...). No Japanese text. |
