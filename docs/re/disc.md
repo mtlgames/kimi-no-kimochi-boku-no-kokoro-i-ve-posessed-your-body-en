@@ -1,48 +1,68 @@
-# Disc and archives
+# Disc, archives, and compression
 
-First look, done during setup (2026-12-30). PS1, SLPS-02271, Takara; the archives are signed "(c)NOBODY 1997-1998".
+PS1, `SLPS-02271` (*Kimi no Kimochi, Boku no Kokoro: I've Possessed Your Body!* / 『君の気持ち、僕のこころ』), Takara,
+1999-09-14. Archives are signed `(c)NOBODY 1997-1998`.
 
-## Files (verified: dumpsxiso 2.30, `tools/unpack.py`)
+## Prior work (verified: web search, 2026-12-30)
+
+- No English, Chinese, Korean, or Spanish fan translation patches exist.
+- No public extraction tools or disassemblies exist for this game or `NFP4.0` / `SCRP` / `PAK`.
+- Official title logo includes the English subtitle *"I've possessed your body!"*. Character name readings were
+  cross-checked against Japanese cast listings, `STAFF_01.TIM`, `A05_00_S.TIM`, `MVB00*.TIM`, and `EF028.TIM`
+  (`E.Matsuoka`).
+
+## Disc files (verified: dumpsxiso 2.30, `tools/unpack.py`)
 
 | File | Bytes | Holds |
 |---|---|---|
-| `SLPS_022.71` | 710,656 | the executable (named by `SYSTEM.CNF`, stack 801FFF00) |
+| `SLPS_022.71` | 710,656 | main PS-X executable (`SYSTEM.CNF`, stack `0x801FFF00`) |
 | `SCR.NFP` | 2,867,200 | 256 `.SPC` scenario scripts |
-| `SYS.NFP` | 9,424,896 | 227: 10 `.PAK`, 13 `.DAT`, 204 `.TIM` (mostly `DIC_nnnn.TIM`) |
-| `SDC.NFP` | 659,456 | 27 `.TIM` |
-| `CHR.NFP` | 20,482,048 | 329 `.TIM` (characters, by the name) |
-| `BGT.NFP` | 88,266,752 | 567 `.TIM` (backgrounds and event art, by the name) |
-| `MUS.NFP` | 11,390,976 | 75 `.VAB` + 73 `.SEQ` |
-| `VOICE/OP.STR` | 49,738,112 | opening movie, by the name |
-| `VOICE/XA0000.STR`, `XA0003.STR`, `ZZONXAX2.STR` | 369 MB, 102 MB, 187 KB | voices (XA), by the name |
-| `XA0000.FAT`, `XA0003.FAT` | 124,928 / 4,096 | NFP4.0 directories without data, presumably for the XA files |
-| `ZDUMMY.WAV` | 33,556,028 | track 2 padding, by the name |
+| `SYS.NFP` | 9,424,896 | 227 entries: 10 `.PAK` (65 TIMs), 13 `.DAT`, 204 standalone `.TIM` |
+| `SDC.NFP` | 659,456 | 27 `.TIM` (SD chibi character sprites) |
+| `CHR.NFP` | 20,482,048 | 329 `.TIM` (character standing sprites & sepia flashbacks) |
+| `BGT.NFP` | 88,266,752 | 567 `.TIM` (backgrounds, event CGs, 37 ending cards, title/loading/menu screens) |
+| `MUS.NFP` | 11,390,976 | 75 `.VAB` + 73 `.SEQ` (BGM and SFX) |
+| `VOICE/OP.STR` | 49,738,112 | 21,292 × 2336-byte Mode 2 sectors: opening vocal FMV (320×240, 15 fps, 2,127 frames, 141.8 s) |
+| `VOICE/XA0000.STR`, `XA0003.STR`, `ZZONXAX2.STR` | 369 MB, 102 MB, 187 KB | XA voice streams |
+| `XA0000.FAT`, `XA0003.FAT` | 124,928 / 4,096 | NFP4.0 directory-only indices (6,069 and 8 `.XA` entries; `u32be` sector + channel/length word) |
+| `ZDUMMY.WAV` | 33,556,028 | Track 2 audio dummy |
 
-## NFP4.0 archive (verified: `tools/nfp.py`; all six archives walk with 0 gaps and end exactly at the file's end)
+## NFP4.0 archive (verified: `tools/nfp.py` on all 6 `.NFP` archives)
 
-Sector 0: magic `NFP4.0 (c)NOBODY1997-1998`, u32le entry count at 0x20, u32le first data sector at 0x24.
-From sector 1: 20-byte entries, name[12], u32**be** start sector, u32**be** sector count. Entries are sector-aligned and
-hold no byte length. Not verified for the two `.FAT` files (their 0x24/0x28 fields differ in use).
+- Sector 0 (`0x000..0x7FF`): magic `NFP4.0 (c)NOBODY1997-1998`, `u32le entry_count` at `0x20`, `u32le first_data_sector`
+  at `0x24`.
+- From sector 1 (`0x800`): 20-byte records: `char name[12]` (NUL-padded ASCII), `u32be start_sector`, `u32be sector_count`.
+- All six `.NFP` archives have 0 gaps and end exactly at the file size. Entries are 2048-byte sector aligned with no byte
+  length field (consumers use inner headers or trailing zeroes).
 
-## SPC script (chunk walk verified on the 250 of 256 files without `NVAR`; meaning of the fields is a guess)
+## `.PAK` archive and PackBits RLE (verified: disassembly of `0x8001979c`, `0x800435fc`, `0x80043ddc`; tested on all 65/65 TIMs in all 10 PAKs)
 
-`SCRP`, u32le size, then chunks: tag[4], u32le length, payload. Not compressed.
-- `CODE`: stack bytecode with inline zero-terminated Shift-JIS/ASCII strings. Guess from the first bytes of A0002014:
-  0x10 = push string (u16 length including the zero, bytes), 0x29 = push u32, 0x22 = call.
-- `FUNC`: name\0, then u32le offsets ending in 0: the engine functions the script calls (`bgload`, `chrload`,
-  `souplay`, `dwinput`, ...) and, by the look of it, every CODE offset that refers to each one. Text length changes
-  would have to move these offsets.
-- `SVAR` (2 files): not studied. `NVAR` (6 files): its length field does not fit the plain chunk walk.
+Used for the 10 `.PAK` files in `SYS.NFP` (`A01`, `A02`, `A03`, `A05`, `DEBFONT`, `MOVEMAP`, `NAME_SYS`, `SOUND`,
+`STAFF`, `TITLE`):
 
-## SYS.NFP leads (guesses from names and first bytes)
+- Header (16 bytes): `u32le count`, `u32le data_offset`, `0`, `0`.
+- Directory (`0x10..data_offset`): `count` × 16-byte entries: `char name[12]` (NUL-padded), `u32le rel_offset` (relative
+  to `data_offset`).
+- Entry header at `data_offset + rel_offset` (16 bytes):
+  - `+0x00`: `u32le decompressed_size`
+  - `+0x04`: `u32le compressed_size` (`0` when uncompressed)
+  - `+0x08`: `u32le compression_type` (`0` = raw `memcpy`, `2` = PackBits RLE via `0x80043ddc`)
+  - `+0x0C`: `u32le reserved` (`0`)
+- Payload starts at `+0x10`.
+- **PackBits RLE (`0x80043ddc` decompressor; unused compressor at `0x80043a1c`)**:
+  Read signed byte `ctrl`:
+  - `ctrl < 0`: copy `-ctrl` literal bytes (`1..0x7E`).
+  - `ctrl >= 0`: read one byte `b` and repeat it `ctrl` times (`1..0x7E`).
+  Stop when `len(out) == decompressed_size`.
+- Every single entry across all 10 `.PAK` files (65/65) decompresses to a valid PS1 `.TIM` (magic `0x00000010`). A single
+  entry (`SOUND.PAK/A07_02.TIM`) uses `type = 0` (raw). Note: `_S.TIM` entries are 4bpp pixel sheets without an embedded
+  CLUT; their palettes live in companion 16bpp `_C.TIM` entries uploaded into CLUT VRAM by the same PAK loop
+  (`0x80019a2c..0x80019adc`).
 
-- `FNT11X11.DAT`, `FNT15X15.DAT`: fonts, 4-word header of section offsets. `KANJI.DAT`: next to them. `DEBFONT.PAK`: a
-  debug font, so a leftover debug menu is worth looking for.
-- `DIC.DAT` + `DIC_nnnn.TIM`: a dictionary/encyclopedia. `DIARY.DAT`, `PROF.DAT`, `SCHEDULE.DAT`, `MEMORY.DAT`: diary,
-  profiles, schedule, memory-card screens. `STAFF*.DAT/PAK`: credits. `NAME_SYS.PAK`: name entry. `STEST.DAT`: sound test.
-- `LSMD.DAT`: starts `_MAP_SYS`, `A00...`: may be the scene list (useful for the warp).
+## Boot flow (verified: `tools/routes/boot.txt` and `S_000000.SPC`)
 
-## Boot (verified, `tools/routes/boot.txt`)
-
-Loading picture, title (frame ~1500), circle -> name entry with the default name 天童 憑太; pages: hiragana, katakana,
-kanji 1, kanji 2, letters and digits, symbols; START = next. Left alone, the title goes to the TAKARA logo and the movie.
+1. `SLPS_022.71` loads `DUAL.DAT`, `MEMORY.DAT`, `DEBFONT.PAK`, `FNT15X15.DAT`, and starts `S_000000.SPC`.
+2. `S_000000.SPC` calls `tsk_title` (title screen ~frame 1500; idle timeout 900 frames plays `TAKARA.TIM` then
+   `\VOICE\OP.STR`).
+3. New Game -> `S_000001.SPC` initializes default name `天童 憑太` -> `tsk_name` (name entry; START confirms) ->
+   `S_000003.SPC` (checks secret staff/ending name codes) -> gameplay / `_MAP_SYS.SPC`.
