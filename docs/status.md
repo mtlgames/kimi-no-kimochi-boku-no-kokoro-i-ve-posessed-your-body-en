@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 9. Release, not started (phase 8 passed 2026-12-31).
+- **Phase:** 9. Release done (2026-12-31).
 - **Done:** phase 0 setup; phase 1 research and recon (`docs/re/`); phase 2 debug tool complete:
   - Cold-boot warp (`tools/debug/warp.lua`, zero `--debugger` overhead, supports 31 named scenes + dynamic `spc:<NAME>`
     for any of the 256 `.SPC` scripts and `ending:<N>` for all 28 endings + `FAST`/`UNLOCK` options).
@@ -91,8 +91,28 @@ Updated at the end of every session. Keep it to what the next session needs; his
     session: misreadings by the reviewer, the walker's own effects or the original's look. The other 21 have the same
     kinds of complaint and were not opened again.
   - Addresses the tour uses: `docs/re/runtime.md`.
-- **Next:** phase 9, release: `tools/release.py` from the skill's `assets/release.py`, agent playtesters on the release
-  candidate, 4 page screenshots, README. Stop at the verified zip (D9).
+- **Phase 9 done:** `python -X utf8 tools/release.py --version 1.0 --force` passed all gates and built the verified release
+  archive `release/KimiNoKimochi_EN_v1.0.zip` (`KimiNoKimochi_EN_v1.0.xdelta`, 3.4 MB, SHA-1
+  `11c0b15863836c679a8a45abe6f27f28dfc4c461` + `README.md`; zip SHA-1 `e1e90ee19b28dc1d068eac26124f8976540cab17`).
+  - Playtest: 10 agent playtest sessions (`work/playtest/pt01_opening`..`pt10_keigo_extras`, brief in
+    `docs/playtester-brief.md`) played Title/Config/Sound Mode/Memories/New Game/Name Entry/Prologue, Organizer
+    Schedule & Diary/Dictionary/Settings/Save & Load round-trip/Move Map, all 5 heroine routes (Aya, Chiaki, Yuuka,
+    Emiri, Yuko), Keigo, possession choices, Ending 03 epilogue cards, full scrolling credits, and post-credits
+    clear-data save on the release candidate (`build/kimi_en.bin` SHA-1 `9a3be618b80b634fa15db5b8a5ce32af26732a35`).
+    0 blockers, 0 crashes/freezes, 0 leftover Japanese, 0 overflow/clipping, 0 glossary violations. All 12 reported
+    items exported and triaged/ruled in `docs/bugs.md`.
+  - Release gates: `build.py`, `tools/check.py` (all unit tests, strict lint, fresh `verify.py`), `tools/smoke.py`,
+    `tools/verify.py` (zero leftover Japanese across all scripts, system tables, EXE, and redrawn graphics), `qa_gate.py`
+    (1,249 visual QA sheets + 37 story chapters, `0 scenes to re-tour`), 4 page screenshots committed in
+    `docs/screenshots/` (`01-title.png`, `02-dialogue.png`, `03-play.png`, `04-menu.png`), `textcover.py` (12,621/12,633
+    shown, 12 waived), `boxes.py` (0 problems), `docs/polish.md` & `docs/bugs.md` fully ticked, `README.md` +
+    `docs/release/README.md` placeholder-free, `tools/centre.py` (458 choice rows, 0 off centre), xdelta3 patch re-applied
+    to clean Track 1 and verified byte-identical, `patchaudit.py` passed (`carries 4.1 MB`, `ok: no original data found
+    in the patch`).
+  - Playable patched disc kept in `build/kimi_en.cue` (`build/kimi_en.bin` CRC32 `77BD3697`, SHA-1
+    `9a3be618b80b634fa15db5b8a5ce32af26732a35`; `build/kimi_en_track2.bin` byte-identical to original Track 2).
+  - Stopped at the verified release zip per D9 (no `gh release create`, repo visibility unchanged).
+- **Next:** user playtest / publish when ready (D9).
 - **Open bugs:** none.
 - **Not checked:** keyboard input in the emulator's own window (needs a person at the machine).
 - **Waiting on the user:** nothing blocking. Worth a look when convenient:

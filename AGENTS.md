@@ -13,7 +13,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Smoke:    `python -X utf8 tools/smoke.py`    (cold boot to the name entry; uses the original disc until a build exists)
 - Debug:    `python -X utf8 tools/debug/regen.py` (regenerates all 31 scene states + boot-checks `work/saves/*.mcd`); `tools/debug/view_strings.py` (string viewer); `tools/debug/save.py` (save editor)
 - Unpack:   `python -X utf8 tools/unpack.py`   -> work/disc/ (disc tree + layout.xml) for analysis. The build and identity test unpack afresh.
-- Release:  `python -X utf8 tools/release.py --version X.Y` (written in phase 9; never publish without the user)
+- Release:  `python -X utf8 tools/release.py --version X.Y` (never publish without the user)
 - Clean:    `python -X utf8 tools/skill.py clean.py` (published projects: lists rebuildable files; `--yes` deletes)
 - Fresh clone: `git config core.hooksPath tools/hooks`
 
