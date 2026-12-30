@@ -1,0 +1,54 @@
+# Phase 2 debug scene list for Kimi no Kimochi, Boku no Kokoro (SLPS-02271).
+# Format: scene<TAB>addr=val[<TAB>frames]  (hex addr=val; RAM byte proving the scene is reached)
+#
+# Key verified RAM flag locations:
+#   0x80119C40..47  Current executing .SPC script name in BSS (written by exec at 0x800ACFFC)
+#   0x80130074/75   Task slot 56 fn_ptr low bytes (0x8012E010 + 56*0x94 + 4)
+#   0x80130080      Task slot 56 state byte       (0x8012E010 + 56*0x94 + 0x10)
+#   0x80130104..14  Task slot 57 fn_ptr / state   (tsk_title when active)
+#   0x8013019C/9D   Task slot 58 fn_ptr low bytes (organizer / dictionary sub-tasks)
+#   0x801301A8      Task slot 58 state byte
+#   0x800E7A62      fukidashi speech bubble text buffer (first Shift-JIS byte)
+
+# Title & title-screen menus
+title	80130114=20	1560
+title_menu	80130114=80	1650
+name_entry	80130075=B8	1850
+title_load	80130075=1E	1850
+config	80130074=88	1850
+sound_mode	80130075=47	1850
+memories	80130075=70	1850
+memories_profile	80130080=52	2050
+
+# Opening disclaimer & game mode select
+warning	80119C40=5A	1850
+mode_select	80130109=2A	2100
+
+# Core hub, menus, organizer, dictionary
+movemap	80130074=DC	2050
+myroom	80130074=CC	2450
+save_menu	8013019D=1E	2750
+load_menu	8013019D=1E	2750
+organizer_schedule	8013019D=6B	2750
+organizer_diary	801301AC=01	3100
+dictionary	8013019D=48	2750
+config_ingame	8013019C=88	2750
+
+# Dialogue routes (one per major route/cast)
+dlg_aya	80119C40=41	1950
+dlg_chiaki	80119C40=43	1950
+dlg_yuuka	80119C40=59	1950
+dlg_emiri	80119C40=45	1950
+dlg_yuuko	80119C40=54	1950
+dlg_keigo	80119C40=4B	1950
+
+# Choice boxes, speech bubble, secret staff message
+choice_1	80130074=D4	2250
+choice_2	80130074=D4	2250
+fukidashi	800E7A62=82	2350
+staff_msg	80119C42=4E	1950
+
+# Game Over, Ending epilogue card, and Credits roll
+gameover	80119C40=47	2050
+staff_credits	80130074=0C	2450
+ending_03	80130074=0C	3350

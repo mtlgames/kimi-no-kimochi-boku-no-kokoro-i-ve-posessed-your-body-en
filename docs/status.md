@@ -2,18 +2,26 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 2. Debug tool, not started (phase 1, research and recon, passed 2026-12-30). No build yet.
-- **Done:** phase 0 setup; phase 1 research and recon complete (`docs/re/README.md`, `disc.md`, `exe.md`, `scripts.md`,
-  `text-and-fonts.md`, `graphics.md`; character glossary seeded in `glossary.md`). Verified: no prior patches/tools;
-  NFP4.0 + PAK PackBits RLE (65/65 TIMs); EXE RAM/BSS/heap map, free-space candidates, BIOS `Krom2RawAdd` fallback-only,
-  EXE Shift-JIS text; all 256/256 `.SPC` scripts walked (46-opcode VM, all relocatable offsets, 27,977 JP strings,
-  `@V/@F/@P/@T/@D` and `▼`/`●` control codes); `FNT15X15.DAT` (unused `FNT11X11.DAT`) and all 11 `SYS.NFP` `.DAT`
-  formats; full graphics-text survey of all 1,192 TIMs (101 in-scope redraws incl. 37 `END*.TIM` cards & 5 `STAFF*.TIM`
-  rolls) and `VOICE/OP.STR`.
-- **Next:** phase 2 debug tool — build cold-boot scene/menu/ending warps (`tools/debug/scenes.tsv` + Lua warp script)
-  via `g_scrname` / script VM context (`0x80119C58`) + `LSMD.DAT` (256 `.SPC` scenes) + `STAFF1.DAT` endings + menus,
-  add string viewer, verify free RAM candidates (`0x80043A1C..0x80043DDC`, `0x8011E000..0x8012DFFF`) with a write-watch,
-  and pass `scene_states.py regen`.
+- **Phase:** 3. Identity build, not started (phase 2, debug tool, passed 2026-12-30). No build yet.
+- **Done:** phase 0 setup; phase 1 research and recon (`docs/re/`); phase 2 debug tool complete:
+  - Cold-boot warp (`tools/debug/warp.lua`, zero `--debugger` overhead, supports 31 named scenes + dynamic `spc:<NAME>`
+    for any of the 256 `.SPC` scripts and `ending:<N>` for all 28 endings + `FAST`/`UNLOCK` options).
+  - Scene list (`tools/debug/scenes.tsv`) and wrapper (`tools/debug/regen.py`): 31/31 scenes (all title/hub/organizer/
+    dictionary/memories/config/sound/save/load menus, 6 route dialogues, both choice layouts, `fukidashi`, staff message,
+    game over, ending epilogue card, and credits roll) + 3/3 saves pass `scene_states.py regen` (34/34 ok, proof shots
+    verified in `work/states/`).
+  - Save editor (`tools/debug/save.py`, `tools/debug/save_layout.md`): verified `0x8007AA2C` XOR8+SUM32 checksums and PS1
+    memcard directory XOR; game-written base save + 2 edited saves (`work/saves/base.mcd`, `edited_midgame.mcd`,
+    `stress_unlocked.mcd`) all boot-load cleanly into My Room (`--sav-cases`).
+  - String viewer (`tools/debug/string_viewer.lua` + `tools/debug/view_strings.py`): displays any string IDs from any
+    `.SPC` inside the game's own dialogue box in one cold boot (looping `message`+`messclr` via `vm->pc`/`vm->sp`),
+    logging `TEXT <id>` and shooting every page (verified on 6 multi-page strings from `C0001012`).
+  - Free-space watch verification (`docs/re/exe.md`): 0 post-boot reads/writes in `0x80043A1C..0x80043DDC` (960 B EXE)
+    and `0x8011E000..0x8012DFFF` (64 KB RAM) across dialogue, organizer, memories, and ending/credits.
+  - Unit tests (`tests/test_debug_tools.py`): 4/4 tests passing in `tools/check.py`.
+- **Next:** phase 3 identity build — write `build.py` (checking `rom.sha1` first via `tools/check_rom.py`, repacking the
+  unpacked disc via `mkpsxiso 2.30`) and an identity test proving the unmodified rebuilt `.bin` is byte-identical to
+  Track 1 of the original dump.
 - **Open bugs:** none.
 - **Not checked:** keyboard input in the emulator's own window (needs a person at the machine).
 - **Waiting on the user:** non-blocking note on `VOICE/OP.STR`: it is a 141.8 s vocal Japanese opening song (*Melody*)
