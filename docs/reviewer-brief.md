@@ -20,13 +20,12 @@ Neighbouring lines can belong to different branches of the story.
 - Voice, against each speaker's row in the style reference: quirks, register and emotional intensity must come through, not be
   normalised into neutral prose.
 
-Ruling D14: the cast are minors, so lines that sexualised their bodies or undress are deliberately rewritten as non-sexual
-comedy. Do not report those as omissions or mistranslations and do not suggest restoring them. Do report any line where
-sexualised description of a student was left in.
+Ruling D28: translate faithfully to the original Japanese source. Do not tone down, censor, or replace wording; report any
+line that softens, omits, or alters the original Japanese meaning.
 
 ## Report
 ### Issues
-#### Critical (meaning reversed, broken grammar, wrong speaker, sexualised student left in)
+#### Critical (meaning reversed, broken grammar, wrong speaker, censored or toned-down meaning)
 #### Important (clear mistranslation, glossary inconsistency, reveal tipped, voice flattened, joke dead)
 #### Minor (style: deferred to one polish pass)
 Each on one line: `id - JP gist - problem - suggested EN` (the suggested EN is the complete new line with all its codes).

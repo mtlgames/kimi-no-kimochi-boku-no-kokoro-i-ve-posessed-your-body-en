@@ -50,7 +50,6 @@ The patch targets **Track 1** only. Track 2 (audio) is unchanged.
 
 ## Known issues and notes
 
-- **Adapted lines:** Because the cast are high-school students, lines describing them sexually were rewritten as non-sexual comedy while keeping every scene, plot beat, and choice intact.
 - **Opening movie lyrics:** English subtitles are drawn over the original opening video at runtime so the patch carries no original video footage.
 - **Kept Japanese elements:** The Japanese bubble title logo (title screen, behind the clock, Sound Mode, Dictionary background) and the red seal stamp on the Kazusa picture are kept intentionally.
 - **Original English & engine quirks:** Original English labels (`UNDER LINE`, `Felix studio des.1998`, `KARATE TEAM PRACTISE`, `Forget-me-not`, `E.Matuoka`, `TTI`), the wide gap in Dictionary entry 1 (`Hyota    Tendo`), and the wide-spaced two-cell Name Entry tabs (`0   9`, `!?  +-`) reflect the original game.

@@ -58,7 +58,6 @@ The xdelta3 patch targets **Track 1** only. Track 2 (audio) is unchanged.
 
 ## Known issues and notes
 
-- **Adapted lines:** Because the cast are high-school students, lines describing them sexually were rewritten as non-sexual comedy while keeping every scene, plot beat, and choice intact (full list in [docs/adapted.md](docs/adapted.md)).
 - **Opening movie lyrics:** The Japanese lyrics are baked into the original video frames; English subtitles are drawn over them at runtime so the patch stays small and carries no original video footage.
 - **Kept Japanese elements:** The Japanese bubble title logo (title screen, behind the clock, Sound Mode, Dictionary background) and the red seal stamp in `KAZUSA.TIM` are kept intentionally.
 - **Original English & engine quirks:** Original English artwork/soundtrack/settings labels (`UNDER LINE`, `Felix studio des.1998`, `KARATE TEAM PRACTISE`, `Forget-me-not`, `E.Matuoka`, `TTI`), the wide gap in Dictionary entry 1 (`Hyota    Tendo`), and the wide-spaced two-cell Name Entry tabs (`0   9`, `!?  +-`) reflect the original game's layout.

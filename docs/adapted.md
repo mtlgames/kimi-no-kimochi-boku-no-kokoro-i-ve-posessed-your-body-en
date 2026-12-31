@@ -1,8 +1,10 @@
-# Adapted lines (ruling D14)
+# Adapted lines (ruling D14 — reverted by D28)
 
-The cast are high-school students. Lines that described their bodies or undress in a sexual way were rewritten as
-non-sexual comedy, keeping the scene, the facts and the choices. These rows therefore differ from the Japanese on
-purpose. Everything else is a straight translation.
+> **Reverted (2026-12-31, ruling D28):** All rows listed below (plus 9 unlisted duplicate rows and 24 additional
+> toned-down rows across the scripts, dictionary, diary and profiles) have been restored to faithful translations of the
+> Japanese source. This list is kept only as a historical record of what D14 had originally altered.
+
+Originally under D14, lines describing the cast's bodies or undress were rewritten as non-sexual comedy:
 
 | Batch | Rows |
 |---|---|

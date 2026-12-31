@@ -54,13 +54,10 @@ rule forces nonsense in one line, word around it; if you can't, report it. Try o
 - 「」 "...", 『』 '...' (or "..." for real speech), ・・・ `...`, ！？ `!?`.
 - A sentence cut across ids must read on across them.
 
-## The characters are high-school students (ruling D14)
-Most of the cast is 16 or 17. Some lines describe their bodies, underwear or undress in a sexual way (health check, changing
-room, lingerie shop, stray asides). Do not write sexualised English about them. Rewrite such a line around what else is in it:
-the hero's panic, embarrassment, guilt or fear of being found out, and any plot fact, choice or joke that works without the
-body. Example: he takes the boy-in-the-wrong-room scene as "I kept my eyes glued to the floor. If anybody noticed, I was
-dead!" Keep the codes and the flow so the next line still follows. Romance, hugs, kisses, crushes and ordinary teasing are
-translated normally. List every id you rewrote this way as `ADAPTED: id` in the report.
+## Faithfulness (ruling D28)
+Translate faithfully to the original Japanese source. Do not tone down, censor, euphemize or replace jokes, body
+references, measurements, underwear or comedic scenes with different wording. Keep the original tone and meaning while
+matching each character's voice.
 
 ## Report (reply with only this)
 Files written and entry count; then any lines: `ADAPTED: id`, `NEW TERM: jp -> en` (recurring names or terms not in the

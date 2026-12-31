@@ -13,8 +13,8 @@ starting `~~` are labels read from the game's code, not script: FORK (only one o
 does not follow the one above it, but the ones named), JOIN (paths meet: the row must fit after each of them), PICTURE (artwork
 with our English lettering comes up: it must fit every path below it). Rows without a label follow the row above. An empty
 speaker is the hero's narration; `(cont.)` speakers may be wrong.
-Ruling D14: the cast are minors, so lines that sexualised them are deliberately rewritten as non-sexual comedy. Never suggest
-restoring them; report any that were missed.
+Ruling D28: translate faithfully to the original Japanese source. Do not tone down, censor, or replace wording; report any
+line that softens, omits, or alters the original Japanese meaning.
 
 ## Judge, across the whole chapter
 - Continuity: setups, callbacks and references back are kept; who knows what stays coherent; no later reveal is given away.

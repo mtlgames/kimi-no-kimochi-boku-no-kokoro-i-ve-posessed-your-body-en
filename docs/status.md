@@ -2,7 +2,17 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 9. v1.0 published (2026-12-31), GitHub release `v1.0`.
+- **Phase:** 9 (v1.1 published on 2027-01-01, GitHub release `v1.1`; v1.0 published 2026-12-31).
+- **Release v1.1 (D28 faithfulness pass, 2026-12-31):** Reverted ruling D14 and all toning-down / word-replacement edits across scripts, system text, dictionary titles, and graphics, then verified with smart incremental story & visual QA and packaged via `tools/release.py --version 1.1`:
+  - Restored 290 rows in `script/scenario.tsv` and `script/system.tsv` (all 257 rows previously listed in `docs/adapted.md`, 9 unlisted duplicate rows, and 24 additional softened rows across dialogue, dictionary, diary, and profiles) to faithful translations of the Japanese source, plus 13 follow-up polish/faithfulness refinements from the v1.1 story review.
+  - Reverted `docs/dictionary_titles.tsv` (`0349` -> `Sexual Harassment Disease`, `0506` -> `Deep Kiss`) and `gfx/signs.tsv` (`BGT/BGA803.TIM` `幼女伝説` -> `LITTLE GIRL|LEGEND`).
+  - Updated `docs/decisions.md` (D28 replacing D14/D16), `docs/adapted.md`, translator/reviewer/story-reviewer briefs, `README.md`, and `docs/release/README.md`.
+  - **Smart Story QA:** Diff-focused incremental `codex` review of only the 33 changed chapters (4 unchanged chapters kept their v1.0 verdicts). Caught and fixed 8 Important + 5 Minor issues across 6 chapters (`04`, `09`, `16`, `17`, `27`, `35`), re-reviewed those 6 chapters (`0 issues`), finalized all 33 verdicts; `tools/phase6.py` passed (`37/37` chapters `ok`, `12,633` entries `0 problems`, `173/173` images `0 problems`, `11/11` movie captions `0 problems`).
+  - **Scoped Emulator Tour & Smart Visual QA:** Walked 104 SPC modules (all 76 changed scripts + all 64 choice-box scripts needed by `centre.py`; `0 failed`), 7 changed menu routes (`dictionary`, `diary1..3`, `profiles1..3`; `0 failed`), and the `BGA803` picture triplet (`BGA803`, `BGD003`, `BGD600`; `0 problems`). `vqa.py codex` independently reviewed all 529 pixel-changed sheets (521 `ok`, 8 sheet-scale false alarms all independently verified `ok` at 2x zoom by `codex` in `recheck_v11.tsv`); 562 untouched v1.0 sheets waived for build `6ee626d7` via `qa_gate.py waive`. `tools/phase8.py` passed all 5 gates (`smoke`, `textcover` 12,621/12,633 + 12 waived, `centre` 458/458, visual QA 1,248/1,248, story QA 37/37).
+  - **Release v1.1 package (`tools/release.py --version 1.1`):** All gates passed (`build`, `tests`/`check.py`, `smoke`, `verify.py`, both `qa_gate` checks, `page_shots`, `textcover`, `boxes`, `polish`/`bugs`, `readme`, `centre.py`, xdelta3 patch + clean re-apply byte-exact match, `patchaudit.py`: `carries 4.1 MB`, `ok: no original data found in the patch`).
+    - Built Track 1 (`build/kimi_en.bin`): `679,678,608` bytes, mtime `2026-12-31 17:27:27`, CRC32 `C4506201`, SHA-1 `6ee626d7d4a3f39154307f9d3238803c2089188e`.
+    - Patch (`release/KimiNoKimochi_EN_v1.1.xdelta`): `3,552,392` bytes, CRC32 `00ABB5C6`, SHA-1 `2f55c9c39856a06fb6916e95851a3c9aa9744ed9`.
+    - Archive (`release/KimiNoKimochi_EN_v1.1.zip`): `3,557,308` bytes, CRC32 `B1A30A05`, SHA-1 `e913f4166ee5b377c5ae6507672c52e8847ffc9b` (`KimiNoKimochi_EN_v1.1.xdelta` + `README.md`).
 - **Done:** phase 0 setup; phase 1 research and recon (`docs/re/`); phase 2 debug tool complete:
   - Cold-boot warp (`tools/debug/warp.lua`, zero `--debugger` overhead, supports 31 named scenes + dynamic `spc:<NAME>`
     for any of the 256 `.SPC` scripts and `ending:<N>` for all 28 endings + `FAST`/`UNLOCK` options).
@@ -116,10 +126,8 @@ Updated at the end of every session. Keep it to what the next session needs; his
   - Published on the user's word (D27): public repo, GitHub release `v1.0` with that zip.
 - **Next:** player bug reports (`gh issue list --label bug`).
 - **Open bugs:** none.
-- **Not checked:** keyboard input in the emulator's own window (needs a person at the machine).
+- **Not checked:** keyboard input in the emulator's own window (needs a person at the machine); untouched v1.0 scenes/menus/pictures (562 sheets carried from v1.0 build `9a3be618`, waived for build `6ee626d7`).
 - **Waiting on the user:** nothing blocking. Worth a look when convenient:
-  - **Adapted lines (D14):** the cast are high-school students, so lines that described them sexually were rewritten as
-    non-sexual comedy; the scenes, facts and choices stay. All rows are listed in `docs/adapted.md`.
   - Readings that no source or voice clip settles are guesses: the hero's default first name (Hyota), several staff names
     in the credits, and the place label for 霊安室 ("Mortuary").
   - Parts of three pictures are illegible in the original, so their English is ours: the newspaper headline (`EF026`), the
